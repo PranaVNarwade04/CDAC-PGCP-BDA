@@ -1,0 +1,24 @@
+using aggregators
+> db.users.aggregate([{"$group":{"_id":"$dept"}}])
+{ "_id" : "AAA" }
+{ "_id" : "ABC" }
+{ "_id" : null }
+
+
+using accumulators
+> db.users.aggregate([{"$group":{"_id":"$dept","total":{"$sum":1}}}])
+{ "_id" : "AAA", "total" : 2 }
+{ "_id" : "ABC", "total" : 1 }
+{ "_id" : null, "total" : 2 }
+>
+
+> db.users.aggregate(
+[{"$match":{"dept":"AAA"}},
+ {"$group":{"_id":"$dept","total":{"$sum":1}}}
+ ]
+ )
+{ "_id" : "AAA", "total" : 2 }
+>
+
+> db.users.aggregate([{"$match":{"dept":"AAA"}},{"$group":{"_id":"$dept","total":{"$sum":1}}},{"$sort": {"total": -1}} ])
+{ "_id" : "AAA", "total" : 2 }

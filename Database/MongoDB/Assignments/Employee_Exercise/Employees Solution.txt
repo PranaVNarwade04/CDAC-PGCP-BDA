@@ -1,0 +1,1699 @@
+use organization
+already on db organization
+db.employees.insertOne({_id:101,ename:'Pranav',job:'CLERK',sal:800,deptno:20})
+{
+  acknowledged: true,
+  insertedId: 101
+}
+db.employees.insertOne({_id:102,ename:'Soham',job:'Manager',sal:1000,deptno:10})
+{
+  acknowledged: true,
+  insertedId: 102
+}
+db.employees.insertOne({_id:103,ename:'Taniya',job:'Sales',sal:900,deptno:10})
+{
+  acknowledged: true,
+  insertedId: 103
+}
+db.employees.find()
+{
+  _id: 101,
+  ename: 'Pranav',
+  job: 'CLERK',
+  sal: 800,
+  deptno: 20
+}
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager',
+  sal: 1000,
+  deptno: 10
+}
+{
+  _id: 103,
+  ename: 'Taniya',
+  job: 'Sales',
+  sal: 900,
+  deptno: 10
+}
+db.employees.find().limit(2)
+{
+  _id: 101,
+  ename: 'Pranav',
+  job: 'CLERK',
+  sal: 800,
+  deptno: 20
+}
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager',
+  sal: 1000,
+  deptno: 10
+}
+db.employees.find({deptno:10},{ename:1,job:1})
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager'
+}
+{
+  _id: 103,
+  ename: 'Taniya',
+  job: 'Sales'
+}
+db.employees.insert(
+{
+ename:'WARD',
+job:'SALESMAN',
+sal:1250,
+hiredate:'22/02/1981',
+comm:500,
+deptno:30
+}
+)
+db.employees.insert(
+{
+ename:'JONES',
+job:'MANAGER',
+sal:2975,
+hiredate:'02/04/1981',
+deptno:20
+}
+)
+DeprecationWarning: Collection.insert() is deprecated. Use insertOne, insertMany, or bulkWrite.
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6af2fef7314b3266f6f6e8a4')
+  }
+}
+db.employees.insert(
+{
+ename:'MARTIN',
+job:'SALESMAN',
+sal:1250,
+hiredate:'28/09/1981',
+comm:1400,
+8
+deptno:30
+}
+)
+db.employees.insert(
+{
+ename:'BLAKE',
+job:'MANAGER',
+sal:2850,
+hiredate:'01/05/1981',
+deptno:30
+}
+)
+db.employees.insert(
+{
+ename:'CLARK',
+job:'MANAGER',
+sal:2450,
+hiredate:'09/06/1981',
+deptno:10
+}
+)
+db.employees.insert(
+{
+ename:'SCOTT',
+job:'ANALYST',
+sal:3000,
+hiredate:'19/04/1987',
+deptno:20
+}
+)
+db.employees.insert(
+{
+ename:'KING',
+job:'PRESIDENT',
+sal:5000,
+hiredate:'17/11/1981',
+deptno:10
+}
+)
+9
+db.employees.insert(
+{
+ename:'TURNER',
+job:'SALESMAN',
+sal:1500,
+hiredate:'08/09/1981',
+deptno:30
+}
+)
+db.employees.insert(
+{
+ename:'ADAMS',
+job:'CLERK',
+sal:1100,
+hiredate:'23/05/1987',
+deptno:20
+}
+)
+db.employees.insert(
+{
+ename:'JAMES',
+job:'CLERK',
+sal:950,
+hiredate:'03/12/1981',
+deptno:30
+}
+)
+db.employees.insert(
+{
+ename:'FORD',
+job:'ANALYST',
+sal:3000,
+hiredate:'03/12/1981',
+deptno:20
+}
+)
+db.employees.insert(
+{
+ename:'MILLER',
+job:'CLERK',
+10
+sal:1300,
+hiredate:'23/01/1982',
+deptno:10
+}
+)
+SyntaxError: Unexpected token (9:0)
+
+   7 | comm:1400,
+   8 | 8
+>  9 | deptno:30
+     | ^
+  10 | }
+  11 | )
+  12 | db.employees.insert(
+db.employees.insert(
+{
+ename:'MARTIN',
+job:'SALESMAN',
+sal:1250,
+hiredate:'28/09/1981',
+comm:1400,
+deptno:30})
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6af2ff52314b3266f6f6e8a5')
+  }
+}
+db.employees.insert(
+{
+ename:'BLAKE',
+job:'MANAGER',
+sal:2850,
+hiredate:'01/05/1981',
+deptno:30
+}
+)
+db.employees.insert(
+{
+ename:'CLARK',
+job:'MANAGER',
+sal:2450,
+hiredate:'09/06/1981',
+deptno:10
+}
+)
+db.employees.insert(
+{
+ename:'SCOTT',
+job:'ANALYST',
+sal:3000,
+hiredate:'19/04/1987',
+deptno:20
+}
+)
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6af2ff5a314b3266f6f6e8a8')
+  }
+}
+db.employees.insert(
+{
+ename:'KING',
+job:'PRESIDENT',
+sal:5000,
+hiredate:'17/11/1981',
+deptno:10
+}
+)
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6af2ff60314b3266f6f6e8a9')
+  }
+}
+db.employees.insert(
+{
+ename:'TURNER',
+job:'SALESMAN',
+sal:1500,
+hiredate:'08/09/1981',
+deptno:30
+}
+)
+db.employees.insert(
+{
+ename:'ADAMS',
+job:'CLERK',
+sal:1100,
+hiredate:'23/05/1987',
+deptno:20
+}
+)
+db.employees.insert(
+{
+ename:'JAMES',
+job:'CLERK',
+sal:950,
+hiredate:'03/12/1981',
+deptno:30
+}
+)
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6af2ff69314b3266f6f6e8ac')
+  }
+}
+db.employees.insert(
+{
+ename:'FORD',
+job:'ANALYST',
+sal:3000,
+hiredate:'03/12/1981',
+deptno:20
+}
+)
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6af2ff73314b3266f6f6e8ad')
+  }
+}
+db.employees.insert(
+{
+ename:'MILLER',
+job:'CLERK',
+10
+sal:1300,
+hiredate:'23/01/1982',
+deptno:10
+}
+)
+SyntaxError: Unexpected token (6:0)
+
+  4 | job:'CLERK',
+  5 | 10
+> 6 | sal:1300,
+    | ^
+  7 | hiredate:'23/01/1982',
+  8 | deptno:10
+  9 | }
+db.employees.insert(
+{
+ename:'MILLER',
+job:'CLERK',
+sal:1300,
+hiredate:'23/01/1982',
+deptno:10
+}
+)
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6af2ff82314b3266f6f6e8ae')
+  }
+}
+db.employees.find()
+{
+  _id: 101,
+  ename: 'Pranav',
+  job: 'CLERK',
+  sal: 800,
+  deptno: 20
+}
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager',
+  sal: 1000,
+  deptno: 10
+}
+{
+  _id: 103,
+  ename: 'Taniya',
+  job: 'Sales',
+  sal: 900,
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ac'),
+  ename: 'JAMES',
+  job: 'CLERK',
+  sal: 950,
+  hiredate: '03/12/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+db.employees.find().count()
+15
+show collections
+employees
+db.employees.getIndexes
+[Function: getIndexes] AsyncFunction {
+  apiVersions: [ 1, Infinity ],
+  serverVersions: [ '3.2.0', '999.999.999' ],
+  returnsPromise: true,
+  topologies: [ 'ReplSet', 'Standalone', 'Sharded', 'LoadBalanced' ],
+  returnType: { type: 'unknown', attributes: {} },
+  deprecated: false,
+  platforms: [ 'Compass', 'Browser', 'CLI' ],
+  isDirectShellCommand: false,
+  acceptsRawInput: false,
+  shellCommandCompleter: undefined,
+  newShellCommandCompleter: undefined,
+  help: [Function (anonymous)] Help
+}
+db.employees.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_', ns: 'organization.employees' }
+]
+db.employees.indexes.find()
+db.system.indexes.find()
+db.employees.CreateIndex({sal:1})
+TypeError: db.employees.CreateIndex is not a function
+db.employees.createIndex({sal:1})
+sal_1
+db.employees.createIndex({sal:1})
+sal_1
+db.employees.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_', ns: 'organization.employees' },
+  { v: 2, key: { sal: 1 }, name: 'sal_1', ns: 'organization.employees' }
+]
+db.employees.createIndex({deptno:1})
+deptno_1
+db.employees.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_', ns: 'organization.employees' },
+  { v: 2, key: { sal: 1 }, name: 'sal_1', ns: 'organization.employees' },
+  {
+    v: 2,
+    key: { deptno: 1 },
+    name: 'deptno_1',
+    ns: 'organization.employees'
+  }
+]
+db.employees.dropIndex({sal:1})
+{ nIndexesWas: 3, ok: 1 }
+db.employees.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_', ns: 'organization.employees' },
+  {
+    v: 2,
+    key: { deptno: 1 },
+    name: 'deptno_1',
+    ns: 'organization.employees'
+  }
+]
+db.employees.find({sal:{gt:1000}})
+db.employees.find({sal:{$gt:1000}})
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+db.employees.find({sal:{$gt:1000}}).count()
+11
+db.employees.find({$and[{sal:{gt:900}},{ename:'smith'}])
+SyntaxError: Unexpected token, expected "," (1:23)
+
+> 1 | db.employees.find({$and[{sal:{gt:900}},{ename:'smith'}])
+    |                        ^
+db.employees.find({$and[{sal:{$gt:900}},{ename:'smith'}])
+SyntaxError: Unexpected token, expected "," (1:23)
+
+> 1 | db.employees.find({$and[{sal:{$gt:900}},{ename:'smith'}])
+    |                        ^
+db.employees.find({$and{sal:{$gt:900}},{ename:'smith'})
+SyntaxError: Unexpected token, expected "," (1:23)
+
+> 1 | db.employees.find({$and{sal:{$gt:900}},{ename:'smith'})
+    |                        ^
+db.employees.find({$and({sal:{$gt:900}},{ename:'smith'}))
+SyntaxError: Unexpected token (1:34)
+
+> 1 | db.employees.find({$and({sal:{$gt:900}},{ename:'smith'}))
+    |                                   ^
+db.employees.find({$and({sal:{$gt:900}},{ename:'smith'})})
+SyntaxError: Unexpected token (1:34)
+
+> 1 | db.employees.find({$and({sal:{$gt:900}},{ename:'smith'})})
+    |                                   ^
+db.employees.find({$and:({sal:{$gt:900}},{ename:'smith'})})
+MongoServerError[BadValue]: $and must be an array
+db.employees.find({$and:[{sal:{$gt:900}},{ename:'smith'}]})
+db.employees.find({$and:[{sal:{$gt:900}},{ename:'smith'}]})
+db.employees.find({})
+{
+  _id: 101,
+  ename: 'Pranav',
+  job: 'CLERK',
+  sal: 800,
+  deptno: 20
+}
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager',
+  sal: 1000,
+  deptno: 10
+}
+{
+  _id: 103,
+  ename: 'Taniya',
+  job: 'Sales',
+  sal: 900,
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ac'),
+  ename: 'JAMES',
+  job: 'CLERK',
+  sal: 950,
+  hiredate: '03/12/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+db.employees.find({
+  SAL:{$gt:1000},
+  ENAME:'smith'
+})
+db.employees.find({
+  or[
+  SAL:{$gt:1000},
+  ENAME:'smith'
+]})
+SyntaxError: Unexpected token, expected "," (2:4)
+
+  1 | db.employees.find({
+> 2 |   or[
+    |     ^
+  3 |   SAL:{$gt:1000},
+  4 |   ENAME:'smith'
+  5 | ]})
+db.employees.find({
+  $or[
+  SAL:{$gt:1000},
+  ENAME:'smith'
+]})
+SyntaxError: Unexpected token, expected "," (2:5)
+
+  1 | db.employees.find({
+> 2 |   $or[
+    |      ^
+  3 |   SAL:{$gt:1000},
+  4 |   ENAME:'smith'
+  5 | ]})
+db.employees.find({
+  $or:[
+  SAL:{$gt:1000},
+  ENAME:'smith'
+]})
+SyntaxError: Unexpected token, expected "," (3:5)
+
+  1 | db.employees.find({
+  2 |   $or:[
+> 3 |   SAL:{$gt:1000},
+    |      ^
+  4 |   ENAME:'smith'
+  5 | ]})
+db.employees.find({$or:[SAL:{$gt:1000},ENAME:'smith']})
+SyntaxError: Unexpected token, expected "," (1:27)
+
+> 1 | db.employees.find({$or:[SAL:{$gt:1000},ENAME:'smith']})
+    |                            ^
+db.employees.find({$or:[{ename:"smith"},{sal:{$gt:900}}]});
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager',
+  sal: 1000,
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ac'),
+  ename: 'JAMES',
+  job: 'CLERK',
+  sal: 950,
+  hiredate: '03/12/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+db.employees.find({$or:[{ename:"smith"},{sal:{$gt:900}}]}).limit(1)
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager',
+  sal: 1000,
+  deptno: 10
+}
+db.employees.find({$and:[{ename:"smith"},{sal:{$gt:900}}]}).limit(1)
+db.employees.find({$or:[{sal:{$gt:1000}},{ename:'Smith'}]})
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+db.employees.find({$or:[{SAL:{$gt:1000}},{ENAME:'smith'}]})
+db.employees.find({$or:[{sal:{$gt:1000}},{ename:'smith'}]})
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+db.employees.find({$or:[SAL:{$gt:1000},ENAME:'smith']})
+SyntaxError: Unexpected token, expected "," (1:27)
+
+> 1 | db.employees.find({$or:[SAL:{$gt:1000},ENAME:'smith']})
+    |                            ^
+db.employees.find({$or:[sal:{$gt:1000},ename:'smith']})
+SyntaxError: Unexpected token, expected "," (1:27)
+
+> 1 | db.employees.find({$or:[sal:{$gt:1000},ename:'smith']})
+    |                            ^
+db.employees.find({$or:[{SAL:{$gt:1000}},{ENAME:'smith'}]})
+db.employees.find({$or:[{sal:{$gt:1000}},{ename:'smith'}]})
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+db.employees.find({$or:[{sal:{$gt:1000}},{ename:'smith'}]}).limit(2)
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+db.employees.find({},{_id:0,ename:1}).limit(2)
+{
+  ename: 'Pranav'
+}
+{
+  ename: 'Soham'
+}
+var cursor=db.employees.find()
+while(cursor.hasNext()) printjson(cursor.next())
+{ _id: 101, ename: 'Pranav', job: 'CLERK', sal: 800, deptno: 20 }
+{ _id: 102, ename: 'Soham', job: 'Manager', sal: 1000, deptno: 10 }
+{ _id: 103, ename: 'Taniya', job: 'Sales', sal: 900, deptno: 10 }
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a3'),
+  ename: 'WARD',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '22/02/1981',
+  comm: 500,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff52314b3266f6f6e8a5'),
+  ename: 'MARTIN',
+  job: 'SALESMAN',
+  sal: 1250,
+  hiredate: '28/09/1981',
+  comm: 1400,
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8aa'),
+  ename: 'TURNER',
+  job: 'SALESMAN',
+  sal: 1500,
+  hiredate: '08/09/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ab'),
+  ename: 'ADAMS',
+  job: 'CLERK',
+  sal: 1100,
+  hiredate: '23/05/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff69314b3266f6f6e8ac'),
+  ename: 'JAMES',
+  job: 'CLERK',
+  sal: 950,
+  hiredate: '03/12/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff82314b3266f6f6e8ae'),
+  ename: 'MILLER',
+  job: 'CLERK',
+  sal: 1300,
+  hiredate: '23/01/1982',
+  deptno: 10
+}
+var cursor=db.employees.find()
+while(cursor.{dept_no:10}()) printjson(cursor.next())
+SyntaxError: Unexpected token (2:13)
+
+  1 | var cursor=db.employees.find()
+> 2 | while(cursor.{dept_no:10}()) printjson(cursor.next())
+    |              ^
+  3 |
+db.employees.find({},{_id:0,ename:1}).sort({sal:1}).limit(5)
+{
+  ename: 'Pranav'
+}
+{
+  ename: 'Taniya'
+}
+{
+  ename: 'JAMES'
+}
+{
+  ename: 'Soham'
+}
+{
+  ename: 'ADAMS'
+}
+db.employees.find({},{_id:0,ename:1,sal:1}).sort({sal:1}).limit(5)
+{
+  ename: 'Pranav',
+  sal: 800
+}
+{
+  ename: 'Taniya',
+  sal: 900
+}
+{
+  ename: 'JAMES',
+  sal: 950
+}
+{
+  ename: 'Soham',
+  sal: 1000
+}
+{
+  ename: 'ADAMS',
+  sal: 1100
+}
+db.employees.find({},{_id:0,ename:1,sal:1}).sort({sal:-1}).limit(5)
+{
+  ename: 'KING',
+  sal: 5000
+}
+{
+  ename: 'SCOTT',
+  sal: 3000
+}
+{
+  ename: 'FORD',
+  sal: 3000
+}
+{
+  ename: 'JONES',
+  sal: 2975
+}
+{
+  ename: 'BLAKE',
+  sal: 2850
+}
+db.employees.find({},{_id:0,ename:1,sal:1}).sort({sal:-1}).limit(5).skip(1)
+{
+  ename: 'SCOTT',
+  sal: 3000
+}
+{
+  ename: 'FORD',
+  sal: 3000
+}
+{
+  ename: 'JONES',
+  sal: 2975
+}
+{
+  ename: 'BLAKE',
+  sal: 2850
+}
+{
+  ename: 'CLARK',
+  sal: 2450
+}
+db.employees.find({},{_id:0,ename:1,sal:1}).sort({sal:1}).limit(5).skip(2)
+{
+  ename: 'JAMES',
+  sal: 950
+}
+{
+  ename: 'Soham',
+  sal: 1000
+}
+{
+  ename: 'ADAMS',
+  sal: 1100
+}
+{
+  ename: 'WARD',
+  sal: 1250
+}
+{
+  ename: 'MARTIN',
+  sal: 1250
+}
+db.employees.find({sal:{gt:1500}})
+db.employees.find({sal:{gt:100}})
+db.employees.find({sal:{$gt 1500}})
+SyntaxError: Unexpected token, expected "," (1:28)
+
+> 1 | db.employees.find({sal:{$gt 1500}})
+    |                             ^
+db.employees.find({sal:{$gt:1500}})
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff60314b3266f6f6e8a9'),
+  ename: 'KING',
+  job: 'PRESIDENT',
+  sal: 5000,
+  hiredate: '17/11/1981',
+  deptno: 10
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+db.employees.find({sal:{$gt:1500}}).limit(3)
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2975,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2850,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+db.employees.find({sal:{$gt:1500}}).count()
+6
+db.employees.find({sal:{$gt:1500}}).limit(3).count()
+3
+db.employees.updateOne({job:'Manager'},{$set:{sal:2000}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.employees.find({job:'Manager'})
+{
+  _id: 102,
+  ename: 'Soham',
+  job: 'Manager',
+  sal: 2000,
+  deptno: 10
+}
+db.employees.findall({job:'Manager'})
+TypeError: db.employees.findall is not a function
+db.employees.findmany({job:'Manager'})
+TypeError: db.employees.findmany is not a function
+db.employees.findMany({job:'Manager'})
+TypeError: db.employees.findMany is not a function
+db.employees.find({ename:'CLARK'})
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2450,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+db.employees.updateMany({job:'Manager'},{$set:{sal:2000}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.employees.updateMany({job:'MANAGER'},{$set:{sal:2000}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+db.employees.find({job:'MANAGER'})
+{
+  _id: ObjectId('6af2fef7314b3266f6f6e8a4'),
+  ename: 'JONES',
+  job: 'MANAGER',
+  sal: 2000,
+  hiredate: '02/04/1981',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a6'),
+  ename: 'BLAKE',
+  job: 'MANAGER',
+  sal: 2000,
+  hiredate: '01/05/1981',
+  deptno: 30
+}
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a7'),
+  ename: 'CLARK',
+  job: 'MANAGER',
+  sal: 2000,
+  hiredate: '09/06/1981',
+  deptno: 10
+}
+db.employees.updateMany({job:'ANALYST'},{$inc:{sal:500}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.employees.find({job:'ANALYST'})
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3500,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3500,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+db.employees.updateMany({job:'ANALYST'},{$inc:{sal:-500}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.employees.find({job:'ANALYST'})
+{
+  _id: ObjectId('6af2ff5a314b3266f6f6e8a8'),
+  ename: 'SCOTT',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '19/04/1987',
+  deptno: 20
+}
+{
+  _id: ObjectId('6af2ff73314b3266f6f6e8ad'),
+  ename: 'FORD',
+  job: 'ANALYST',
+  sal: 3000,
+  hiredate: '03/12/1981',
+  deptno: 20
+}
+db.employees.updateMany({job:'ANALYST'},{$inc:{sal:-500}},{upsert:true})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.employees.updateMany({job:'NEWBIE'},{$inc:{sal:-500}},{upsert:true})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6af30cceb016167469960acc'),
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+db.employees.find({job:'NEWBIE'}
+SyntaxError: Unexpected token, expected "," (1:32)
+
+> 1 | db.employees.find({job:'NEWBIE'}
+    |                                 ^
+db.employees.find({job:'NEWBIE'})
+{
+  _id: ObjectId('6af30cceb016167469960acc'),
+  job: 'NEWBIE',
+  sal: -500
+}
+db.employees.remove({ename='Taniya'})
+SyntaxError: Invalid shorthand property initializer. (1:26)
+
+> 1 | db.employees.remove({ename='Taniya'})
+    |                           ^
+db.employees.remove({ename:'Taniya'})
+DeprecationWarning: Collection.remove() is deprecated. Use deleteOne, deleteMany, findOneAndDelete, or bulkWrite.
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.employees.find().count()
+15
+db.employees.drop()
+true
+organization
+Selection deleted
+
+

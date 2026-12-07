@@ -1,0 +1,216 @@
+
+SELECT TO_CHAR
+    (SYSDATE, 'MM-DD-YYYY HH24:MI:SS') "NOW"
+     FROM DUAL;
+
+
+
+sub-query
+
+1. Write a query to display employees earning salary greater than JONES? 
+
+
+SELECT SAL FROM EMP WHERE ENAME='JONES'; --subquery
+
+
+select ename, sal from emp where sal > subquery
+
+
+2. Write a query to display employees who are having the same job as MILLER. 
+
+select job from emp where ename ='MILLER'; -- subquery
+
+select ename, job from emp where job = subquery 
+
+
+and now for the above query, dont show millers record. 
+
+select ename, job from emp where job = subquery AND ENAME != 'MILLER';
+
+
+3. write a query to display emp with most exp. 
+
+which hiredate i should choose max or min??
+
+SQL> SELECT ENAME,HIREDATE FROM EMP
+  2  WHERE HIREDATE=(SELECT MIN(HIREDATE) FROM EMP);
+
+ENAME      HIREDATE
+---------- ---------
+SMITH      17-DEC-80
+
+SQL> SELECT ENAME,HIREDATE FROM EMP
+  2  WHERE SYSDATE-HIREDATE=(SELECT MAX(SYSDATE-HIREDATE) FROM EMP);
+
+ENAME      HIREDATE
+---------- ---------
+SMITH      17-DEC-80
+
+SQL> SELECT ENAME,HIREDATE FROM EMP
+  2  WHERE MONTHS_BETWEEN(SYSDATE,HIREDATE)=
+  3                             (SELECT MAX(MONTHS_BETWEEN(SYSDATE,HIREDATE))
+  4                              FROM EMP);
+
+ENAME      HIREDATE
+---------- ---------
+SMITH      17-DEC-80
+
+
+4. write a query to display emp earning salary greater than avg sal of SALES dept.
+
+
+here , i should first identify the deptno of SALES, then find the AVG sal of SALES dept. then required to emp earning more than that.
+
+select deptno from dept where dname ='SALES' -subquery1
+
+select avg(sal) from emp where deptno = subquery1  ----subquery2
+
+select ename,sal, deptno from emp where sal > subquery2
+
+
+5. select employees whose manager is KING.
+
+here we should first identify the empno of KING.
+then find out all those emp whose mangaer id KING's id.
+
+select empno from emp where ename='KING'; ---subquery
+
+select ename from emp 
+where mgr = subquery;
+
+
+
+JOINS
+
+
+write a query  that will give info about emp and the dept location where they are working.
+
+so simple select will not fetch me the result.
+
+so how do i solve this problem??
+
+To solve this problem, i can see that some cols are common in the tables.
+
+
+select empno, ename , e.deptno, d.deptno,dname , loc from emp e, dept d
+
+SQL> SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+  2  FROM emp e,dept d;
+
+something went wrong here....
+
+we had 14 rows in emp table and 4 rows in dept table 
+and we r getting here 14 * 4 rows. it gave the cartesian product or cross join. this kind of joins are not useful.
+the correct rows are only those who have thier matching deptno col value.
+
+
+select empno, ename , e.deptno, d.deptno,dname , loc from emp e, dept d
+where e.deptno = d.deptno
+
+
+since equal sign so equi join or inner join
+
+
+now, 
+
+i have emp table and salgrade is another table.
+
+salgrade tells me what is the highsal and low sal for each grade.
+
+now i have emp table where i have emp and their sal. 
+
+so my question is get the emp name and his grade.
+
+
+non-equi join
+
+select e.ename,e.sal,s.grade
+from emp e, salgrade s
+where e.sal between s.losal and s.hisal
+
+so no equal sign so called as non-equi join.
+
+
+SQL> SELECT e.empno,e.ename,e.job,e.sal,s.grade
+  2  FROM emp e INNER JOIN salgrade s
+  3  ON e.sal BETWEEN s.losal AND s.hisal;
+
+
+SQL> CREATE TABLE EMPGRADE
+  2  AS
+  3  SELECT e.empno,e.ename,e.job,e.sal,s.grade
+  4  FROM emp e INNER JOIN salgrade s
+  5  ON e.sal BETWEEN s.losal AND s.hisal;
+
+
+
+write a query that will display emp name and his manager's name.
+
+select e1.ename , e2.ename 
+from emp e1, emp e2
+where e1.mgr = e2.empno
+
+SQL> SELECT e.ename empname,e.sal empsal,m.ename mgrname,m.sal mgrsal
+  2  FROM emp e INNER JOIN emp m
+  3  ON e.mgr=m.empno;
+
+
+above is self join
+
+
+left outer join
+
+to display department details for each employee and also to display the employee details for whom no department has been assigned.
+
+
+SQL> UPDATE EMP SET DEPTNO=NULL WHERE EMPNO=7934;
+commit
+
+SQL> SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+  2  FROM emp e LEFT OUTER JOIN dept d
+  3  ON e.deptno=d.deptno;
+
+
+IGHT OUTER JOIN
+---------------------
+-Eg: to display employee details present in each department and also display department
+details in which no employees are present.
+
+SQL> 
+  1  SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+  2  FROM emp e RIGHT OUTER JOIN dept d
+  3* ON e.deptno=d.deptno
+
+
+FULL OUTER JOIN
+--------------------
+
+SQL>
+  1  SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+  2  FROM emp e FULL OUTER JOIN dept d
+  3* ON e.deptno=d.deptno
+
+Implement CROSS JOIN using ANSI SQL standard syntax
+-------------------------------------------------------------
+SQL> SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+  2  FROM emp e CROSS JOIN dept d;
+
+Joining more than 2 tables:
+-----------------------------
+-When you are joining 'N' number of tables, you must use 'N-1' number of join conditions
+
+Eg: joining EMP,DEPT & SALGRADE tables
+SQL> SELECT e.empno,e.ename,e.job,e.sal,s.grade,e.deptno,d.dname,d.loc
+  2  FROM emp e INNER JOIN dept d
+  3  ON e.deptno=d.deptno
+  4  INNER JOIN salgrade s
+  5  ON e.sal BETWEEN s.losal AND s.hisal;
+
+
+
+
+
+
+
+
+

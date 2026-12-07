@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-09-01 10:15:30",
+    "user_id": "USR102",
+    "endpoint": "/api/v1/predict",
+    "status_code": 200
+  },
+  {
+    "timestamp": "2026-09-01 10:15:32",
+    "user_id": "USR105",
+    "endpoint": "/api/v1/login",
+    "status_code": 200
+  },
+  {
+    "timestamp": "2026-09-01 10:16:01",
+    "user_id": "USR102",
+    "endpoint": "/api/v1/dashboard",
+    "status_code": 200
+  },
+  {
+    "timestamp": "2026-09-01 10:16:45",
+    "user_id": "USR301",
+    "endpoint": "/api/v1/admin/settings",
+    "status_code": 403
+  },
+  {
+    "timestamp": "2026-09-01 10:17:12",
+    "user_id": "USR108",
+    "endpoint": "/api/v1/checkout",
+    "status_code": 500
+  },
+  {
+    "timestamp": "2026-09-01 10:18:00",
+    "user_id": "USR110",
+    "endpoint": "/api/v1/items",
+    "status_code": 200
+  },
+  {
+    "timestamp": "2026-09-01 10:19:22",
+    "user_id": "USR102",
+    "endpoint": "/api/v1/logout",
+    "status_code": 200
+  },
+  {
+    "timestamp": "2026-09-01 10:20:05",
+    "user_id": "USR204",
+    "endpoint": "/api/v1/missing-page",
+    "status_code": 404
+  }
+]

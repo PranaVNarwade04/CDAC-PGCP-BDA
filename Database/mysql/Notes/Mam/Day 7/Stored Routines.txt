@@ -1,0 +1,171 @@
+Stored Routines
+A stored routine is a collection of SQL statements stored in the MySQL database that can be executed whenever required.
+
+MySQL supports two major types of stored routines:
+- Stored Procedure: Performs one or more operations and can return result sets or values through parameters.
+- Stored Function: Performs a computation and returns a single value using RETURN.
+
+Stored Procedure vs Stored Function
+Feature			Stored Procedure		Stored Function
+Creation		CREATE PROCEDURE		CREATE FUNCTION
+Execution		CALL				SELECT or SQL expression
+Return value		Optional, via OUT/INOUT		using RETURN
+Parameters		IN, OUT, INOUT			IN only
+Multiple result sets	Yes				No
+
+
+DELIMITER
+MySQL normally uses the semicolon (;) to terminate SQL statements.
+However, stored procedures and functions contain multiple SQL statements, each ending with a semicolon.
+Therefore, when using the MySQL command-line client or Workbench scripts, we temporarily change the delimiter.
+
+Stored Procedures
+1. Procedure Without Parameters
+Example 1: Display all employees
+
+DELIMITER //
+
+CREATE PROCEDURE GetAllEmployees()
+BEGIN
+    SELECT * FROM EMP;
+END //
+
+DELIMITER ;
+
+Execution: 
+CALL GetAllEmployees();
+
+2. Procedure With IN Parameter
+An IN parameter passes a value into the procedure.
+
+Display employees belonging to a given department.
+DELIMITER //
+
+CREATE PROCEDURE GetEmployeesByDept(
+    IN p_deptno INT
+)
+BEGIN
+    SELECT EMPNO, ENAME, JOB, SAL
+    FROM EMP
+    WHERE DEPTNO = p_deptno;
+END //
+
+DELIMITER ;
+
+CALL GetEmployeesByDept(20);
+CALL GetEmployeesByDept(30);
+
+
+3. Procedure With Multiple IN Parameters
+DELIMITER //
+
+CREATE PROCEDURE GetEmployeesBySalary(
+    IN p_min_sal DECIMAL(7,2),
+    IN p_max_sal DECIMAL(7,2)
+)
+BEGIN
+    SELECT EMPNO, ENAME, SAL
+    FROM EMP
+    WHERE SAL BETWEEN p_min_sal AND p_max_sal
+    ORDER BY SAL;
+END //
+
+DELIMITER ;
+
+CALL GetEmployeesBySalary(2000, 3500);
+
+4. Procedure With OUT Parameter
+An OUT parameter returns a value to the calling program.
+
+Find the total number of employees in a department
+
+DELIMITER //
+
+CREATE PROCEDURE CountEmployees(
+    IN p_deptno INT,
+    OUT p_total INT
+)
+BEGIN
+    SELECT COUNT(*)
+    INTO p_total
+    FROM EMP
+    WHERE DEPTNO = p_deptno;
+END //
+
+DELIMITER ;
+
+CALL CountEmployees(30, @total);  ---@total is a user-defined session variable used to store the output returned by the stored procedure.
+
+Here, SELECT ... INTO stores the result of a query into a variable.
+
+5. Procedure With INOUT Parameter
+An INOUT parameter receives an initial value, modifies it, and returns the updated value.
+
+Increase a supplied salary by a specified percentage
+DELIMITER //
+
+CREATE PROCEDURE IncreaseSalaryValue(
+    INOUT p_salary DECIMAL(10,2),
+    IN p_percent DECIMAL(5,2)
+)
+BEGIN
+    SET p_salary =
+        p_salary + (p_salary * p_percent / 100);
+END //
+
+DELIMITER ;
+
+Execution:
+SET @salary = 2000;
+CALL IncreaseSalaryValue(@salary, 10);
+SELECT @salary AS UpdatedSalary;
+
+It modifies the variable, not the employee's salary stored in the table.
+
+7. Local Variables Using DECLARE
+Local variables are declared inside a BEGIN ... END block.
+
+Find the average salary of a department
+DELIMITER //
+CREATE PROCEDURE DepartmentAverageSalary(IN p_deptno INT)
+BEGIN
+    DECLARE v_avg_salary DECIMAL(10,2);
+
+    SELECT AVG(SAL)    
+    INTO v_avg_salary
+    FROM EMP
+    WHERE DEPTNO = p_deptno;
+
+    SELECT v_avg_salary AS AverageSalary;
+END //
+
+DELIMITER ;
+
+CALL DepartmentAverageSalary(10);
+
+DECLARE statements must appear at the beginning of their BEGIN ... END block, before executable statements.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

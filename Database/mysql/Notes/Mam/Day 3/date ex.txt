@@ -1,0 +1,57 @@
+select now();
+select curdate();
+use example;
+
+create table test1(
+   tdate date,
+   ttime1  time
+);
+
+insert into test1 values(curdate(), current_time());
+select * from test1;
+drop table test1;
+
+insert into test1 values('2020-05-10', null);
+insert into test1 values(STR_TO_DATE('06-01-2019', '%m-%d-%Y'),null)
+
+
+the date formats in Mysql
+
+
+SELECT DATE_FORMAT('2020-10-04 22:23:00', '%W %M %Y');
+
+SELECT DATE_FORMAT('2020-10-04 22:23:00', '%H:%i:%s');
+        -> '22:23:00'
+SELECT DATE_FORMAT('2020-10-04 22:23:00',
+                  '%D %y %a %d %m %b %j');
+  
+SELECT DATE_FORMAT('2020-10-04 22:23:00',
+                 '%H %k %I %r %T %S %w');
+
+SELECT DATE_FORMAT('2020-01-01', '%X %V');
+
+SELECT DATE_FORMAT('2020-06-00', '%d');
+SELECT DATE_FORMAT('2020-06-10', '%m');
+SELECT DATE_FORMAT('2020-06-10', '%y');
+
+help 'date_add';
+
+sELECT DATE_ADD('2020-01-02', INTERVAL 31 DAY);
+SELECT DAYOFMONTH('2020-11-00'), MONTH('2020-00-00');
+
+
+SELECT YEAR('2021-01-01');
+
+SELECT UNIX_TIMESTAMP('2020-03-27 03:00:00');
+
+SELECT FROM_UNIXTIME(1585258200);
+SELECT TO_SECONDS('0000-00-00');
+show warnings;
+
+SELECT NOW(), SLEEP(2), NOW();
+select (DATE(NOW())); 
+select CONCAT(CURDATE(), ' ', CURTIME());
+SELECT CONVERT("2017-08-29", DATE);
+SELECT CONVERT(150, CHAR);
+SELECT CONVERT("14:06:10", TIME);
+SELECT CAST("2017-08-29" AS DATE);

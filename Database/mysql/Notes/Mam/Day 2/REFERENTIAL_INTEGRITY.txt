@@ -1,0 +1,46 @@
+REFERENTIAL INTEGRITY 
+
+create table t10(
+id int(3) NOT NULL,
+data varchar(10) NOT NULL,
+CONSTRAINT t10_pk PRIMARY KEY(id)); 
+
+create table t11(
+id int(3) NOT NULL PRIMARY KEY,
+data varchar(10) NOT NULL,
+rel_id int(3),
+CONSTRAINT FOREIGN KEY (rel_id) REFERENCES t10(id) ON DELETE CASCADE); 
+
+-----option1 ON delete CASCADE
+-----option2 ON DELETE SET NULL
+-----option3 ON DELETE RESTRICT
+
+INSERT INTO t10(id,data)
+VALUES (001,'blah');
+
+
+INSERT INTO t10(id,data)
+VALUES (002,'foo');
+
+INSERT INTO t10(id,data)
+VALUES (003,'bar');
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (101,'apple', 001);
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (102,'Orange', 001);
+
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (103,'Invalid', 002);
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (105,'Orange', 005);
+
+Gives ORA-02291: integrity constraint (KARUNA.T11_PK) violated - parent key not found
+
+Delete from t10 where id =001; 
+select * from t11;
+
+

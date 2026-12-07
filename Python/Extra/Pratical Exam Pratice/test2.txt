@@ -1,0 +1,18 @@
+ID: 1 
+Title: Python Programming 
+Author: John Zelle 
+Genre: Techinical 
+Price: 650.0 
+Copies: Python Programming \]n--------------------------------------------------------------------------------
+ID: 2 
+Title: Clean Code 
+Author: Robert Martin 
+Genre: Techinical 
+Price: 950 
+Copies: Clean Code \]n--------------------------------------------------------------------------------
+ID: 3 
+Title: Harry Potter 
+Author: Joanne Rowling 
+Genre: Fictional 
+Price: 3100 
+Copies: Harry Potter \]n--------------------------------------------------------------------------------

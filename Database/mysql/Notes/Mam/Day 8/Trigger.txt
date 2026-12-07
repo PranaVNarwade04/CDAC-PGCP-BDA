@@ -1,0 +1,155 @@
+Trigger is a stored database program that executes automatically  on specified event occurs on a table.
+
+Unlike stored procedures, which must be explicitly called using CALL, triggers execute automatically when the associated event occurs.
+
+For example, when an employee's salary is updated, a trigger can automatically record the old and new salary in an audit table.
+
+Types of MySQL triggers
+
+  Trigger		When it executes
+BEFORE INSERT		Before a new record is inserted
+AFTER INSERT		After a new record is inserted
+BEFORE UPDATE		Before an existing record is updated
+AFTER UPDATE		After an existing record is updated
+BEFORE DELETE		Before an existing record is deleted
+AFTER DELETE		After an existing record is deleted
+
+Syntax
+
+DELIMITER //
+CREATE TRIGGER trigger_name
+BEFORE INSERT ON table_name  --Specifies execution timing
+FOR EACH ROW
+
+BEGIN
+    -- SQL statements Specifies the event
+END //
+
+DELIMITER ;
+
+MySQL provides two special row references inside triggers:
+- OLD.column_name – The existing value before the operation.
+- NEW.column_name – The incoming or updated value.
+
+For eg: what will the old and new value after event
+Trigger event	OLD		NEW
+INSERT		Not available	Available
+UPDATE		Available	Available
+DELETE		Available	Not available
+
+Ex 1 -If the salary is less than 800, automatically set it to 800 instead of rejecting the insertion.
+
+DELIMITER //
+
+CREATE TRIGGER before_emp_insert
+BEFORE INSERT ON EMP
+FOR EACH ROW
+BEGIN
+    IF NEW.SAL < 800 THEN
+        SET NEW.SAL = 800;
+    END IF;
+END //
+
+DELIMITER ;
+
+test the trigger:
+INSERT INTO EMP (EMPNO, ENAME, JOB, SAL, DEPTNO)
+VALUES (8001, 'RAHUL', 'CLERK', 500, 20);
+
+Ex2:
+AFTER INSERT – Maintain Employee Insertion Log
+Automatically record the employee number and insertion time whenever a new employee is added.
+
+create a log table;
+CREATE TABLE EMP_INSERT_LOG (
+    LOG_ID INT AUTO_INCREMENT PRIMARY KEY,
+    EMPNO INT,
+    ENAME VARCHAR(10),
+    INSERTED_AT DATETIME
+);
+
+DELIMITER //
+
+CREATE TRIGGER after_emp_insert
+AFTER INSERT ON EMP
+FOR EACH ROW
+BEGIN
+    INSERT INTO EMP_INSERT_LOG
+    (EMPNO, ENAME, INSERTED_AT)
+    VALUES
+    (NEW.EMPNO, NEW.ENAME, NOW());
+END //
+
+DELIMITER ;
+
+INSERT INTO EMP
+(EMPNO, ENAME, JOB, SAL, DEPTNO)
+VALUES
+(8003, 'NEHA', 'ANALYST', 3500, 20);
+
+SELECT * FROM EMP_INSERT_LOG;
+
+3. AFTER UPDATE – Maintain Salary History
+Whenever an employee's salary changes, store the previous salary, updated salary, difference, and modification time.
+
+Create the audit table:
+CREATE TABLE EMP_SALARY_AUDIT (
+    AUDIT_ID INT AUTO_INCREMENT PRIMARY KEY,
+    EMPNO INT,
+    OLD_SAL DECIMAL(7,2),
+    NEW_SAL DECIMAL(7,2),
+    SAL_DIFFERENCE DECIMAL(9,2),
+    CHANGED_ON DATETIME
+);
+
+DELIMITER //
+
+CREATE TRIGGER after_salary_change
+AFTER UPDATE ON EMP
+FOR EACH ROW
+BEGIN
+    IF NOT (OLD.SAL <=> NEW.SAL) THEN
+
+        INSERT INTO EMP_SALARY_AUDIT
+        (EMPNO, OLD_SAL, NEW_SAL,
+         SAL_DIFFERENCE, CHANGED_ON)
+        VALUES
+        (NEW.EMPNO, OLD.SAL, NEW.SAL,
+         NEW.SAL - OLD.SAL, NOW());
+
+    END IF;
+END //
+
+DELIMITER ;
+
+4. AFTER DELETE – Maintain Deleted Employee History
+
+CREATE TABLE EMP_DELETE_LOG (
+    LOG_ID INT AUTO_INCREMENT PRIMARY KEY,
+    EMPNO INT,
+    ENAME VARCHAR(10),
+    JOB VARCHAR(9),
+    SAL DECIMAL(7,2),
+    DELETED_ON DATETIME
+);
+
+DELIMITER //
+
+CREATE TRIGGER after_emp_delete
+AFTER DELETE ON EMP
+FOR EACH ROW
+BEGIN
+    INSERT INTO EMP_DELETE_LOG
+    (EMPNO, ENAME, JOB, SAL, DELETED_ON)
+    VALUES
+    (OLD.EMPNO, OLD.ENAME,
+     OLD.JOB, OLD.SAL, NOW());
+END //
+
+DELIMITER ;
+
+DELETE FROM EMP
+WHERE EMPNO = 8002;
+
+SELECT * FROM EMP_DELETE_LOG;
+

@@ -1,0 +1,5 @@
+1|Python Programming|John Zelle|Techinical|650.0|15
+2|Clean Code|Robert Martin|Techinical|950|8
+3|Harry Potter|Joanne Rowling|Fictional|3100|25
+4|Python With Me|Pranav Narwade|Technical|399.0|20
+6|Python Unleashed|Hemant Singh|Technical|199.0|45

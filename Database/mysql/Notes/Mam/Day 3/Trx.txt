@@ -1,0 +1,113 @@
+REFERENTIAL INTEGRITY DEMO
+
+create table t10(
+id int NOT NULL,
+data varchar(10) NOT NULL,
+ PRIMARY KEY(id)); 
+
+
+desc t10;
+
+create table t11(
+id int NOT NULL PRIMARY KEY,
+data varchar(10) NOT NULL,
+rel_id int,
+ FOREIGN KEY (rel_id) REFERENCES t10(id) ON DELETE CASCADE); 
+
+
+desc t11;
+
+INSERT INTO t10(id,data)
+VALUES (001,'blah');
+
+
+INSERT INTO t10(id,data)
+VALUES (002,'foo');
+
+INSERT INTO t10(id,data)
+VALUES (003,'bar');
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (101,'apple', 001);
+
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (102,'Orange', 001);
+
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (103,'Invalid', 002);
+
+INSERT INTO t11(id,data,rel_id)
+VALUES (105,'Orange', 005);
+
+Gives Error code:1452 Cannot add or update a child row: a foreign key constraint fails.
+
+Delete from t10 where id =001; 
+select * from t11;
+
+
+TRUNCATE TABLE t10;
+
+Error Code 1701: Cannot truncate a table referenced in a foreign key constraint
+
+TRUNCATE TABLE t11;
+select * from t10;
+delete from t10 where id =3 ;
+----------------------
+transaction example
+
+
+ACID properties -
+
+Trx- Transactions are the builin blocks od databases. - are atomic unit of work. at tx level we can't break into anymore. like insert, updates, deletes etc. atomic unit either will succed 100% or fail 100%. we cant have insocnsistent data, we have no intermeriary or partial data.
+eg is banking credit or debit
+
+atomic -ALL or nothing
+
+Consistent - No partial data 
+
+Isolated - Tx visibility 
+
+Durable : permanent permanent, servie across oracle server restart, not goes thorugh memory loss.
+
+
+truncate table t11;
+select * from t11;
+delete from t11 where id is null;
+INSERT INTO t11(id,data) VALUES (005,'five');
+commit;
+start transaction;
+INSERT INTO t11(id,data) VALUES (005,'five');
+INSERT INTO t11(id,data) VALUES (006,'six');
+SAVEPOINT save01;
+
+INSERT INTO t11(id,data) VALUES (007,'seven');
+INSERT INTO t11(id,data) VALUES (008,'eight');
+SAVEPOINT save02;
+
+INSERT INTO t10(id,data) VALUES (009,'nine');
+INSERT INTO t10(id,data) VALUES (010,'ten');
+
+select * from t11;
+ROLLBACK TO save01;
+
+rollback;
+----------------------------------------
+
+INSERT INTO t10(id,data) VALUES (005,'five');
+
+INSERT INTO t10(id,data) VALUES (006,'six');
+
+SAVEPOINT save01;
+
+INSERT INTO t10(id,data) VALUES (007,'seven');
+INSERT INTO t10(id,data) VALUES (008,'eight');
+SAVEPOINT save02;
+
+INSERT INTO t10(id,data) VALUES (009,'nine');
+INSERT INTO t10(id,data) VALUES (010,'ten');
+
+
+ROLLBACK TO save01;
+ROLLBACK TO save02;

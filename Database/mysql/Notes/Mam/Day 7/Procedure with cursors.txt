@@ -1,0 +1,191 @@
+Procedure with cursors
+
+SELECT EMPNO, ENAME, SAL
+FROM EMP;
+
+returns all 14 employees as a result set.
+
+Suppose, we want to perform following
+Retrieve the first employee.
+Calculate the employee's annual salary.
+Check whether the salary is above a threshold.
+Store the result in another table.
+
+We can do this with cursor.
+
+Components of a cursor-based stored procedure
+A cursor-based stored procedure generally has seven steps.
+Step	Statement		Purpose
+1	DECLARE variables	Store the fetched column values
+2	DECLARE CURSOR		Define the SELECT query
+3	DECLARE HANDLER		Handle the end of the result set
+4	OPEN			Open the cursor
+5	FETCH			Retrieve one row
+6	LOOP			Process each row
+7	CLOSE			Close the cursor
+
+
+DELIMITER //
+
+CREATE PROCEDURE procedure_name()
+BEGIN
+
+    -- 1. Declare variables
+    DECLARE v_empno INT;
+    DECLARE v_ename VARCHAR(10);
+    DECLARE v_sal DECIMAL(7,2);
+
+    -- 2. Declare completion flag
+    DECLARE done INT DEFAULT FALSE;
+
+    -- 3. Declare cursor
+    DECLARE emp_cursor CURSOR FOR
+        SELECT EMPNO, ENAME, SAL
+        FROM EMP;
+
+    -- 4. Declare handler
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET done = TRUE;
+
+    -- 5. Open cursor
+    OPEN emp_cursor;
+
+    -- 6. Fetch and process
+    read_loop: LOOP
+
+        FETCH emp_cursor
+        INTO v_empno, v_ename, v_sal;
+
+        IF done THEN
+            LEAVE read_loop;
+        END IF;
+
+        -- Processing statements go here/ display of records
+
+    END LOOP;
+
+    -- 7. Close cursor
+    CLOSE emp_cursor;
+
+END //
+
+DELIMITER ;
+
+
+
+Ex 1 : Display employee details with cursor
+
+DELIMITER //
+
+CREATE PROCEDURE DISPLAY_EMPLOYEES()
+BEGIN
+
+    DECLARE v_empno INT;
+    DECLARE v_ename VARCHAR(10);
+    DECLARE v_sal DECIMAL(7,2);
+    DECLARE done INT DEFAULT FALSE;
+
+    -- Declare cursor
+    DECLARE emp_cursor CURSOR FOR
+        SELECT EMPNO, ENAME, SAL
+        FROM EMP
+        ORDER BY EMPNO;
+
+    -- Declare handler
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET done = TRUE;
+
+    -- Open cursor
+    OPEN emp_cursor;
+
+    read_loop: LOOP
+
+        -- Fetch one employee
+        FETCH emp_cursor
+        INTO v_empno, v_ename, v_sal;
+
+        IF done THEN
+            LEAVE read_loop;
+        END IF;
+
+        -- Display fetched record
+        SELECT v_empno AS EMPLOYEE_NUMBER,
+               v_ename AS EMPLOYEE_NAME,
+               v_sal AS SALARY;
+
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+END //
+
+DELIMITER ;
+
+
+call cur_ex();
+Here, each row is displayed separately coz the display is written inside the loop. 
+
+
+DELIMITER //
+
+CREATE PROCEDURE DISPLAY_EMPLOYEES()
+BEGIN
+    DECLARE v_empno INT;
+    DECLARE v_ename VARCHAR(10);
+    DECLARE v_sal DECIMAL(7,2);
+    DECLARE done BOOLEAN DEFAULT FALSE;
+
+    DECLARE emp_cursor CURSOR FOR
+        SELECT EMPNO, ENAME, SAL
+        FROM EMP
+        ORDER BY EMPNO;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET done = TRUE;
+
+    -- Temporary table
+    DROP TEMPORARY TABLE IF EXISTS temp_employees;
+
+    CREATE TEMPORARY TABLE temp_employees (
+        EMPLOYEE_NUMBER INT,
+        EMPLOYEE_NAME VARCHAR(10),
+        SALARY DECIMAL(7,2)
+    );
+
+    OPEN emp_cursor;
+
+    read_loop: LOOP
+
+        FETCH emp_cursor
+        INTO v_empno, v_ename, v_sal;
+
+        IF done THEN
+            LEAVE read_loop;
+        END IF;
+
+        -- Store each fetched record
+        INSERT INTO temp_employees
+        VALUES (v_empno, v_ename, v_sal);
+
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+    -- Display all records together
+    SELECT *
+    FROM temp_employees
+    ORDER BY EMPLOYEE_NUMBER;
+
+    DROP TEMPORARY TABLE temp_employees;
+
+END //
+
+DELIMITER ;
+
+
+show procedure status where db='dbda';
+OR
+SHOW PROCEDURE STATUS
+WHERE Db = DATABASE();
+
+SHOW CREATE PROCEDURE DISPLAY_EMPLOYEES;

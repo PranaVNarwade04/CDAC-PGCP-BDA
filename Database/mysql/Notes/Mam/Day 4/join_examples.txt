@@ -1,0 +1,168 @@
+Joins using WHERE clause
+----------------------------
+SQL> SELECT * FROM EMP;
+
+SQL> SELECT * FROM DEPT;
+Let's see the usages of table alias
+
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,
+from emp e,
+
+select d.deptno,d.dname,d.loc
+FROM dept d;
+
+Let's start with CARTESIAN PRODUCT.
+
+CARTESIAN PRODUCT 
+or CROSS JOIN (ANSI ) where no join condition is mentioned
+
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+FROM emp e,dept d;
+
+SQL> SELECT * FROM EMP;
+SQL> SELECT * FROM DEPT;
+
+Equi Join
+---without qualifiers or col alias
+
+SELECT emp.empno,emp.ename,emp.job,emp.sal,emp.deptno,
+      dept.deptno,dept.dname,dept.loc
+FROM emp,dept
+WHERE emp.deptno=dept.deptno;
+----disadvanatge is where clause is blocking
+
+---using allows to pass one column , which is the same 
+coln name wise also datatype wise
+---here added advanatage is that my where clause
+ is free to do filtering
+
+SELECT empno,ename,job,sal,deptno,
+deptno,dname,loc
+FROM emp JOIN dept
+USING (deptno);
+--Here you can not use the table alias or qualifier.
+
+SELECT emp.empno,emp.ename,emp.job,emp.sal,emp.deptno,
+dept.deptno,dept.dname,dept.loc
+FROM emp INNER JOIN dept
+USING (deptno);
+
+---advantage of ON clause is that it not only frees the where clause but also matching cols of different names can be used but , should be of same data type
+
+SELECT emp.empno,emp.ename,emp.job,emp.sal,emp.deptno,
+      dept.deptno,dept.dname,dept.loc
+FROM emp JOIN dept
+ON (emp.deptno = dept.deptno);
+
+
+--using alias or correlation name as qualifier
+
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+FROM emp e,dept d
+WHERE e.deptno=d.deptno;
+
+
+--USING ANSI SQL standard syntax(Recommended)
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+FROM emp e INNER JOIN dept d
+ON e.deptno=d.deptno;
+
+NON-EQUI JOIN
+SQL> SELECT * FROM EMP;
+SQL> SELECT * FROM SALGRADE;
+
+NON-EQUI JOIN
+-------------------------
+---to display grade for each employee 
+
+SELECT e.empno,e.ename,e.job,e.sal,s.grade
+FROM emp e INNER JOIN salgrade s
+ON e.sal BETWEEN s.losal AND s.hisal;
+
+
+CREATE TABLE EMPGRADE
+ AS
+SELECT e.empno,e.ename,e.job,e.sal,s.grade
+FROM emp e INNER JOIN salgrade s
+ON e.sal BETWEEN s.losal AND s.hisal;
+SQL> SELECT * FROM EMPGRADE;
+
+SELF-JOIN : joining a table to it-self
+--------------------------------------
+
+Eg: to display employee details along with their manager details.
+
+SQL> SELECT * FROM EMP;
+
+SELECT e.ename empname,e.sal empsal,m.ename mgrname,m.sal mgrsal
+FROM emp e INNER JOIN emp m
+ON e.mgr=m.empno;
+//  e.mgrid = m.empid order by employe asc;;
+---what if i give a meaningful alias, the code becomes readablel.
+
+SELECT worker.ename as  ' works for ' , manager.ename
+FROM   emp worker, emp manager
+WHERE  worker.empno = manager.empno ;
+
+OUTER JOINS
+---------------
+LEFT OUTER JOINS
+---------------------
+Eg: to display department details for each employee and also to display the employee
+details for whom no department has been assigned.
+
+SQL> UPDATE EMP SET DEPTNO=NULL WHERE EMPNO=7934;
+1 row updated.
+SQL> COMMIT;
+Commit complete.
+
+SQL> SELECT * FROM EMP;
+SQL> SELECT * FROM DEPT;
+
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+ FROM emp e LEFT OUTER JOIN dept d
+ON e.deptno=d.deptno order by e.ename;
+
+LEFT OUTER JOIN (+) Oracle syntax
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+   FROM   emp e, dept d
+   WHERE  e.deptno  = d.deptno (+)
+
+RIGHT OUTER JOIN
+---------------------
+-Eg: to display employee details present in each department and also display department
+details in which no employees are present.
+
+--ANSI syntax
+
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+ FROM emp e RIGHT OUTER JOIN dept d
+ON e.deptno=d.deptno
+
+---look for null values , which actually tells that there are departments for which there are no employee is currently working.
+
+---oracle syntax skip
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+ FROM emp e , dept d
+where e.deptno(+)=d.deptno
+
+FULL OUTER JOIN-oracle syntax
+--------------------
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+FROM emp e FULL OUTER JOIN dept d
+ON e.deptno=d.deptno
+
+Implement CROSS JOIN using ANSI SQL standard syntax
+-------------------------------------------------------------
+SELECT e.empno,e.ename,e.job,e.sal,e.deptno,d.deptno,d.dname,d.loc
+FROM emp e CROSS JOIN dept d;
+
+Joining more than 2 tables:
+-----------------------------
+Eg: joining EMP,DEPT & SALGRADE tables
+
+SELECT e.empno,e.ename,e.job,e.sal,s.grade,e.deptno,d.dname,d.loc
+FROM emp e INNER JOIN dept d
+ON e.deptno=d.deptno
+INNER JOIN salgrade s
+ON e.sal BETWEEN s.losal AND s.hisal;

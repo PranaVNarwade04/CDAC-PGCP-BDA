@@ -1,0 +1,35 @@
+create table table1(
+id_table1 number(2) PRIMARY KEY,
+value varchar2(5)
+);
+
+create table table2(
+id_table2 number(2) PRIMARY KEY,
+value varchar2(5)
+);
+
+create table table3(
+id_table3 number(2) PRIMARY KEY,
+value varchar2(5),
+rel_id_table1 number(2),
+rel_id_table2 number(2),
+
+constraint FK_table1 FOREIGN KEY (rel_id_table1) REFERENCES table1(id_table1),
+
+constraint FK_table1 FOREIGN KEY (rel_id_table2) REFERENCES table2(id_table2),
+
+);
+-----------------------------
+create table Table3     
+(
+  A Varchar2 (4),   
+  C Varchar2 (10),  
+  E Char (1),
+    constraint PK_A_C primary key (A, C),
+    CONSTRAINT FK_A
+     FOREIGN KEY (A) 
+     REFERENCES Table1(A),
+    CONSTRAINT FK_B
+     FOREIGN KEY (C) 
+     REFERENCES Table2(B)
+);

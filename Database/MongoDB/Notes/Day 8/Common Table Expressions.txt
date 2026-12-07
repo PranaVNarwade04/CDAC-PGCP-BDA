@@ -1,0 +1,245 @@
+Common Table Expressions (CTE)
+
+A Common Table Expression (CTE) is a temporary, named result set that exists only during the execution of a single SQL statement.
+defined using the WITH clause and can be referenced within a single SQL statement.
+
+Advt- simplify complex queries by breaking them into smaller, reusable logical blocks.
+
+Keypoint:
+CTE is defined using the WITH keyword.
+CTE can be referenced in the main SELECT statement.
+Multiple CTEs can be defined in a single query.
+CTEs can be used with SELECT, INSERT, UPDATE and DELETE statements.
+
+SYNTAX
+WITH cte_name AS
+(
+    SELECT column1, column2
+    FROM table_name
+    WHERE condition
+)
+SELECT *
+FROM cte_name;
+
+How does it works
+
+1. WITH clause - Defines the CTE and its query
+2. CTE result set - Named logical result set
+3. Main SQL query - Uses the CTE as its data source
+
+
+CTE vs Subquery
+Using a subquery
+SELECT *
+FROM EMP
+WHERE SAL >
+(
+    SELECT AVG(SAL)
+    FROM EMP
+);
+
+Using a CTE
+WITH AVG_SAL AS
+(
+    SELECT AVG(SAL) AS AVGSAL
+    FROM EMP
+)
+SELECT *
+FROM EMP
+WHERE SAL > (SELECT AVGSAL FROM AVG_SAL);
+
+
+here, Both queries produce the same result. However, the CTE gives a name to the intermediate result, making the query easier to understand and extend.
+
+
+
+Examples
+
+
+Display employees earning more than 2000.
+Creating a simple CTE using WHERE condition.
+
+WITH HIGH_SAL AS
+(
+    SELECT EMPNO, ENAME, JOB, SAL
+    FROM EMP
+    WHERE SAL > 2000
+)
+SELECT *
+FROM HIGH_SAL;
+
+HIGH_SAL is the CTE name.
+
+CTE is like temporary table, and it can used only immediately.
+
+2: Calculate annual salary using CTE
+WITH EMP_SAL AS
+(
+    SELECT EMPNO, ENAME, SAL, SAL * 12 AS ANNUAL_SAL
+    FROM EMP
+)
+SELECT *
+FROM EMP_SAL;
+
+3: CTE with ORDER BY in the main query
+WITH EMP_DETAILS AS
+(
+    SELECT EMPNO, ENAME, JOB, SAL
+    FROM EMP
+)
+SELECT *
+FROM EMP_DETAILS
+ORDER BY SAL DESC;
+
+4: Calculate average salary of employees
+WITH AVG_SAL AS
+(
+    SELECT AVG(SAL) AS AVERAGE_SALARY
+    FROM EMP
+)
+SELECT *
+FROM AVG_SAL;
+
+5: Department-wise total salary
+WITH DEPT_SAL AS
+(
+    SELECT DEPTNO,
+           COUNT(*) AS EMP_COUNT,
+           SUM(SAL) AS TOTAL_SAL,
+           AVG(SAL) AS AVG_SAL
+    FROM EMP
+    GROUP BY DEPTNO
+)
+SELECT *
+FROM DEPT_SAL
+ORDER BY DEPTNO;
+
+6: Find departments whose average salary is greater than 2000
+WITH DEPT_AVG AS
+(
+    SELECT DEPTNO, AVG(SAL) AS AVG_SAL
+    FROM EMP
+    GROUP BY DEPTNO
+)
+SELECT *
+FROM DEPT_AVG
+WHERE AVG_SAL > 2000;
+
+7: Display employee details along with department details
+WITH EMP_DEPT AS
+(
+    SELECT E.EMPNO, E.ENAME, E.JOB, E.SAL,
+           D.DNAME, D.LOC
+    FROM EMP E
+    INNER JOIN DEPT D
+    ON E.DEPTNO = D.DEPTNO
+)
+SELECT *
+FROM EMP_DEPT;
+
+8: Display employees working in CHICAGO
+WITH EMP_LOC AS
+(
+    SELECT E.EMPNO, E.ENAME, E.SAL,
+           D.DNAME, D.LOC
+    FROM EMP E
+    JOIN DEPT D
+    ON E.DEPTNO = D.DEPTNO
+)
+SELECT *
+FROM EMP_LOC
+WHERE LOC = 'CHICAGO';
+9: Find departments with no employees --LEFT JOIN
+WITH DEPT_EMP AS
+(
+    SELECT D.DEPTNO, D.DNAME, D.LOC,
+           E.EMPNO, E.ENAME
+    FROM DEPT D
+    LEFT JOIN EMP E
+    ON D.DEPTNO = E.DEPTNO
+)
+SELECT DISTINCT DEPTNO, DNAME, LOC
+FROM DEPT_EMP
+WHERE EMPNO IS NULL;
+
+
+Recursive CTE
+A recursive CTE calls itself repeatedly until a termination condition is reached.
+
+It is particularly useful when dealing with hierarchical or parent-child relationships.
+
+Real-world applications:
+- Employee-manager hierarchy.
+- Organization structure.
+- Product category and subcategory hierarchy.
+- Folder and subfolder structures.
+
+A Recursive CTE has two important components:
+
+1. Base query
+- The initial query.
+- Executes only once.
+- Identifies the starting record or records.
+- Does not refer to the CTE itself.
+2. Recursive query
+- Refers to the CTE itself.
+- Executes repeatedly using the results of the previous iteration.
+- Stops when no further records satisfy the recursive condition.
+
+
+
+14: Generate numbers from 1 to 10
+
+WITH RECURSIVE NUMBERS AS
+(
+    SELECT 1 AS N -------------Base query
+    UNION ALL
+    SELECT N + 1 FROM NUMBERS  --------------recursive query
+    WHERE N < 10              -------------condition check
+)
+SELECT * FROM NUMBERS;
+
+--Replace N+1 to N+2
+
+2. here, the EMP table has employee hierarchy
+here, KING is the President and has no manager.
+JONES, BLAKE and CLARK report to KING.
+SCOTT and FORD report to JONES.
+SMITH reports to FORD.
+ADAMS reports to SCOTT.
+
+Execution flow of Recursive CTE
+1. Anchor Member- Find initial employee: KING
+2. Recursive Member – Iteration 1 - Find employees reporting to KING
+3. Recursive Member – Iteration 2 - Find employees reporting to the managers identified in iteration 1
+4. Recursive Member – Further iterations - Continue until no more subordinate employees are found
+
+Display the complete employee-manager hierarchy
+WITH RECURSIVE EMP_HIERARCHY AS
+(
+    -- Base query: Start with President
+    SELECT EMPNO, ENAME, MGR, JOB, 1 AS LEVEL_NO
+    FROM EMP WHERE MGR IS NULL   ---- base query identifies the starting employee in --- hierarchy and Level_NO is column and assigns value as 1
+
+    UNION ALL    ----will retain the duplicate values
+
+    -- Recursive member: Find subordinates
+    SELECT E.EMPNO, E.ENAME, E.MGR, E.JOB, H.LEVEL_NO + 1
+    FROM EMP E INNER JOIN EMP_HIERARCHY H    ----CTE name is used to accees previously generated hierarchy result
+    ON E.MGR = H.EMPNO            ----- condition to stop, when no matching record is found
+)
+
+SELECT EMPNO, ENAME, MGR, JOB, LEVEL_NO
+FROM EMP_HIERARCHY
+ORDER BY LEVEL_NO, EMPNO;
+
+---Here, 
+WITH defines a Common Table Expression.
+RECURSIVE indicates that the CTE will refer to itself.
+EMP_HIERARCHY is the name of the CTE.
+
+
+
+
+
+

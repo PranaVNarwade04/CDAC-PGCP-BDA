@@ -1,0 +1,310 @@
+					CORE JAVA-DAY1 
+
+
+Part I
+Introduction to java
+
+data type
+variable
+operator
+
+control and conditional statement
+
+
+method
+Array
+
+
+Part II- oops
+classes and objects
+ constructor
+ static and non static behaviour
+encapsulation
+inheritance
+polymorphism
+  method overloading  
+  method overriding
+abstraction
+  abstract class
+  interface
+
+this
+super
+final
+
+access specifier
+public
+default
+protected
+private
+
+Part III- packages
+
+java.util- collection /data structure
+java.io - file handling
+java.lang - Exception handling
+          - multithreading
+java.sql - jdbc
+
+Part IV
+
+lambda
+functional interface
+generics
+Enum
+reflection
+Stream API
+
+Object
+Class
+Wrapper
+inner 
+
+
+----------------------------------------------------------
+
+Introduction to java
+
+
+
+what is java
+
+java is a high level,object oriented, platform indepentend
+programming language
+
+usage of java
+
+-Desktop application
+ awt,swing
+ Java SE
+
+-web application
+  Servlet,spring,
+
+-Enterprise application
+  EJB
+  java EE
+
+-mobile application
+ Android
+ java ME
+
+-IOT/Embedded
+
+-could
+
+-Bigdata
+
+-AI/ML
+---------------------------------------------------------
+components of java
+
+jdk- java development kit
+    - develop and execute
+   - jre+ development tool
+
+
+jre - java runtime environment
+    - jvm + set of libraries
+    - only run  - application
+jvm - java virtual machine
+    - execute the byte code/.class
+    - interpret the byte into machine code
+
+------------------------------------------------
+
+how other language works(c or c++)
+
+
+Hello.c -> compiler -> machine code(10001001) -> cpu ->output
+
+how java works
+
+Hello.java ->compiler ->Hello.class(byte code) -> jvm - machine code->cpu->output
+
+-------------------------------------------
+java environment
+
+java 11
+java 17
+notepad
+eclipse
+vs code
+
+-----------------------------
+
+
+java features
+
+simple
+secure
+robust
+object oriented
+
+platform independence
+
+write once and run anywhere
+
+portable
+
+dynamic
+
+multithreaded
+
+distributed
+
+---------------------------------------------
+hello word in java 
+
+Hello.java
+
+public class Hello
+{
+
+public static void main(String[] args)
+{
+
+System.out.println("welcome to java")
+
+}
+}
+
+
+
+data type
+
+primitives
+
+Integer
+
+byte - 1 byte(8bit)
+      -127 to 128
+short -2
+int    4
+long   8
+
+
+int num =100
+
+floating
+
+float  4
+double 8
+
+char   2
+
+Boolean 1bit
+
+
+non primitives/reference 
+Array
+int[] num = {10,20,30}
+
+String name = "cdac bangalore"
+class
+
+class Employee
+{  
+int empno
+String name
+}
+
+
+Employee e = new Employee()
+interface
+Enum
+
+int a
+String  name
+Employee e;
+------------------------------------------------------------
+
+variable
+
+int num = 100
+String name = "nsnathan"
+sid = 1001;
+price_product = 300.90;
+
+local
+
+- defined usded inside the method
+- scope of the variable is lost when you come out of the method
+class Test()
+{
+
+void findDiscount(float p)
+{
+  float  discount = p*0.02;
+   syso(discount)
+
+}
+
+main()
+{
+  int productid=1001
+  String pname="dell"
+  float price = 30000;
+  findDiscount(price)
+  syso(discount)
+
+}
+
+
+instance
+
+- which is declared inside the class
+outside the method is called instance method
+
+class Employee
+{
+   int empno
+   String name
+
+
+   void readEmp()
+ {
+    reading empno,name
+ }
+   void dispemp()
+ {
+    printing empno,name
+ }
+
+
+
+
+
+
+}
+
+static
+-----------------------------------------------------------------
+
+operators
+
+Arithmetic
+// / %
+
+Logical
+>
+<=
+relational
+and 
+or
+&&
+||
+
+assignment
+bitwise
+increment/decrement
+
+
+
+
+
+
+
+
+
+

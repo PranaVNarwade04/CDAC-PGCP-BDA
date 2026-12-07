@@ -1,0 +1,9 @@
+2026-09-01 10:15:30 | USR102 | /api/v1/predict | 200
+2026-09-01 10:15:32 | USR105 | /api/v1/login | 200
+2026-09-01 10:16:01 | USR102 | /api/v1/dashboard | 200
+2026-09-01 10:16:45 | USR301 | /api/v1/admin/settings | 403
+
+2026-09-01 10:17:12 | USR108 | /api/v1/checkout | 500
+2026-09-01 10:18:00  |  USR110  |  /api/v1/items  |  200  
+2026-09-01 10:19:22 | USR102 | /api/v1/logout | 200
+2026-09-01 10:20:05 | USR204 | /api/v1/missing-page | 404

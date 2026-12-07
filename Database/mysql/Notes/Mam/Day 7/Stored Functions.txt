@@ -1,0 +1,99 @@
+Stored Functions
+
+DELIMITER //
+
+CREATE FUNCTION FunctionName(
+    parameter_name datatype
+)
+RETURNS datatype
+DETERMINISTIC
+BEGIN
+    RETURN expression;
+END //
+
+DELIMITER ;
+
+DETERMINISTIC indicates that the function returns the same result for the same inputs, assuming no change in relevant state.
+
+1.Calculate annual salary from monthly salary
+DELIMITER //
+
+CREATE FUNCTION AnnualSalary(
+    p_salary DECIMAL(7,2)
+)
+RETURNS DECIMAL(12,2)
+DETERMINISTIC
+NO SQL
+BEGIN
+    RETURN p_salary * 12;
+END //
+
+DELIMITER ;
+
+Execution:
+
+SELECT ENAME, SAL,
+       AnnualSalary(SAL) AS AnnualSalary
+FROM EMP;
+
+2.Calculate bonus based on salary
+DELIMITER //
+
+CREATE FUNCTION CalculateBonus(
+    p_salary DECIMAL(7,2)
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+
+BEGIN
+    DECLARE v_bonus DECIMAL(10,2);
+
+    IF p_salary < 1500 THEN
+        SET v_bonus = p_salary * 0.20;
+    ELSEIF p_salary < 3000 THEN
+        SET v_bonus = p_salary * 0.15;
+    ELSE
+        SET v_bonus = p_salary * 0.10;
+    END IF;
+
+    RETURN v_bonus;
+END //
+
+DELIMITER ;
+
+Execution:
+SELECT ENAME, SAL,
+       CalculateBonus(SAL) AS Bonus
+FROM EMP;
+
+3.Return department name using department number
+DELIMITER //
+
+CREATE FUNCTION GetDepartmentName(
+    p_deptno INT
+)
+RETURNS VARCHAR(14)
+READS SQL DATA
+BEGIN
+    DECLARE v_dname VARCHAR(14) DEFAULT NULL;
+
+    SELECT DNAME INTO v_dname
+    FROM DEPT
+    WHERE DEPTNO = p_deptno;
+
+    RETURN v_dname;
+END //
+
+DELIMITER ;
+
+How to execute function:
+SELECT ENAME, DEPTNO,
+       GetDepartmentName(DEPTNO) AS Department
+FROM EMP;
+
+DROP FUNCTION function_name;
+
+SHOW FUNCTION STATUS
+WHERE Db = DATABASE();
+
+SHOW CREATE FUNCTION function_name;

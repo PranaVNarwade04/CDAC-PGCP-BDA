@@ -1,0 +1,26 @@
+
+select AVG(sal) from emp;
+
+select MIN(sal) from emp;
+
+select Max(sal) from emp;
+
+select SUM(sal) from emp;
+
+select count(*) from emp;
+--gives no of rows.
+
+select AVG(sal), MIN(SAL), MAX(sal) from emp where job LIKE '%clerk%';
+
+select count(deptno) from emp;
+
+select count(deptno) from emp order by deptno desc;
+
+select count(distinct deptno) from emp;
+
+select count(deptno) as RawDeptId, count(DISTINCT deptno) as uniqueDeptId from emp;
+
+
+
+
+

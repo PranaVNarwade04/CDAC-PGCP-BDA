@@ -1,0 +1,551 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| companydb          |
+| db_student_lms     |
+| dml_practice       |
+| hp                 |
+| hp1                |
+| information_schema |
+| institute          |
+| library            |
+| mysql              |
+| performance_schema |
+| pgcpac             |
+| sakila             |
+| student_details    |
+| sys                |
+| vehicle_rental     |
+| world              |
++--------------------+
+16 rows in set (0.00 sec)
+
+mysql> create database hp_training_db;
+Query OK, 1 row affected (0.03 sec)
+
+
+mysql> use hp_training_db;
+Database changed
+
+mysql> create table course(
+    -> course_id INT PRIMARY KEY,
+    -> course_name varchar(50),
+    -> duration int,
+    -> course_fee decimal(10,2));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc course;
++-------------+---------------+------+-----+---------+-------+
+| Field       | Type          | Null | Key | Default | Extra |
++-------------+---------------+------+-----+---------+-------+
+| course_id   | int           | NO   | PRI | NULL    |       |
+| course_name | varchar(50)   | YES  |     | NULL    |       |
+| duration    | int           | YES  |     | NULL    |       |
+| course_fee  | decimal(10,2) | YES  |     | NULL    |       |
++-------------+---------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> CREATE TABLE student (
+    ->     student_id INT PRIMARY KEY,
+    ->     student_name VARCHAR(50),
+    ->     gender VARCHAR(10),
+    ->     age INT,
+    ->     city VARCHAR(50),
+    ->     course_id INT,
+    ->     marks INT,
+    ->     fee DECIMAL(10,2),
+    ->     admission_date DATE,
+    ->     FOREIGN KEY (course_id) REFERENCES course(course_id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc student;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| student_id     | int           | NO   | PRI | NULL    |       |
+| student_name   | varchar(50)   | YES  |     | NULL    |       |
+| gender         | varchar(10)   | YES  |     | NULL    |       |
+| age            | int           | YES  |     | NULL    |       |
+| city           | varchar(50)   | YES  |     | NULL    |       |
+| course_id      | int           | YES  | MUL | NULL    |       |
+| marks          | int           | YES  |     | NULL    |       |
+| fee            | decimal(10,2) | YES  |     | NULL    |       |
+| admission_date | date          | YES  |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+9 rows in set (0.00 sec)
+
+mysql> insert into course values(101,'Java Full Stack',6,90000),
+    -> (102,'Data Science',6,95000),
+    -> (103,'AI and ML',6,100000),
+    -> (104,'Cloud Computing',4,90000)
+    -> (105,'Cloud Computing',4,100000);
+
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from course;
++-----------+-----------------+----------+------------+
+| course_id | course_name     | duration | course_fee |
++-----------+-----------------+----------+------------+
+|       101 | Java Full Stack |        6 |   90000.00 |
+|       102 | Data Science    |        6 |   95000.00 |
+|       103 | AI and ML       |        6 |  100000.00 |
+|       104 | Cloud Computing |        4 |   90000.00 |
+|       105 | Cloud Computing |        4 |  100000.00 |
++-----------+-----------------+----------+------------+
+5 rows in set (0.00 sec)
+
+mysql> insert into course(course_id,course_name) values(106,'AI and ML');
+Query OK, 1 row affected (0.03 sec)
+
+mysql> select * from course;
++-----------+-----------------+----------+------------+
+| course_id | course_name     | duration | course_fee |
++-----------+-----------------+----------+------------+
+|       101 | Java Full Stack |        6 |   90000.00 |
+|       102 | Data Science    |        6 |   95000.00 |
+|       103 | AI and ML       |        6 |  100000.00 |
+|       104 | Cloud Computing |        4 |   90000.00 |
+|       105 | Cloud Computing |        4 |  100000.00 |
+|       106 | AI and ML       |     NULL |       NULL |
++-----------+-----------------+----------+------------+
+6 rows in set (0.00 sec)
+
+mysql> INSERT INTO student
+    -> (student_id, student_name, gender, age, city, course_id, marks, fee, admission_date)
+    -> VALUES
+    -> (1, 'Arun', 'Male', 23, 'Bangalore', 101, 85, 90000, '2026-01-10'),
+    -> (2, 'Priya', 'Female', 22, 'Chennai', 102, 78, 95000, '2026-01-12'),
+    -> (3, 'Rahul', 'Male', 24, 'Bangalore', 103, 92, 100000, '2026-01-15'),
+    -> (4, 'Anitha', 'Female', 23, 'Hyderabad', 101, 68, 90000, '2026-01-18'),
+    -> (5, 'Kiran', 'Male', 25, 'Mumbai', 104, 74, 75000, '2026-01-20'),
+    -> (6, 'Sneha', 'Female', 22, 'Bangalore', 105, 88, 85000, '2026-01-22'),
+    -> (7, 'Vijay', 'Male', 24, 'Chennai', 101, 65, 90000, '2026-01-25'),
+    -> (8, 'Divya', 'Female', 23, 'Hyderabad', 102, 81, 95000, '2026-01-28'),
+    -> (9, 'Ajay', 'Male', 26, 'Bangalore', 103, 76, 100000, '2026-02-01'),
+    -> (10, 'Meena', 'Female', 22, 'Mumbai', 104, 69, 75000, '2026-02-03'),
+    -> (11, 'Ravi', 'Male', 25, 'Chennai', 105, 91, 85000, '2026-02-05'),
+    -> (12, 'Pooja', 'Female', 24, 'Bangalore', 102, 83, 95000, '2026-02-07'),
+    -> (13, 'Suresh', 'Male', 23, 'Hyderabad', 101, 72, 90000, '2026-02-10'),
+    -> (14, 'Lakshmi', 'Female', 25, 'Chennai', 103, 87, 100000, '2026-02-12'),
+    -> (15, 'Manoj', 'Male', 26, 'Bangalore', 104, 64, 75000, '2026-02-15'),
+    -> (16, 'Swathi', 'Female', 23, 'Mumbai', 105, 79, 85000, '2026-02-18'),
+    -> (17, 'Gopal', 'Male', 24, 'Hyderabad', 102, 58, 95000, '2026-02-20'),
+    -> (18, 'Deepa', 'Female', 22, 'Bangalore', 101, 94, 90000, '2026-02-22'),
+    -> (19, 'Ramesh', 'Male', 25, 'Chennai', 104, 71, 75000, '2026-02-25'),
+    -> (20, 'Asha', 'Female', 23, 'Hyderabad', 103, 89, 100000, '2026-02-28');
+Query OK, 20 rows affected (0.01 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> select * from student;
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+| student_id | student_name | gender | age  | city      | course_id | marks | fee       | admission_date |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+|          1 | Arun         | Male   |   23 | Bangalore |       101 |    85 |  90000.00 | 2026-01-10     |
+|          2 | Priya        | Female |   22 | Chennai   |       102 |    78 |  95000.00 | 2026-01-12     |
+|          3 | Rahul        | Male   |   24 | Bangalore |       103 |    92 | 100000.00 | 2026-01-15     |
+|          4 | Anitha       | Female |   23 | Hyderabad |       101 |    68 |  90000.00 | 2026-01-18     |
+|          5 | Kiran        | Male   |   25 | Mumbai    |       104 |    74 |  75000.00 | 2026-01-20     |
+|          6 | Sneha        | Female |   22 | Bangalore |       105 |    88 |  85000.00 | 2026-01-22     |
+|          7 | Vijay        | Male   |   24 | Chennai   |       101 |    65 |  90000.00 | 2026-01-25     |
+|          8 | Divya        | Female |   23 | Hyderabad |       102 |    81 |  95000.00 | 2026-01-28     |
+|          9 | Ajay         | Male   |   26 | Bangalore |       103 |    76 | 100000.00 | 2026-02-01     |
+|         10 | Meena        | Female |   22 | Mumbai    |       104 |    69 |  75000.00 | 2026-02-03     |
+|         11 | Ravi         | Male   |   25 | Chennai   |       105 |    91 |  85000.00 | 2026-02-05     |
+|         12 | Pooja        | Female |   24 | Bangalore |       102 |    83 |  95000.00 | 2026-02-07     |
+|         13 | Suresh       | Male   |   23 | Hyderabad |       101 |    72 |  90000.00 | 2026-02-10     |
+|         14 | Lakshmi      | Female |   25 | Chennai   |       103 |    87 | 100000.00 | 2026-02-12     |
+|         15 | Manoj        | Male   |   26 | Bangalore |       104 |    64 |  75000.00 | 2026-02-15     |
+|         16 | Swathi       | Female |   23 | Mumbai    |       105 |    79 |  85000.00 | 2026-02-18     |
+|         17 | Gopal        | Male   |   24 | Hyderabad |       102 |    58 |  95000.00 | 2026-02-20     |
+|         18 | Deepa        | Female |   22 | Bangalore |       101 |    94 |  90000.00 | 2026-02-22     |
+|         19 | Ramesh       | Male   |   25 | Chennai   |       104 |    71 |  75000.00 | 2026-02-25     |
+|         20 | Asha         | Female |   23 | Hyderabad |       103 |    89 | 100000.00 | 2026-02-28     |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+20 rows in set (0.00 sec)
+
+mysql> select student_id,student_name,city,marks,fee from student;
++------------+--------------+-----------+-------+-----------+
+| student_id | student_name | city      | marks | fee       |
++------------+--------------+-----------+-------+-----------+
+|          1 | Arun         | Bangalore |    85 |  90000.00 |
+|          2 | Priya        | Chennai   |    78 |  95000.00 |
+|          3 | Rahul        | Bangalore |    92 | 100000.00 |
+|          4 | Anitha       | Hyderabad |    68 |  90000.00 |
+|          5 | Kiran        | Mumbai    |    74 |  75000.00 |
+|          6 | Sneha        | Bangalore |    88 |  85000.00 |
+|          7 | Vijay        | Chennai   |    65 |  90000.00 |
+|          8 | Divya        | Hyderabad |    81 |  95000.00 |
+|          9 | Ajay         | Bangalore |    76 | 100000.00 |
+|         10 | Meena        | Mumbai    |    69 |  75000.00 |
+|         11 | Ravi         | Chennai   |    91 |  85000.00 |
+|         12 | Pooja        | Bangalore |    83 |  95000.00 |
+|         13 | Suresh       | Hyderabad |    72 |  90000.00 |
+|         14 | Lakshmi      | Chennai   |    87 | 100000.00 |
+|         15 | Manoj        | Bangalore |    64 |  75000.00 |
+|         16 | Swathi       | Mumbai    |    79 |  85000.00 |
+|         17 | Gopal        | Hyderabad |    58 |  95000.00 |
+|         18 | Deepa        | Bangalore |    94 |  90000.00 |
+|         19 | Ramesh       | Chennai   |    71 |  75000.00 |
+|         20 | Asha         | Hyderabad |    89 | 100000.00 |
++------------+--------------+-----------+-------+-----------+
+20 rows in set (0.00 sec)
+
+mysql> select * from student where marks>70;
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+| student_id | student_name | gender | age  | city      | course_id | marks | fee       | admission_date |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+|          1 | Arun         | Male   |   23 | Bangalore |       101 |    85 |  90000.00 | 2026-01-10     |
+|          2 | Priya        | Female |   22 | Chennai   |       102 |    78 |  95000.00 | 2026-01-12     |
+|          3 | Rahul        | Male   |   24 | Bangalore |       103 |    92 | 100000.00 | 2026-01-15     |
+|          5 | Kiran        | Male   |   25 | Mumbai    |       104 |    74 |  75000.00 | 2026-01-20     |
+|          6 | Sneha        | Female |   22 | Bangalore |       105 |    88 |  85000.00 | 2026-01-22     |
+|          8 | Divya        | Female |   23 | Hyderabad |       102 |    81 |  95000.00 | 2026-01-28     |
+|          9 | Ajay         | Male   |   26 | Bangalore |       103 |    76 | 100000.00 | 2026-02-01     |
+|         11 | Ravi         | Male   |   25 | Chennai   |       105 |    91 |  85000.00 | 2026-02-05     |
+|         12 | Pooja        | Female |   24 | Bangalore |       102 |    83 |  95000.00 | 2026-02-07     |
+|         13 | Suresh       | Male   |   23 | Hyderabad |       101 |    72 |  90000.00 | 2026-02-10     |
+|         14 | Lakshmi      | Female |   25 | Chennai   |       103 |    87 | 100000.00 | 2026-02-12     |
+|         16 | Swathi       | Female |   23 | Mumbai    |       105 |    79 |  85000.00 | 2026-02-18     |
+|         18 | Deepa        | Female |   22 | Bangalore |       101 |    94 |  90000.00 | 2026-02-22     |
+|         19 | Ramesh       | Male   |   25 | Chennai   |       104 |    71 |  75000.00 | 2026-02-25     |
+|         20 | Asha         | Female |   23 | Hyderabad |       103 |    89 | 100000.00 | 2026-02-28     |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+15 rows in set (0.00 sec)
+
+mysql> select * from student where marks between 60 and 85;
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+| student_id | student_name | gender | age  | city      | course_id | marks | fee       | admission_date |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+|          1 | Arun         | Male   |   23 | Bangalore |       101 |    85 |  90000.00 | 2026-01-10     |
+|          2 | Priya        | Female |   22 | Chennai   |       102 |    78 |  95000.00 | 2026-01-12     |
+|          4 | Anitha       | Female |   23 | Hyderabad |       101 |    68 |  90000.00 | 2026-01-18     |
+|          5 | Kiran        | Male   |   25 | Mumbai    |       104 |    74 |  75000.00 | 2026-01-20     |
+|          7 | Vijay        | Male   |   24 | Chennai   |       101 |    65 |  90000.00 | 2026-01-25     |
+|          8 | Divya        | Female |   23 | Hyderabad |       102 |    81 |  95000.00 | 2026-01-28     |
+|          9 | Ajay         | Male   |   26 | Bangalore |       103 |    76 | 100000.00 | 2026-02-01     |
+|         10 | Meena        | Female |   22 | Mumbai    |       104 |    69 |  75000.00 | 2026-02-03     |
+|         12 | Pooja        | Female |   24 | Bangalore |       102 |    83 |  95000.00 | 2026-02-07     |
+|         13 | Suresh       | Male   |   23 | Hyderabad |       101 |    72 |  90000.00 | 2026-02-10     |
+|         15 | Manoj        | Male   |   26 | Bangalore |       104 |    64 |  75000.00 | 2026-02-15     |
+|         16 | Swathi       | Female |   23 | Mumbai    |       105 |    79 |  85000.00 | 2026-02-18     |
+|         19 | Ramesh       | Male   |   25 | Chennai   |       104 |    71 |  75000.00 | 2026-02-25     |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+13 rows in set (0.00 sec)
+
+mysql> select * from student where city in ('Bangalore','Chennai','Hydrabad');
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+| student_id | student_name | gender | age  | city      | course_id | marks | fee       | admission_date |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+|          1 | Arun         | Male   |   23 | Bangalore |       101 |    85 |  90000.00 | 2026-01-10     |
+|          2 | Priya        | Female |   22 | Chennai   |       102 |    78 |  95000.00 | 2026-01-12     |
+|          3 | Rahul        | Male   |   24 | Bangalore |       103 |    92 | 100000.00 | 2026-01-15     |
+|          6 | Sneha        | Female |   22 | Bangalore |       105 |    88 |  85000.00 | 2026-01-22     |
+|          7 | Vijay        | Male   |   24 | Chennai   |       101 |    65 |  90000.00 | 2026-01-25     |
+|          9 | Ajay         | Male   |   26 | Bangalore |       103 |    76 | 100000.00 | 2026-02-01     |
+|         11 | Ravi         | Male   |   25 | Chennai   |       105 |    91 |  85000.00 | 2026-02-05     |
+|         12 | Pooja        | Female |   24 | Bangalore |       102 |    83 |  95000.00 | 2026-02-07     |
+|         14 | Lakshmi      | Female |   25 | Chennai   |       103 |    87 | 100000.00 | 2026-02-12     |
+|         15 | Manoj        | Male   |   26 | Bangalore |       104 |    64 |  75000.00 | 2026-02-15     |
+|         18 | Deepa        | Female |   22 | Bangalore |       101 |    94 |  90000.00 | 2026-02-22     |
+|         19 | Ramesh       | Male   |   25 | Chennai   |       104 |    71 |  75000.00 | 2026-02-25     |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+12 rows in set (0.00 sec)
+
+mysql> select * from student where student_name like 'A%';
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+| student_id | student_name | gender | age  | city      | course_id | marks | fee       | admission_date |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+|          1 | Arun         | Male   |   23 | Bangalore |       101 |    85 |  90000.00 | 2026-01-10     |
+|          4 | Anitha       | Female |   23 | Hyderabad |       101 |    68 |  90000.00 | 2026-01-18     |
+|          9 | Ajay         | Male   |   26 | Bangalore |       103 |    76 | 100000.00 | 2026-02-01     |
+|         20 | Asha         | Female |   23 | Hyderabad |       103 |    89 | 100000.00 | 2026-02-28     |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from student where student_name like '%a%';
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+| student_id | student_name | gender | age  | city      | course_id | marks | fee       | admission_date |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+|          1 | Arun         | Male   |   23 | Bangalore |       101 |    85 |  90000.00 | 2026-01-10     |
+|          2 | Priya        | Female |   22 | Chennai   |       102 |    78 |  95000.00 | 2026-01-12     |
+|          3 | Rahul        | Male   |   24 | Bangalore |       103 |    92 | 100000.00 | 2026-01-15     |
+|          4 | Anitha       | Female |   23 | Hyderabad |       101 |    68 |  90000.00 | 2026-01-18     |
+|          5 | Kiran        | Male   |   25 | Mumbai    |       104 |    74 |  75000.00 | 2026-01-20     |
+|          6 | Sneha        | Female |   22 | Bangalore |       105 |    88 |  85000.00 | 2026-01-22     |
+|          7 | Vijay        | Male   |   24 | Chennai   |       101 |    65 |  90000.00 | 2026-01-25     |
+|          8 | Divya        | Female |   23 | Hyderabad |       102 |    81 |  95000.00 | 2026-01-28     |
+|          9 | Ajay         | Male   |   26 | Bangalore |       103 |    76 | 100000.00 | 2026-02-01     |
+|         10 | Meena        | Female |   22 | Mumbai    |       104 |    69 |  75000.00 | 2026-02-03     |
+|         11 | Ravi         | Male   |   25 | Chennai   |       105 |    91 |  85000.00 | 2026-02-05     |
+|         12 | Pooja        | Female |   24 | Bangalore |       102 |    83 |  95000.00 | 2026-02-07     |
+|         14 | Lakshmi      | Female |   25 | Chennai   |       103 |    87 | 100000.00 | 2026-02-12     |
+|         15 | Manoj        | Male   |   26 | Bangalore |       104 |    64 |  75000.00 | 2026-02-15     |
+|         16 | Swathi       | Female |   23 | Mumbai    |       105 |    79 |  85000.00 | 2026-02-18     |
+|         17 | Gopal        | Male   |   24 | Hyderabad |       102 |    58 |  95000.00 | 2026-02-20     |
+|         18 | Deepa        | Female |   22 | Bangalore |       101 |    94 |  90000.00 | 2026-02-22     |
+|         19 | Ramesh       | Male   |   25 | Chennai   |       104 |    71 |  75000.00 | 2026-02-25     |
+|         20 | Asha         | Female |   23 | Hyderabad |       103 |    89 | 100000.00 | 2026-02-28     |
++------------+--------------+--------+------+-----------+-----------+-------+-----------+----------------+
+19 rows in set (0.00 sec)
+
+mysql> select student_name,city,marks from student where city in ('Bangalore') and marks>75;
++--------------+-----------+-------+
+| student_name | city      | marks |
++--------------+-----------+-------+
+| Arun         | Bangalore |    85 |
+| Rahul        | Bangalore |    92 |
+| Sneha        | Bangalore |    88 |
+| Ajay         | Bangalore |    76 |
+| Pooja        | Bangalore |    83 |
+| Deepa        | Bangalore |    94 |
++--------------+-----------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select student_name,city,marks from student where city in ('Bangalore') and marks>76;
++--------------+-----------+-------+
+| student_name | city      | marks |
++--------------+-----------+-------+
+| Arun         | Bangalore |    85 |
+| Rahul        | Bangalore |    92 |
+| Sneha        | Bangalore |    88 |
+| Pooja        | Bangalore |    83 |
+| Deepa        | Bangalore |    94 |
++--------------+-----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select student_id,student_name,marks from student order by marks desc;
++------------+--------------+-------+
+| student_id | student_name | marks |
++------------+--------------+-------+
+|         18 | Deepa        |    94 |
+|          3 | Rahul        |    92 |
+|         11 | Ravi         |    91 |
+|         20 | Asha         |    89 |
+|          6 | Sneha        |    88 |
+|         14 | Lakshmi      |    87 |
+|          1 | Arun         |    85 |
+|         12 | Pooja        |    83 |
+|          8 | Divya        |    81 |
+|         16 | Swathi       |    79 |
+|          2 | Priya        |    78 |
+|          9 | Ajay         |    76 |
+|          5 | Kiran        |    74 |
+|         13 | Suresh       |    72 |
+|         19 | Ramesh       |    71 |
+|         10 | Meena        |    69 |
+|          4 | Anitha       |    68 |
+|          7 | Vijay        |    65 |
+|         15 | Manoj        |    64 |
+|         17 | Gopal        |    58 |
++------------+--------------+-------+
+20 rows in set (0.00 sec)
+
+mysql> select student_id,student_name,marks,city from student order by city;
++------------+--------------+-------+-----------+
+| student_id | student_name | marks | city      |
++------------+--------------+-------+-----------+
+|          1 | Arun         |    85 | Bangalore |
+|          3 | Rahul        |    92 | Bangalore |
+|          6 | Sneha        |    88 | Bangalore |
+|          9 | Ajay         |    76 | Bangalore |
+|         12 | Pooja        |    83 | Bangalore |
+|         15 | Manoj        |    64 | Bangalore |
+|         18 | Deepa        |    94 | Bangalore |
+|          2 | Priya        |    78 | Chennai   |
+|          7 | Vijay        |    65 | Chennai   |
+|         11 | Ravi         |    91 | Chennai   |
+|         14 | Lakshmi      |    87 | Chennai   |
+|         19 | Ramesh       |    71 | Chennai   |
+|          4 | Anitha       |    68 | Hyderabad |
+|          8 | Divya        |    81 | Hyderabad |
+|         13 | Suresh       |    72 | Hyderabad |
+|         17 | Gopal        |    58 | Hyderabad |
+|         20 | Asha         |    89 | Hyderabad |
+|          5 | Kiran        |    74 | Mumbai    |
+|         10 | Meena        |    69 | Mumbai    |
+|         16 | Swathi       |    79 | Mumbai    |
++------------+--------------+-------+-----------+
+20 rows in set (0.00 sec)
+
+mysql> select student_id,student_name,marks,city from student order by city and marks desc;
++------------+--------------+-------+-----------+
+| student_id | student_name | marks | city      |
++------------+--------------+-------+-----------+
+|          1 | Arun         |    85 | Bangalore |
+|          2 | Priya        |    78 | Chennai   |
+|          3 | Rahul        |    92 | Bangalore |
+|          4 | Anitha       |    68 | Hyderabad |
+|          5 | Kiran        |    74 | Mumbai    |
+|          6 | Sneha        |    88 | Bangalore |
+|          7 | Vijay        |    65 | Chennai   |
+|          8 | Divya        |    81 | Hyderabad |
+|          9 | Ajay         |    76 | Bangalore |
+|         10 | Meena        |    69 | Mumbai    |
+|         11 | Ravi         |    91 | Chennai   |
+|         12 | Pooja        |    83 | Bangalore |
+|         13 | Suresh       |    72 | Hyderabad |
+|         14 | Lakshmi      |    87 | Chennai   |
+|         15 | Manoj        |    64 | Bangalore |
+|         16 | Swathi       |    79 | Mumbai    |
+|         17 | Gopal        |    58 | Hyderabad |
+|         18 | Deepa        |    94 | Bangalore |
+|         19 | Ramesh       |    71 | Chennai   |
+|         20 | Asha         |    89 | Hyderabad |
++------------+--------------+-------+-----------+
+20 rows in set, 20 warnings (0.00 sec)
+
+mysql> select student_id,student_name,marks,city from student order by city asc,marks desc;
++------------+--------------+-------+-----------+
+| student_id | student_name | marks | city      |
++------------+--------------+-------+-----------+
+|         18 | Deepa        |    94 | Bangalore |
+|          3 | Rahul        |    92 | Bangalore |
+|          6 | Sneha        |    88 | Bangalore |
+|          1 | Arun         |    85 | Bangalore |
+|         12 | Pooja        |    83 | Bangalore |
+|          9 | Ajay         |    76 | Bangalore |
+|         15 | Manoj        |    64 | Bangalore |
+|         11 | Ravi         |    91 | Chennai   |
+|         14 | Lakshmi      |    87 | Chennai   |
+|          2 | Priya        |    78 | Chennai   |
+|         19 | Ramesh       |    71 | Chennai   |
+|          7 | Vijay        |    65 | Chennai   |
+|         20 | Asha         |    89 | Hyderabad |
+|          8 | Divya        |    81 | Hyderabad |
+|         13 | Suresh       |    72 | Hyderabad |
+|          4 | Anitha       |    68 | Hyderabad |
+|         17 | Gopal        |    58 | Hyderabad |
+|         16 | Swathi       |    79 | Mumbai    |
+|          5 | Kiran        |    74 | Mumbai    |
+|         10 | Meena        |    69 | Mumbai    |
++------------+--------------+-------+-----------+
+20 rows in set (0.00 sec)
+
+mysql> select count(*) from student;
++----------+
+| count(*) |
++----------+
+|       20 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select max(marks) from student;
++------------+
+| max(marks) |
++------------+
+|         94 |
++------------+
+1 row in set (0.01 sec)
+
+mysql> select max(marks),min(marks),avg(marks) from student;
++------------+------------+------------+
+| max(marks) | min(marks) | avg(marks) |
++------------+------------+------------+
+|         94 |         58 |    78.2000 |
++------------+------------+------------+
+1 row in set (0.00 sec)
+
+mysql> select max(marks) max,min(marks) min,avg(marks) avg from student;
++------+------+---------+
+| max  | min  | avg     |
++------+------+---------+
+|   94 |   58 | 78.2000 |
++------+------+---------+
+1 row in set (0.00 sec)
+
+
+mysql> select sum(fee) Total_Fee from student;
++------------+
+| Total_Fee  |
++------------+
+| 1785000.00 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select city,count(*) from student group by (city);
++-----------+----------+
+| city      | count(*) |
++-----------+----------+
+| Bangalore |        7 |
+| Chennai   |        5 |
+| Hyderabad |        5 |
+| Mumbai    |        3 |
++-----------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select city,count(*) no_of_students from student group by (city);
++-----------+----------------+
+| city      | no_of_students |
++-----------+----------------+
+| Bangalore |              7 |
+| Chennai   |              5 |
+| Hyderabad |              5 |
+| Mumbai    |              3 |
++-----------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> select city,avg(marks) average,count(*) no_of_students from student group by (city);
++-----------+---------+----------------+
+| city      | average | no_of_students |
++-----------+---------+----------------+
+| Bangalore | 83.1429 |              7 |
+| Chennai   | 78.4000 |              5 |
+| Hyderabad | 73.6000 |              5 |
+| Mumbai    | 74.0000 |              3 |
++-----------+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> select city,max(marks) average,count(*) no_of_students from student group by (city);
++-----------+---------+----------------+
+| city      | average | no_of_students |
++-----------+---------+----------------+
+| Bangalore |      94 |              7 |
+| Chennai   |      91 |              5 |
+| Hyderabad |      89 |              5 |
+| Mumbai    |      79 |              3 |
++-----------+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> select city,sum(fee) Total_fee,count(*) No_of_Students from student group by city order by sum(fee) desc;
++-----------+-----------+----------------+
+| city      | Total_fee | No_of_Students |
++-----------+-----------+----------------+
+| Bangalore | 635000.00 |              7 |
+| Hyderabad | 470000.00 |              5 |
+| Chennai   | 445000.00 |              5 |
+| Mumbai    | 235000.00 |              3 |
++-----------+-----------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> select count(*) n ,city from student group by city having n>2;
++---+-----------+
+| n | city      |
++---+-----------+
+| 7 | Bangalore |
+| 5 | Chennai   |
+| 5 | Hyderabad |
+| 3 | Mumbai    |
++---+-----------+
+4 rows in set (0.01 sec)
+
+mysql> select city,avg(marks) Average_Marks,count(*) No_of_Students from student group by city having Average_Marks>75;
++-----------+---------------+----------------+
+| city      | Average_Marks | No_of_Students |
++-----------+---------------+----------------+
+| Bangalore |       83.1429 |              7 |
+| Chennai   |       78.4000 |              5 |
++-----------+---------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> select city,count(*) c,avg(marks) avg, max(marks) max, min(marks) min from student group by city having c > 3 order by avg desc;
++-----------+---+---------+------+------+
+| city      | c | avg     | max  | min  |
++-----------+---+---------+------+------+
+| Bangalore | 7 | 83.1429 |   94 |   64 |
+| Chennai   | 5 | 78.4000 |   91 |   65 |
+| Hyderabad | 5 | 73.6000 |   89 |   58 |
++-----------+---+---------+------+------+
+3 rows in set (0.00 sec)

@@ -1,0 +1,29 @@
+inventory
+
+db.inventory.insertMany([
+   { item: "journal", qty: 25, size: { h: 14, w: 21, uom: "cm" }, status: "A" },
+   { item: "notebook", qty: 50, size: { h: 8.5, w: 11, uom: "in" }, status: "A" },
+   { item: "paper", qty: 100, size: { h: 8.5, w: 11, uom: "in" }, status: "D" },
+   { item: "planner", qty: 75, size: { h: 22.85, w: 30, uom: "cm" }, status: "D" },
+   { item: "postcard", qty: 45, size: { h: 10, w: 15.25, uom: "cm" }, status: "A" }
+]);
+
+1.select all documents from inventory
+
+2. select all documents from inventory collection where status is "D".
+
+3. select all documents from inventory collection where status equals either "A" or "D"
+
+4. select all documents from inventory collection where the status equals "A" and qty is less than ($lt) 30
+
+5. select all documents from inventory collection where the status equals "A" or qty is less than ($lt) 30
+
+6.select all documents from inventory collection where the status equals "A" and either qty is less than ($lt) 30 or item starts with the character p
+
+7. select all documents from inventory collection where qty is between 30 to 60.
+
+8.select all documents from inventory collection where "size" has "uom" mentioned as "in"
+
+9. select all documents from inventory collection where "size" has weight, "w" as 11
+
+10. select all documents from inventory collection where  "size" has height, "h" greater than 20.

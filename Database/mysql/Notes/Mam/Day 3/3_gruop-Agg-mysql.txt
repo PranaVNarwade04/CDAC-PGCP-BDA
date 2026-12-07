@@ -1,0 +1,120 @@
+
+Reporting aggreagated data from group funcs
+
+
+Select AVG(sal) from emp;
+--check extreme in ur datasets min and max
+
+Select MIN(sal) from emp;
+
+Select MAX(sal) from emp;
+
+--budget u require sum
+Select SUM(sal) from emp;
+
+Select count(*) from emp;  --gives no of rows
+
+nest func or comma seperated list 
+
+select AVG(sal), MIN(sal), MAX(sal) from emp
+where job_id like '%CLERK%';
+
+select count(deptno) from emp;
+
+select count(deptno) from emp
+order by deptno asc;
+
+select count(DISTINCT deptno) from emp;
+
+select count(deptno) AS RawDeptId, count(DISTINCT deptno) AS uniqueDeptId from emp;
+
+select DISTINCT deptno from emp
+order by deptno;
+
+select AVG(comm), 
+ AVG(IFNULL(comm,0)) --forces fx to include NULLs
+from emp;
+
+select deptno, ROUND (AVG(sal),2) As AvgSalary
+From emp
+Group by deptno
+order by deptno ASC;
+
+select deptno AS deptId, job AS designation, 
+ROUND(AVG(sal),2) AS salaryAvg
+from EMP
+GROUP BY deptno , job;
+
+
+select deptno AS deptId, job AS Designation,
+ROUND(AVG(sal),1) AS salaryAvg
+from EMP
+GROUP BY deptno , job
+order by deptno , job;
+
+
+select deptno, job, AVG(sal)
+from EMP
+GROUP BY deptno , job
+order by deptno , job;
+
+
+select ename, deptno, AVG(sal)
+from EMP
+Group by deptno;
+----THis doesn't gives error in Mysql But gives error in Oracle as shown below
+But the data here shown is not valid. Can you tell me the 'CLark' name here means what??
+How can the avg sal have his name.
+
+--will give error because other cols are not allowed in the group by clause
+select last_name, deptno, AVG(
+       *
+ERROR at line 1:
+ORA-00979: not a GROUP BY expression
+
+--so the correct query will be  for oracle is listed below
+
+select deptno, AVG(sal)
+from emp
+Group by deptno;
+
+--Having clause , is filtering on groups, where is row level filter , where comes before group
+
+select deptno, AVG(sal) From EMP
+Group by deptno
+Having AVG(sal) > 9000
+order by deptno;
+
+select job AS Designation, SUM(sal) as salarysum
+from EMP
+where job like '%CLERK%'
+GROUP by job
+Having SUM(sal) > 11000
+order by SUM(sal);
+
+select job, count(*) from emp group by job;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

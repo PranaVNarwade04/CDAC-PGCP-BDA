@@ -1,0 +1,26 @@
+Student Data: 
+
+ID: 1 
+Title: Python Programming 
+Author: John Zelle 
+Genre: Techinical 
+Price: 650.0 
+Copies: 15]
+
+--------------------------------------------------------------------------------
+ID: 2 
+Title: Clean Code 
+Author: Robert Martin 
+Genre: Techinical 
+Price: 950 
+Copies: 8]
+
+--------------------------------------------------------------------------------
+ID: 3 
+Title: Harry Potter 
+Author: Joanne Rowling 
+Genre: Fictional 
+Price: 3100 
+Copies: 25]
+
+--------------------------------------------------------------------------------

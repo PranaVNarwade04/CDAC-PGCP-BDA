@@ -1,0 +1,5 @@
+1|Python Programming|John Zelle|Techinical|650.0>|15
+2|Clean Code|Robert Martin|Techinical|950>|8
+3|Harry Potter|Joanne Rowling|Fictional|3100>|25
+4|Black Holes|Space Nerds|Science|399.0>|90
+5|Solar Syste,|Pranav Narwade|Science|900.0>|10

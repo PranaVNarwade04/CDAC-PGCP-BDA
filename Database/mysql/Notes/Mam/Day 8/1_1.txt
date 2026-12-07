@@ -1,0 +1,610 @@
+
+$or
+$and
+
+{
+  _id: 101,
+  name: "Amit Sharma",
+  age: 22,
+  course: "PG-DAC",
+  marks: 85,
+  skills: ["C", "C++", "Java"],
+  address: {
+    city: "Bengaluru",
+    state: "Karnataka"
+  }
+}
+
+Here, 
+1. _id uniquely identifies a document.
+2. skills is an array.
+3. address is an embedded document.
+4. Fields can have different data types.
+5. Documents within the same collection need not have identical fields.
+
+db.createCollection("students")
+
+show dbs
+show collections
+db
+db.getCollectionNames()
+
+db.students.insertMany([
+  {
+    _id: 101,
+    name: "Amit Sharma",
+    age: 22,
+    course: "PG-DAC",
+    marks: 85,
+    city: "Bengaluru",
+    skills: ["C", "C++", "Java"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 102,
+    name: "Priya Nair",
+    age: 23,
+    course: "PG-DBDA",
+    marks: 92,
+    city: "Kochi",
+    skills: ["Python", "SQL", "MongoDB"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 103,
+    name: "Rahul Verma",
+    age: 21,
+    course: "PG-DAC",
+    marks: 68,
+    city: "Chennai",
+    skills: ["C", "Java"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 104,
+    name: "Sneha Rao",
+    age: 24,
+    course: "PG-DESD",
+    marks: 78,
+    city: "Bengaluru",
+    skills: ["C", "Embedded C"],
+    status: "Inactive",
+    admissionYear: 2024
+  },
+  {
+    _id: 105,
+    name: "Arjun Kumar",
+    age: 22,
+    course: "PG-DBDA",
+    marks: 88,
+    city: "Hyderabad",
+    skills: ["Python", "SQL"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 106,
+    name: "Meera Iyer",
+    age: 23,
+    course: "PG-DAC",
+    marks: 95,
+    city: "Chennai",
+    skills: ["Java", "Python", "MongoDB"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 107,
+    name: "Kiran Reddy",
+    age: 25,
+    course: "PG-DITISS",
+    marks: 72,
+    city: "Hyderabad",
+    skills: ["Linux", "Networking"],
+    status: "Inactive",
+    admissionYear: 2024
+  },
+  {
+    _id: 108,
+    name: "Divya Menon",
+    age: 22,
+    course: "PG-DBDA",
+    marks: 81,
+    city: "Kochi",
+    skills: ["Python", "MongoDB"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 109,
+    name: "Rohit Singh",
+    age: 24,
+    course: "PG-DAC",
+    marks: 59,
+    city: "Bengaluru",
+    skills: ["C", "C++"],
+    status: "Inactive",
+    admissionYear: 2024
+  },
+  {
+    _id: 110,
+    name: "Ananya Das",
+    age: 21,
+    course: "PG-DESD",
+    marks: 90,
+    city: "Kolkata",
+    skills: ["C", "Embedded C", "Python"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 111,
+    name: "Vivek Patel",
+    age: 23,
+    course: "PG-DITISS",
+    marks: 76,
+    city: "Pune",
+    skills: ["Linux", "Docker"],
+    status: "Active",
+    admissionYear: 2025
+  },
+  {
+    _id: 112,
+    name: "Neha Gupta",
+    age: 22,
+    course: "PG-DAC",
+    marks: 87,
+    city: "Bengaluru",
+    skills: ["Java", "SQL", "MongoDB"],
+    status: "Active",
+    admissionYear: 2025
+  }
+])
+
+db.students.insertOne({
+  _id: 113,
+  name: "Sanjay Kumar",
+  age: 23,
+  course: "PG-DAC",
+  marks: 82,
+  city: "Pune",
+  skills: ["C", "Java"],
+  status: "Active",
+  admissionYear: 2025
+})
+db.students.insertMany([
+  {
+    _id: 114,
+    name: "Riya Shah",
+    age: 22,
+    course: "PG-DBDA",
+    marks: 89,
+    city: "Mumbai"
+  },
+  {
+    _id: 115,
+    name: "Manoj Rao",
+    age: 24,
+    course: "PG-DAC",
+    marks: 74,
+    city: "Bengaluru"
+  }
+])
+
+Insert without _id
+db.students.insertOne({
+  name: "Kavya",
+  age: 22,
+  course: "PG-DAC"
+})
+
+Duplicate _id
+db.students.insertOne({
+  _id: 101,
+  name: "Another Student"
+})
+
+READ - find()
+db.collection.find(filter, projection)
+db.students.find()
+db.students.findOne()
+
+find from course
+db.students.find({  course: "PG-DAC" })
+Find from city bengaluru
+db.students.find({   city: "Bengaluru" })
+
+db.students.find({
+  marks: 85
+})
+
+Projection – Selecting specific fields
+db.students.find(
+  {},
+  { name: 1, course: 1 }
+)
+
+Observe,
+1. 1 means include the field.
+2. 0 means exclude the field.
+3. _id is included by default.
+
+Display names, courses, and marks without _id
+db.students.find(
+  {},
+  {
+    _id: 0,
+    name: 1,
+    course: 1,
+    marks: 1
+  }
+)
+
+Operator	Meaning			     SQL equivalent
+$eq		Equal				=
+$ne		Not equal			!=
+$gt		Greater than			>
+$gte		Greater than or equal		>=
+$lt		Less than			<
+$lte		Less than or equal		<=
+$in		Matches any specified value	IN
+$nin		Matches none of the values	NOT IN
+
+Find students scoring more than 80
+db.students.find({
+  marks: { $gt: 80 }
+})
+
+db.students.find({
+  marks: { $gte: 80 }
+})
+
+marks between 70 and 90
+db.students.find({
+  marks: {
+    $gte: 70,
+    $lte: 90
+  }
+})
+
+Find students not enrolled in PG-DAC
+db.students.find({
+  course: { $ne: "PG-DAC" }
+})
+
+Find students enrolled in PG-DAC or PG-DBDA
+db.students.find({
+  course: {
+    $in: ["PG-DAC", "PG-DBDA"]
+  }
+})
+
+Logical operators
+Operator	Description
+$and		All conditions must be true
+$or		At least one condition must be true
+$not		Negates a condition
+$nor		None of the conditions must be true
+
+Students enrolled in PG-DAC with marks above 80
+db.students.find({
+  $and: [
+    { course: "PG-DAC" },
+    { marks: { $gt: 80 } }
+  ]
+})
+
+same as
+db.students.find({
+  course: "PG-DAC",
+  marks: { $gt: 80 }
+})
+
+Students from Bengaluru or Chennai
+db.students.find({
+  $or: [
+    { city: "Bengaluru" },
+    { city: "Chennai" }
+  ]
+})
+Students who are neither from Bengaluru nor from Chennai
+db.students.find({
+  city: {
+    $nin: ["Bengaluru", "Chennai"]
+  }
+})
+
+Sorting, limiting, and skipping
+asc
+db.students.find().sort({
+  marks: 1
+})
+desc
+db.students.find().sort({
+  marks: -1
+})
+
+top 3
+db.students.find()
+  .sort({ marks: -1 })
+  .limit(3)
+
+Skip the first three students and display the next five
+db.students.find()
+  .sort({ _id: 1 })
+  .skip(3)
+  .limit(5)
+
+
+Arrays
+Find students having Python as a skill
+db.students.find({
+  skills: "Python"
+})
+
+Find students having both Python and MongoDB skills
+db.students.find({
+  skills: {
+    $all: ["Python", "MongoDB"]
+  }
+})
+
+Find students having either Java or Python
+db.students.find({
+  skills: {
+    $in: ["Java", "Python"]
+  }
+})
+
+Regular expressions
+Find students whose names start with A
+db.students.find({
+  name: { $regex: "^A" }
+})
+
+Find students whose names end with a
+db.students.find({
+  name: { $regex: "a$" }
+})
+
+Case-insensitive name search
+db.students.find({
+  name: {
+    $regex: "amit",
+    $options: "i"
+  }
+})
+
+db.students.countDocuments({})
+
+Count students enrolled in PG-DAC
+db.students.countDocuments({
+  course: "PG-DAC"
+})
+
+db.students.countDocuments({
+  course: "PG-DAC"
+})
+
+Display distinct courses
+db.students.distinct("course")
+
+db.students.distinct("city")
+
+UPDATE
+Method		Description
+updateOne()	Updates one matching document
+updateMany()	Updates all matching documents
+replaceOne()	Replaces one complete document except its _id
+
+db.collection.updateOne(
+  { filter },
+  { $set: { field: value } }
+)
+
+Update marks of student 101
+db.students.updateOne(
+  { _id: 101 },
+  { $set: { marks: 90 } }
+)
+Observer the output
+
+Update multiple fields
+db.students.find({_id:102})
+
+db.students.updateOne(
+  { _id: 102 },
+  {
+    $set: {
+      marks: 95,
+      city: "Bengaluru"
+    }
+  }
+)
+
+
+
+Update the status of all PG-DAC students
+db.students.updateMany(
+  { course: "PG-DAC" },
+  { $set: { status: "Completed" } }
+)
+
+$inc – Incrementing or decrementing
+db.students.updateOne(
+  { _id: 103 },
+  { $inc: { marks: 5 } }
+)
+
+Decrease marks by 2
+
+db.students.updateOne(
+  { _id: 103 },
+  { $inc: { marks: -2 } }
+)
+
+$unset – Removing a field
+db.students.updateOne(
+  { _id: 104 },
+  { $unset: { admissionYear: "" } }
+)
+removes the field from the document; it does not set it to NULL
+
+$rename – Renaming a field
+db.students.updateOne(
+  { _id: 105 },
+  { $rename: { city: "location" } }
+)
+
+Updating arrays
+Add a skill using $push
+db.students.updateOne(
+  { _id: 101 },
+  { $push: { skills: "MongoDB" } }
+)
+
+Add a skill only if it is not already present
+db.students.updateOne(
+  { _id: 101 },
+  { $addToSet: { skills: "Python" } }
+)
+
+Remove a skill
+db.students.updateOne(
+  { _id: 101 },
+  { $pull: { skills: "C" } }
+)
+
+Upsert – Update or insert
+- If the document exists, MongoDB updates it.
+- If the document does not exist, MongoDB inserts a new document.
+
+db.students.updateOne(
+  { _id: 120 },
+  {
+    $set: {
+      name: "Nikhil",
+      course: "PG-DAC",
+      marks: 80
+    }
+  },
+  { upsert: true }
+)
+
+DELETE
+db.students.deleteOne({
+  _id: 109
+})
+
+db.students.deleteMany({
+  status: "Inactive"
+})
+
+db.students.deleteMany({
+  marks: { $lt: 60 }
+})
+
+db.students.deleteMany({
+  admissionYear: { $lt: 2025 }
+})
+
+db.students.deleteMany({})
+--equivalent to truncate
+
+Drop a collection
+db.students.drop()
+db.dropDatabase()
+
+
+Aggregate functions
+
+db.students.aggregate([
+  { $match: { status: "Active" } },
+  {
+    $group: {
+      _id: "$course",
+      totalStudents: { $sum: 1 }
+    }
+  },
+  { $sort: { totalStudents: -1 } }
+])
+
+
+1. Filters active students.
+2. Groups them according to their course.
+3. Counts the number of students in each course.
+4. Sorts the results by student count in descending order.
+
+
+db.students.aggregate([
+  {
+    $match: {
+      marks: { $gt: 80 }
+    }
+  }
+])
+SELECT *
+FROM students
+WHERE marks > 80;
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: "$course",
+      totalStudents: { $sum: 1 }
+    }
+  }
+])
+
+- _id: "$course" specifies the grouping field.
+- $sum: 1 counts each document in the group.
+- totalStudents is the output field.
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: "$course",
+      averageMarks: { $avg: "$marks" }
+    }
+  }
+])
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: "$course",
+      totalStudents: { $sum: 1 },
+      averageMarks: { $avg: "$marks" },
+      highestMarks: { $max: "$marks" },
+      lowestMarks: { $min: "$marks" }
+    }
+  }
+])
+
+db.students.aggregate([
+  { $sort: { marks: 1 } }
+])
+
+db.students.aggregate([
+  { $sort: { marks: -1 } }
+])
+
+db.students.aggregate([
+  { $sort: { name: 1 } }
+])
+
+
+db.students.drop()
+
+
+
+
+
+
+
+
+
+
