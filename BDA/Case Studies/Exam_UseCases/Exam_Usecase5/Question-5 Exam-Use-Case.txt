@@ -1,0 +1,53 @@
+USE CASE 5: Mobile App Activity Log Analytics
+1. Problem Statement
+
+A company operates a mobile application used by thousands of customers every day.
+
+The application generates daily activity logs containing:
+
+User ID
+User name
+Event type
+Device type
+Event date
+Session duration
+
+The data engineering team receives these log files every day and stores them in HDFS.
+
+The company wants to use Hive to analyze the logs and generate reports such as:
+
+Which users generated application activity?
+How many users performed each type of event?
+What is the average session duration?
+How can user names be standardized before reporting?
+
+//create a custom Hive UDF that converts a user name into uppercase.
+
+//Technology Stack
+Linux / WSL
+Hadoop HDFS
+Hive 3.1.3
+Java 8
+Java UDF
+HiveQL
+
+Architecture:
+
+Mobile Application
+       |
+       v
+Daily Log Files
+       |
+       v
+HDFS Raw Layer
+       |
+       v
+Hive External Table
+       |
+       v
+Hive Query
+       |
+       +---- Custom UDF
+       |
+       v
+Analytics / Reports

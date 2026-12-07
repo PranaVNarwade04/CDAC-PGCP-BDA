@@ -1,0 +1,828 @@
+bda@ACTS43:~$ list
+Command 'list' not found, but there are 25 similar ones.
+dbda@ACTS43:~$ ls
+derby.log  hadoop-3.3.6.tar.gz
+dbda@ACTS43:~$ sudo systemctl start ssh
+[sudo: authenticate] Password:
+dbda@ACTS43:~$ sudo systemctl status ssh
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-09-26 06:31:37 UTC; 20min ago
+ Invocation: 84fb15989ec4414da01afb0f69f7d0d2
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+    Process: 121 ExecStartPre=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
+   Main PID: 207 (sshd)
+      Tasks: 1 (limit: 18977)
+     Memory: 2.4M (peak: 8.6M)
+        CPU: 212ms
+     CGroup: /system.slice/ssh.service
+             └─207 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Sep 26 06:46:57 ACTS43 sshd-session[2903]: pam_unix(sshd:session): session closed for user dbda
+Sep 26 06:46:57 ACTS43 sshd-session[2989]: Accepted publickey for dbda from 127.0.0.1 port 34810 ssh2: RSA SHA256:XpBEw>
+Sep 26 06:46:57 ACTS43 sshd-session[2989]: pam_unix(sshd:session): session opened for user dbda(uid=1000) by dbda(uid=0)
+Sep 26 06:46:57 ACTS43 sshd-session[2989]: pam_unix(sshd:session): session closed for user dbda
+Sep 26 06:46:58 ACTS43 sshd-session[3115]: Accepted publickey for dbda from 127.0.0.1 port 42488 ssh2: RSA SHA256:XpBEw>
+Sep 26 06:46:58 ACTS43 sshd-session[3115]: pam_unix(sshd:session): session opened for user dbda(uid=1000) by dbda(uid=0)
+Sep 26 06:46:58 ACTS43 sshd-session[3115]: pam_unix(sshd:session): session closed for user dbda
+Sep 26 06:46:59 ACTS43 sshd-session[3311]: Accepted publickey for dbda from 127.0.0.1 port 34822 ssh2: RSA SHA256:XpBEw>
+Sep 26 06:46:59 ACTS43 sshd-session[3311]: pam_unix(sshd:session): session opened for user dbda(uid=1000) by dbda(uid=0)
+Sep 26 06:46:59 ACTS43 sshd-session[3311]: pam_unix(sshd:session): session closed for user dbda
+ ESCOD
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-09-26 06:31:37 UTC; 20min ago
+ Invocation: 84fb15989ec4414da01afb0f69f7d0d2
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+    Process: 121 ExecStartPre=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
+   Main PID: 207 (sshd)
+      Tasks: 1 (limit: 18977)
+     Memory: 2.4M (peak: 8.6M)
+        CPU: 212ms
+     CGroup: /system.slice/ssh.service
+             └─207 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Sep 26 06:46:57 ACTS43 sshd-session[2903]: pam_unix(sshd:session): session closed for user dbda
+Sep 26 06:46:57 ACTS43 sshd-session[2989]: Accepted publickey for dbda from 127.0.0.1 port 34810 ssh2: RSA SHA256:XpBEw>
+Sep 26 06:46:57 ACTS43 sshd-session[2989]: pam_unix(sshd:session): session opened for user dbda(uid=1000) by dbda(uid=0)
+Sep 26 06:46:57 ACTS43 sshd-session[2989]: pam_unix(sshd:session): session closed for user dbda
+Sep 26 06:46:58 ACTS43 sshd-session[3115]: Accepted publickey for dbda from 127.0.0.1 port 42488 ssh2: RSA SHA256:XpBEw>
+Sep 26 06:46:58 ACTS43 sshd-session[3115]: pam_unix(sshd:session): session opened for user dbda(uid=1000) by dbda(uid=0)
+Sep 26 06:46:58 ACTS43 sshd-session[3115]: pam_unix(sshd:session): session closed for user dbda
+Sep 26 06:46:59 ACTS43 sshd-session[3311]: Accepted publickey for dbda from 127.0.0.1 port 34822 ssh2: RSA SHA256:XpBEw>
+Sep 26 06:46:59 ACTS43 sshd-session[3311]: pam_unix(sshd:session): session opened for user dbda(uid=1000) by dbda(uid=0)
+Sep 26 06:46:59 ACTS43 sshd-session[3311]: pam_unix(sshd:session): session closed for user dbda
+~
+~
+~
+~
+
+dbda@ACTS43:~$ start-dfs.sh
+Starting namenodes on [localhost]
+Starting datanodes
+Starting secondary namenodes [ACTS43]
+dbda@ACTS43:~$ start-yarn.sh
+Starting resourcemanager
+Starting nodemanagers
+dbda@ACTS43:~$ start-hbase
+start-hbase: command not found
+dbda@ACTS43:~$ start-hbase.sh
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/local/hbase/lib/client-facing-thirdparty/log4j-slf4j-impl-2.25.4.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/local/hbase/lib/client-facing-thirdparty/log4j-slf4j-impl-2.25.4.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+localhost: running zookeeper, logging to /usr/local/hbase/bin/../logs/hbase-dbda-zookeeper-ACTS43.out
+running master, logging to /usr/local/hbase/logs/hbase-dbda-master-ACTS43.out
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/local/hbase/lib/client-facing-thirdparty/log4j-slf4j-impl-2.25.4.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+: running regionserver, logging to /usr/local/hbase/logs/hbase-dbda-regionserver-ACTS43.out
+: SLF4J: Class path contains multiple SLF4J bindings.
+: SLF4J: Found binding in [jar:file:/usr/local/hbase/lib/client-facing-thirdparty/log4j-slf4j-impl-2.25.4.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+: SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+: SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+: SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+dbda@ACTS43:~$ jps
+4183 SecondaryNameNode
+5593 HRegionServer
+5385 HMaster
+6124 Jps
+5228 HQuorumPeer
+3949 DataNode
+3759 NameNode
+dbda@ACTS43:~$ hbase
+Usage: hbase [<options>] <command> [<args>]
+Options:
+  --config DIR         Configuration direction to use. Default: ./conf
+  --hosts HOSTS        Override the list in 'regionservers' file
+  --auth-as-server     Authenticate to ZooKeeper using servers configuration
+  --internal-classpath Skip attempting to use client facing jars (WARNING: unstable results between versions)
+  --help or -h         Print this help message
+
+Commands:
+Some commands take arguments. Pass no args or -h for usage.
+  shell            Run the HBase shell
+  hbck             Run the HBase 'fsck' tool. Defaults read-only hbck1.
+                   Pass '-j /path/to/HBCK2.jar' to run hbase-2.x HBCK2.
+  snapshot         Tool for managing snapshots
+  wal              Write-ahead-log analyzer
+  hfile            Store file analyzer
+  sft              Store file tracker viewer
+  zkcli            Run the ZooKeeper shell
+  master           Run an HBase HMaster node
+  regionserver     Run an HBase HRegionServer node
+  zookeeper        Run a ZooKeeper server
+  rest             Run an HBase REST server
+  thrift           Run the HBase Thrift server
+  thrift2          Run the HBase Thrift2 server
+  clean            Run the HBase clean up script
+  jshell           Run a jshell with HBase on the classpath
+  classpath        Dump hbase CLASSPATH
+  mapredcp         Dump CLASSPATH entries required by mapreduce
+  pe               Run PerformanceEvaluation
+  ltt              Run LoadTestTool
+  canary           Run the Canary tool
+  version          Print the version
+  backup           Backup tables for recovery
+  restore          Restore tables from existing backup image
+  completebulkload Run BulkLoadHFiles tool
+  regionsplitter   Run RegionSplitter tool
+  rowcounter       Run RowCounter tool
+  cellcounter      Run CellCounter tool
+  pre-upgrade      Run Pre-Upgrade validator tool
+  hbtop            Run HBTop tool
+  credential       Run the Hadoop Credential Shell
+  copyreppeers     Run CopyReplicationPeers tool
+  CLASSNAME        Run the class named CLASSNAME
+dbda@ACTS43:~$ hbase shell
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/local/hbase/lib/client-facing-thirdparty/log4j-slf4j-impl-2.25.4.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+HBase Shell
+Use "help" to get list of supported commands.
+Use "exit" to quit this interactive shell.
+For Reference, please visit: https://hbase.apache.org/docs/shell
+Version 2.6.6-hadoop3, rd5f63f523c065f963992ea4e74db268d17816631, Thu Jun  4 11:26:50 PDT 2026
+Took 0.0010 seconds
+hbase:001:0> exit
+dbda@ACTS43:~$ java -version
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-26.04.4-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-26.04.4-Ubuntu, mixed mode, sharing)
+dbda@ACTS43:~$ sudo update-alternatives --config java
+There are 2 choices for the alternative java (providing /usr/bin/java).
+
+  Selection    Path                                         Priority   Status
+------------------------------------------------------------
+* 0            /usr/lib/jvm/java-21-openjdk-amd64/bin/java   2111      auto mode
+  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/java   1111      manual mode
+  2            /usr/lib/jvm/java-21-openjdk-amd64/bin/java   2111      manual mode
+
+Press <enter> to keep the current choice[*], or type selection number: 2
+dbda@ACTS43:~$ sudo update-alternatives --config java
+There are 2 choices for the alternative java (providing /usr/bin/java).
+
+  Selection    Path                                         Priority   Status
+------------------------------------------------------------
+  0            /usr/lib/jvm/java-21-openjdk-amd64/bin/java   2111      auto mode
+  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/java   1111      manual mode
+* 2            /usr/lib/jvm/java-21-openjdk-amd64/bin/java   2111      manual mode
+
+Press <enter> to keep the current choice[*], or type selection number: 1
+update-alternatives: using /usr/lib/jvm/java-11-openjdk-amd64/bin/java to provide /usr/bin/java (java) in manual mode
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$ java -version
+openjdk version "11.0.32.1" 2026-08-18
+OpenJDK Runtime Environment (build 11.0.32.1+1-post-1ubuntu1-26.04-Ubuntu)
+OpenJDK 64-Bit Server VM (build 11.0.32.1+1-post-1ubuntu1-26.04-Ubuntu, mixed mode, sharing)
+dbda@ACTS43:~$ javac -version
+javac 21.0.12.1
+dbda@ACTS43:~$ sudo update-alternatives --config javac
+There are 2 choices for the alternative javac (providing /usr/bin/javac).
+
+  Selection    Path                                          Priority   Status
+------------------------------------------------------------
+* 0            /usr/lib/jvm/java-21-openjdk-amd64/bin/javac   2111      auto mode
+  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/javac   1111      manual mode
+  2            /usr/lib/jvm/java-21-openjdk-amd64/bin/javac   2111      manual mode
+
+Press <enter> to keep the current choice[*], or type selection number: 1
+update-alternatives: using /usr/lib/jvm/java-11-openjdk-amd64/bin/javac to provide /usr/bin/javac (javac) in manual mode
+dbda@ACTS43:~$ javac -version
+javac 11.0.32.1
+dbda@ACTS43:~$ echo $JAVA_HOME
+/usr/lib/jvm/java-21-openjdk-amd64
+dbda@ACTS43:~$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+dbda@ACTS43:~$ echo $JAVA_HOME
+/usr/lib/jvm/java-11-openjdk-amd64
+dbda@ACTS43:~$ hadoop version
+Hadoop 3.3.6
+Source code repository https://github.com/apache/hadoop.git -r 1be78238728da9266a4f88195058f08fd012bf9c
+Compiled by ubuntu on 2023-06-18T08:22Z
+Compiled on platform linux-x86_64
+Compiled with protoc 3.7.1
+From source with checksum 5652179ad55f76cb287d9c633bb53bbd
+This command was run using /usr/local/hadoop/share/hadoop/common/hadoop-common-3.3.6.jar
+dbda@ACTS43:~$ hdfs version
+Hadoop 3.3.6
+Source code repository https://github.com/apache/hadoop.git -r 1be78238728da9266a4f88195058f08fd012bf9c
+Compiled by ubuntu on 2023-06-18T08:22Z
+Compiled on platform linux-x86_64
+Compiled with protoc 3.7.1
+From source with checksum 5652179ad55f76cb287d9c633bb53bbd
+This command was run using /usr/local/hadoop/share/hadoop/common/hadoop-common-3.3.6.jar
+dbda@ACTS43:~$ jps
+4183 SecondaryNameNode
+6792 Jps
+5593 HRegionServer
+5385 HMaster
+5228 HQuorumPeer
+3949 DataNode
+3759 NameNode
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$
+dbda@ACTS43:~$ start-yarn.sh
+Starting resourcemanager
+Starting nodemanagers
+dbda@ACTS43:~$ jps
+4183 SecondaryNameNode
+5593 HRegionServer
+5385 HMaster
+5228 HQuorumPeer
+7325 Jps
+3949 DataNode
+3759 NameNode
+dbda@ACTS43:~$ hdfs dfs -ls /
+Found 1 items
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase
+dbda@ACTS43:~$ mkdir -p ~/ecommerce-hbase/data
+mkdir -p ~/ecommerce-hbase/output
+mkdir -p ~/ecommerce-hbase/scripts
+dbda@ACTS43:~$ tree ~/ecommerce-hbase
+Command 'tree' not found, but can be installed with:
+sudo snap install tree  # version 2.1.3+pkg-5852, or
+sudo apt  install tree  # version 2.3.1-1
+See 'snap info tree' for additional versions.
+dbda@ACTS43:~$ find ~/ecommerce-hbase -type d
+/home/dbda/ecommerce-hbase
+/home/dbda/ecommerce-hbase/data
+/home/dbda/ecommerce-hbase/scripts
+/home/dbda/ecommerce-hbase/output
+dbda@ACTS43:~$ nano ~/ecommerce-hbase/data/customers.csv
+dbda@ACTS43:~$ nano ~/ecommerce-hbase/data/transactions.csv
+dbda@ACTS43:~$ hdfs dfs -mkdir -p /ecommerce/raw
+dbda@ACTS43:~$ hdfs dfs -put ~/ecommerce-hbase/data/customers.csv /ecommerce/raw/
+dbda@ACTS43:~$ hdfs dfs -put ~/ecommerce-hbase/data/transactions.csv /ecommerce/raw/
+dbda@ACTS43:~$ hdfs dfs -ls /ecommerce/raw
+Found 2 items
+-rw-r--r--   1 dbda supergroup        500 2026-09-26 07:00 /ecommerce/raw/customers.csv
+-rw-r--r--   1 dbda supergroup        901 2026-09-26 07:01 /ecommerce/raw/transactions.csv
+dbda@ACTS43:~$ hdfs dfs -cat /ecommerce/raw/customers.csv
+customer_id,name,city,state,email,segment
+C1001,Ravi Kumar,Bangalore,Karnataka,ravi@gmail.com,GOLD
+C1002,Anita Sharma,Mumbai,Maharashtra,anita@gmail.com,SILVER
+C1003,Arun Patel,Ahmedabad,Gujarat,arun@gmail.com,GOLD
+C1004,Priya Rao,Chennai,Tamil Nadu,priya@gmail.com,PLATINUM
+C1005,Meena Singh,Delhi,Delhi,meena@gmail.com,SILVER
+C1006,Kiran Das,Kolkata,West Bengal,kiran@gmail.com,GOLD
+C1007,Suresh N,Bangalore,Karnataka,suresh@gmail.com,PLATINUM
+C1008,Deepa R,Mysore,Karnataka,deepa@gmail.com,SILVER
+dbda@ACTS43:~$ hdfs dfs -cat /ecommerce/raw/transactions.csv
+transaction_id,customer_id,product,category,amount,transaction_date,payment_mode
+T10001,C1001,Laptop,Electronics,65000,2026-09-01,UPI
+T10002,C1001,Mouse,Electronics,1500,2026-09-02,CARD
+T10003,C1002,Mobile,Electronics,30000,2026-09-02,CARD
+T10004,C1003,Headphones,Electronics,5000,2026-09-03,UPI
+T10005,C1004,Refrigerator,Appliances,45000,2026-09-03,NETBANKING
+T10006,C1001,Keyboard,Electronics,2500,2026-09-04,UPI
+T10007,C1005,Shoes,Fashion,4000,2026-09-05,CARD
+T10008,C1006,TV,Electronics,55000,2026-09-06,UPI
+T10009,C1007,WashingMachine,Appliances,35000,2026-09-06,CARD
+T10010,C1004,Microwave,Appliances,12000,2026-09-07,UPI
+T10011,C1003,SmartWatch,Electronics,8000,2026-09-08,CARD
+T10012,C1007,Mobile,Electronics,28000,2026-09-09,UPI
+T10013,C1008,Dress,Fashion,3500,2026-09-10,CARD
+T10014,C1002,Laptop,Electronics,60000,2026-09-10,NETBANKING
+T10015,C1001,Monitor,Electronics,18000,2026-09-11,CARD
+dbda@ACTS43:~$ jps
+4183 SecondaryNameNode
+5593 HRegionServer
+5385 HMaster
+8011 Jps
+5228 HQuorumPeer
+3949 DataNode
+3759 NameNode
+dbda@ACTS43:~$ hbase shell
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/local/hbase/lib/client-facing-thirdparty/log4j-slf4j-impl-2.25.4.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+HBase Shell
+Use "help" to get list of supported commands.
+Use "exit" to quit this interactive shell.
+For Reference, please visit: https://hbase.apache.org/docs/shell
+Version 2.6.6-hadoop3, rd5f63f523c065f963992ea4e74db268d17816631, Thu Jun  4 11:26:50 PDT 2026
+Took 0.0011 seconds
+hbase:001:0> create 'customers','profile'
+Created table customers
+Took 0.9357 seconds
+=> Hbase::Table - customers
+hbase:002:0> list
+TABLE
+customers
+1 row(s)
+Took 0.0140 seconds
+=> ["customers"]
+hbase:003:0> describe 'customers'
+Table customers is ENABLED
+customers, {TABLE_ATTRIBUTES => {METADATA => {'hbase.store.file-tracker.impl' => 'DEFAULT'}}}
+COLUMN FAMILIES DESCRIPTION
+{NAME => 'profile', INDEX_BLOCK_ENCODING => 'NONE', VERSIONS => '1', KEEP_DELETED_CELLS => 'FALSE', DATA_BLOCK_EN
+CODING => 'NONE', TTL => 'FOREVER', MIN_VERSIONS => '0', REPLICATION_SCOPE => '0', BLOOMFILTER => 'ROW', IN_MEMOR
+Y => 'false', COMPRESSION => 'NONE', BLOCKCACHE => 'true', BLOCKSIZE => '65536 B (64KB)'}
+
+1 row(s)
+Quota is disabled
+Took 0.0850 seconds
+hbase:004:0> create 'transactions', 'details'
+Created table transactions
+Took 2.1322 seconds
+=> Hbase::Table - transactions
+hbase:005:0> list
+TABLE
+customers
+transactions
+2 row(s)
+Took 0.0061 seconds
+=> ["customers", "transactions"]
+hbase:006:0> put 'customers','C1001','profile:name','Ravi Kumar'
+Took 0.0520 seconds
+hbase:007:0>
+hbase:008:0> put 'customers','C1001','profile:city','Bangalore'
+Took 0.0056 seconds
+hbase:009:0>
+hbase:010:0> put 'customers','C1001','profile:state','Karnataka'
+Took 0.0074 seconds
+hbase:011:0>
+hbase:012:0> put 'customers','C1001','profile:email','ravi@gmail.com'
+Took 0.0044 seconds
+hbase:013:0>
+hbase:014:0> put 'customers','C1001','profile:segment','GOLD'
+Took 0.0041 seconds
+hbase:015:0>
+hbase:016:0> put 'customers','C1002','profile:name','Anita Sharma'
+Took 0.0043 seconds
+hbase:017:0> put 'customers','C1002','profile:city','Mumbai'
+Took 0.0035 seconds
+hbase:018:0> put 'customers','C1002','profile:state','Maharashtra'
+Took 0.0037 seconds
+hbase:019:0> put 'customers','C1002','profile:email','anita@gmail.com'
+Took 0.0039 seconds
+hbase:020:0> put 'customers','C1002','profile:segment','SILVER'
+Took 0.0039 seconds
+hbase:021:0>
+hbase:022:0> put 'customers','C1003','profile:name','Arun Patel'
+Took 0.0040 seconds
+hbase:023:0> put 'customers','C1003','profile:city','Ahmedabad'
+Took 0.0039 seconds
+hbase:024:0> put 'customers','C1003','profile:state','Gujarat'
+Took 0.0038 seconds
+hbase:025:0> put 'customers','C1003','profile:email','arun@gmail.com'
+Took 0.0040 seconds
+hbase:026:0> put 'customers','C1003','profile:segment','GOLD'
+Took 0.0038 seconds
+hbase:027:0> put 'customers','C1004','profile:name','Priya Rao'
+Took 0.0042 seconds
+hbase:028:0> put 'customers','C1004','profile:city','Chennai'
+Took 0.0042 seconds
+hbase:029:0> put 'customers','C1004','profile:state','Tamil Nadu'
+Took 0.0039 seconds
+hbase:030:0> put 'customers','C1004','profile:email','priya@gmail.com'
+Took 0.0040 seconds
+hbase:031:0> put 'customers','C1004','profile:segment','PLATINUM'
+Took 0.0040 seconds
+hbase:032:0> put 'customers','C1005','profile:name','Meena Singh'
+Took 0.0037 seconds
+hbase:033:0> put 'customers','C1005','profile:city','Delhi'
+Took 0.0040 seconds
+hbase:034:0> put 'customers','C1005','profile:state','Delhi'
+Took 0.0037 seconds
+hbase:035:0> put 'customers','C1005','profile:email','meena@gmail.com'
+Took 0.0033 seconds
+hbase:036:0> put 'customers','C1005','profile:segment','SILVER'
+Took 0.0035 seconds
+hbase:037:0> put 'customers','C1006','profile:name','Kiran Das'
+Took 0.0039 seconds
+hbase:038:0> put 'customers','C1006','profile:city','Kolkata'
+Took 0.0040 seconds
+hbase:039:0> put 'customers','C1006','profile:state','West Bengal'
+Took 0.0044 seconds
+hbase:040:0> put 'customers','C1006','profile:email','kiran@gmail.com'
+Took 0.0046 seconds
+hbase:041:0> put 'customers','C1006','profile:segment','GOLD'
+Took 0.0037 seconds
+hbase:042:0> put 'customers','C1007','profile:name','Suresh N'
+Took 0.0035 seconds
+hbase:043:0> put 'customers','C1007','profile:city','Bangalore'
+Took 0.0035 seconds
+hbase:044:0> put 'customers','C1007','profile:state','Karnataka'
+Took 0.0035 seconds
+hbase:045:0> put 'customers','C1007','profile:email','suresh@gmail.com'
+Took 0.0036 seconds
+hbase:046:0> put 'customers','C1007','profile:segment','PLATINUM'
+Took 0.0046 seconds
+hbase:047:0>
+hbase:048:0> put 'customers','C1008','profile:name','Deepa R'
+Took 0.0045 seconds
+hbase:049:0> put 'customers','C1008','profile:city','Mysore'
+Took 0.0046 seconds
+hbase:050:0> put 'customers','C1008','profile:state','Karnataka'
+Took 0.0045 seconds
+hbase:051:0> put 'customers','C1008','profile:email','deepa@gmail.com'
+Took 0.0052 seconds
+hbase:052:0> put 'customers','C1008','profile:segment','SILVER'
+Took 0.0037 seconds
+hbase:053:0> get 'customers','C1001'
+COLUMN                        CELL
+ profile:city                 timestamp=2026-09-26T07:03:55.526, value=Bangalore
+ profile:email                timestamp=2026-09-26T07:03:55.600, value=ravi@gmail.com
+ profile:name                 timestamp=2026-09-26T07:03:55.494, value=Ravi Kumar
+ profile:segment              timestamp=2026-09-26T07:03:55.629, value=GOLD
+ profile:state                timestamp=2026-09-26T07:03:55.565, value=Karnataka
+1 row(s)
+Took 0.0270 seconds
+hbase:054:0> scan 'customers'
+ROW                           COLUMN+CELL
+ C1001                        column=profile:city, timestamp=2026-09-26T07:03:55.526, value=Bangalore
+ C1001                        column=profile:email, timestamp=2026-09-26T07:03:55.600, value=ravi@gmail.com
+ C1001                        column=profile:name, timestamp=2026-09-26T07:03:55.494, value=Ravi Kumar
+ C1001                        column=profile:segment, timestamp=2026-09-26T07:03:55.629, value=GOLD
+ C1001                        column=profile:state, timestamp=2026-09-26T07:03:55.565, value=Karnataka
+ C1002                        column=profile:city, timestamp=2026-09-26T07:04:03.575, value=Mumbai
+ C1002                        column=profile:email, timestamp=2026-09-26T07:04:03.609, value=anita@gmail.com
+ C1002                        column=profile:name, timestamp=2026-09-26T07:04:03.551, value=Anita Sharma
+ C1002                        column=profile:segment, timestamp=2026-09-26T07:04:03.625, value=SILVER
+ C1002                        column=profile:state, timestamp=2026-09-26T07:04:03.592, value=Maharashtra
+ C1003                        column=profile:city, timestamp=2026-09-26T07:04:18.567, value=Ahmedabad
+ C1003                        column=profile:email, timestamp=2026-09-26T07:04:18.600, value=arun@gmail.com
+ C1003                        column=profile:name, timestamp=2026-09-26T07:04:18.540, value=Arun Patel
+ C1003                        column=profile:segment, timestamp=2026-09-26T07:04:18.617, value=GOLD
+ C1003                        column=profile:state, timestamp=2026-09-26T07:04:18.584, value=Gujarat
+ C1004                        column=profile:city, timestamp=2026-09-26T07:04:25.260, value=Chennai
+ C1004                        column=profile:email, timestamp=2026-09-26T07:04:25.293, value=priya@gmail.com
+ C1004                        column=profile:name, timestamp=2026-09-26T07:04:25.240, value=Priya Rao
+ C1004                        column=profile:segment, timestamp=2026-09-26T07:04:33.997, value=PLATINUM
+ C1004                        column=profile:state, timestamp=2026-09-26T07:04:25.277, value=Tamil Nadu
+ C1005                        column=profile:city, timestamp=2026-09-26T07:04:36.212, value=Delhi
+ C1005                        column=profile:email, timestamp=2026-09-26T07:04:36.243, value=meena@gmail.com
+ C1005                        column=profile:name, timestamp=2026-09-26T07:04:36.197, value=Meena Singh
+ C1005                        column=profile:segment, timestamp=2026-09-26T07:04:36.257, value=SILVER
+ C1005                        column=profile:state, timestamp=2026-09-26T07:04:36.227, value=Delhi
+ C1006                        column=profile:city, timestamp=2026-09-26T07:04:41.916, value=Kolkata
+ C1006                        column=profile:email, timestamp=2026-09-26T07:04:41.950, value=kiran@gmail.com
+ C1006                        column=profile:name, timestamp=2026-09-26T07:04:41.901, value=Kiran Das
+ C1006                        column=profile:segment, timestamp=2026-09-26T07:04:47.302, value=GOLD
+ C1006                        column=profile:state, timestamp=2026-09-26T07:04:41.932, value=West Bengal
+ C1007                        column=profile:city, timestamp=2026-09-26T07:04:49.508, value=Bangalore
+ C1007                        column=profile:email, timestamp=2026-09-26T07:04:49.538, value=suresh@gmail.com
+ C1007                        column=profile:name, timestamp=2026-09-26T07:04:49.493, value=Suresh N
+ C1007                        column=profile:segment, timestamp=2026-09-26T07:04:50.919, value=PLATINUM
+ C1007                        column=profile:state, timestamp=2026-09-26T07:04:49.523, value=Karnataka
+ C1008                        column=profile:city, timestamp=2026-09-26T07:04:55.062, value=Mysore
+ C1008                        column=profile:email, timestamp=2026-09-26T07:04:55.098, value=deepa@gmail.com
+ C1008                        column=profile:name, timestamp=2026-09-26T07:04:55.045, value=Deepa R
+ C1008                        column=profile:segment, timestamp=2026-09-26T07:04:56.117, value=SILVER
+ C1008                        column=profile:state, timestamp=2026-09-26T07:04:55.080, value=Karnataka
+8 row(s)
+Took 0.0301 seconds
+hbase:055:0> scan 'transactions', {STARTROW => 'C1001', STOPROW => 'C1002'}
+ROW                           COLUMN+CELL
+0 row(s)
+Took 0.0069 seconds
+hbase:056:0> get 'transactions','C1001_T10001'
+COLUMN                        CELL
+0 row(s)
+Took 0.0037 seconds
+hbase:057:0> put 'transactions','C1001_T10001','details:transaction_id','T10001'
+Took 0.0063 seconds
+hbase:058:0> put 'transactions','C1001_T10001','details:customer_id','C1001'
+Took 0.0043 seconds
+hbase:059:0> put 'transactions','C1001_T10001','details:product','Laptop'
+Took 0.0047 seconds
+hbase:060:0> put 'transactions','C1001_T10001','details:category','Electronics'
+Took 0.0046 seconds
+hbase:061:0> put 'transactions','C1001_T10001','details:amount','65000'
+Took 0.0061 seconds
+hbase:062:0> put 'transactions','C1001_T10001','details:date','2026-09-01'
+Took 0.0040 seconds
+hbase:063:0> put 'transactions','C1001_T10001','details:payment_mode','UPI'
+Took 0.0033 seconds
+hbase:064:0> put 'transactions','C1001_T10002','details:transaction_id','T10002'
+Took 0.0040 seconds
+hbase:065:0> put 'transactions','C1001_T10002','details:customer_id','C1001'
+Took 0.0041 seconds
+hbase:066:0> put 'transactions','C1001_T10002','details:product','Mouse'
+Took 0.0037 seconds
+hbase:067:0> put 'transactions','C1001_T10002','details:category','Electronics'
+Took 0.0039 seconds
+hbase:068:0> put 'transactions','C1001_T10002','details:amount','1500'
+Took 0.0045 seconds
+hbase:069:0> put 'transactions','C1001_T10002','details:date','2026-09-02'
+Took 0.0040 seconds
+hbase:070:0> put 'transactions','C1001_T10002','details:payment_mode','CARD'
+Took 0.0045 seconds
+hbase:071:0> put 'transactions','C1001_T10003','details:transaction_id','T10003'
+Took 0.0041 seconds
+hbase:072:0> put 'transactions','C1001_T10003','details:customer_id','C1001'
+Took 0.0040 seconds
+hbase:073:0> put 'transactions','C1001_T10003','details:product','Keyboard'
+Took 0.0040 seconds
+hbase:074:0> put 'transactions','C1001_T10003','details:category','Electronics'
+Took 0.0038 seconds
+hbase:075:0> put 'transactions','C1001_T10003','details:amount','2500'
+Took 0.0040 seconds
+hbase:076:0> put 'transactions','C1001_T10003','details:date','2026-09-04'
+Took 0.0042 seconds
+hbase:077:0> put 'transactions','C1001_T10003','details:payment_mode','UPI'
+Took 0.0045 seconds
+hbase:078:0> scan 'transactions', {STARTROW => 'C1001', STOPROW => 'C1002'}
+ROW                           COLUMN+CELL
+ C1001_T10001                 column=details:amount, timestamp=2026-09-26T07:06:22.382, value=65000
+ C1001_T10001                 column=details:category, timestamp=2026-09-26T07:06:22.362, value=Electronics
+ C1001_T10001                 column=details:customer_id, timestamp=2026-09-26T07:06:22.320, value=C1001
+ C1001_T10001                 column=details:date, timestamp=2026-09-26T07:06:22.401, value=2026-09-01
+ C1001_T10001                 column=details:payment_mode, timestamp=2026-09-26T07:06:22.418, value=UPI
+ C1001_T10001                 column=details:product, timestamp=2026-09-26T07:06:22.342, value=Laptop
+ C1001_T10001                 column=details:transaction_id, timestamp=2026-09-26T07:06:22.295, value=T10001
+ C1001_T10002                 column=details:amount, timestamp=2026-09-26T07:06:29.655, value=1500
+ C1001_T10002                 column=details:category, timestamp=2026-09-26T07:06:29.638, value=Electronics
+ C1001_T10002                 column=details:customer_id, timestamp=2026-09-26T07:06:29.606, value=C1001
+ C1001_T10002                 column=details:date, timestamp=2026-09-26T07:06:29.671, value=2026-09-02
+ C1001_T10002                 column=details:payment_mode, timestamp=2026-09-26T07:06:34.117, value=CARD
+ C1001_T10002                 column=details:product, timestamp=2026-09-26T07:06:29.622, value=Mouse
+ C1001_T10002                 column=details:transaction_id, timestamp=2026-09-26T07:06:29.590, value=T10002
+ C1001_T10003                 column=details:amount, timestamp=2026-09-26T07:06:36.210, value=2500
+ C1001_T10003                 column=details:category, timestamp=2026-09-26T07:06:36.194, value=Electronics
+ C1001_T10003                 column=details:customer_id, timestamp=2026-09-26T07:06:36.162, value=C1001
+ C1001_T10003                 column=details:date, timestamp=2026-09-26T07:06:36.227, value=2026-09-04
+ C1001_T10003                 column=details:payment_mode, timestamp=2026-09-26T07:06:36.246, value=UPI
+ C1001_T10003                 column=details:product, timestamp=2026-09-26T07:06:36.178, value=Keyboard
+ C1001_T10003                 column=details:transaction_id, timestamp=2026-09-26T07:06:36.146, value=T10003
+3 row(s)
+Took 0.0181 seconds
+hbase:079:0> ^C
+hbase:079:0> '
+hbase:080:0' get 'transactions','C1001_T10001'
+hbase:081:0' ^C
+hbase:081:0>
+hbase:082:0> get 'transactions','C1001_T10001'
+COLUMN                        CELL
+ details:amount               timestamp=2026-09-26T07:06:22.382, value=65000
+ details:category             timestamp=2026-09-26T07:06:22.362, value=Electronics
+ details:customer_id          timestamp=2026-09-26T07:06:22.320, value=C1001
+ details:date                 timestamp=2026-09-26T07:06:22.401, value=2026-09-01
+ details:payment_mode         timestamp=2026-09-26T07:06:22.418, value=UPI
+ details:product              timestamp=2026-09-26T07:06:22.342, value=Laptop
+ details:transaction_id       timestamp=2026-09-26T07:06:22.295, value=T10001
+1 row(s)
+Took 0.0090 seconds
+hbase:083:0> exit
+dbda@ACTS43:~$ hdfs dfs -ls /hbase
+Found 12 items
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/.hbck
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/.tmp
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/MasterData
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/WALs
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/archive
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/corrupt
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:54 /hbase/data
+-rw-r--r--   1 dbda supergroup         42 2026-09-26 06:53 /hbase/hbase.id
+-rw-r--r--   1 dbda supergroup          7 2026-09-26 06:53 /hbase/hbase.version
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/mobdir
+drwxr-xr-x   - dbda supergroup          0 2026-09-26 06:53 /hbase/oldWALs
+drwx--x--x   - dbda supergroup          0 2026-09-26 06:53 /hbase/staging
+dbda@ACTS43:~$ jps
+8871 Jps
+4183 SecondaryNameNode
+5593 HRegionServer
+5385 HMaster
+5228 HQuorumPeer
+3949 DataNode
+3759 NameNode
+dbda@ACTS43:~$ get 'customers','C1001'
+Command 'get' not found, but there are 16 similar ones.
+dbda@ACTS43:~$ nano ~/ecommerce-hbase/scripts/CustomerSpend.java
+dbda@ACTS43:~$ mkdir -p ~/ecommerce-hbase/build
+dbda@ACTS43:~$
+javac -classpath "$(hadoop classpath)" \
+-d ~/ecommerce-hbase/build \
+~/ecommerce-hbase/scripts/CustomerSpend.java
+dbda@ACTS43:~$ jar -cvf ~/ecommerce-hbase/CustomerSpend.jar \
+-C ~/ecommerce-hbase/build .
+added manifest
+adding: CustomerSpend$SpendMapper.class(in = 1900) (out= 813)(deflated 57%)
+adding: CustomerSpend$SpendReducer.class(in = 1786) (out= 753)(deflated 57%)
+adding: CustomerSpend.class(in = 1489) (out= 805)(deflated 45%)
+dbda@ACTS43:~$ hdfs dfs -rm -r /ecommerce/output/customer_spend
+rm: `/ecommerce/output/customer_spend': No such file or directory
+dbda@ACTS43:~$ hadoop jar ~/ecommerce-hbase/CustomerSpend.jar \
+CustomerSpend \
+/ecommerce/raw/transactions.csv \
+/ecommerce/output/customer_spend
+2026-09-26 07:10:19,924 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-09-26 07:10:20,027 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+2026-09-26 07:10:20,028 INFO impl.MetricsSystemImpl: JobTracker metrics system started
+2026-09-26 07:10:20,117 WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+2026-09-26 07:10:20,170 INFO input.FileInputFormat: Total input files to process : 1
+2026-09-26 07:10:20,200 INFO mapreduce.JobSubmitter: number of splits:1
+2026-09-26 07:10:20,282 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_local345352131_0001
+2026-09-26 07:10:20,282 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-09-26 07:10:20,357 INFO mapreduce.Job: The url to track the job: http://localhost:8080/
+2026-09-26 07:10:20,358 INFO mapreduce.Job: Running job: job_local345352131_0001
+2026-09-26 07:10:20,358 INFO mapred.LocalJobRunner: OutputCommitter set in config null
+2026-09-26 07:10:20,363 INFO output.PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-09-26 07:10:20,363 INFO output.FileOutputCommitter: File Output Committer Algorithm version is 2
+2026-09-26 07:10:20,363 INFO output.FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-09-26 07:10:20,364 INFO mapred.LocalJobRunner: OutputCommitter is org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter
+2026-09-26 07:10:20,387 INFO mapred.LocalJobRunner: Waiting for map tasks
+2026-09-26 07:10:20,387 INFO mapred.LocalJobRunner: Starting task: attempt_local345352131_0001_m_000000_0
+2026-09-26 07:10:20,398 INFO output.PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-09-26 07:10:20,398 INFO output.FileOutputCommitter: File Output Committer Algorithm version is 2
+2026-09-26 07:10:20,398 INFO output.FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-09-26 07:10:20,407 INFO mapred.Task:  Using ResourceCalculatorProcessTree : [ ]
+2026-09-26 07:10:20,410 INFO mapred.MapTask: Processing split: hdfs://localhost:9000/ecommerce/raw/transactions.csv:0+901
+2026-09-26 07:10:20,464 INFO mapred.MapTask: (EQUATOR) 0 kvi 26214396(104857584)
+2026-09-26 07:10:20,464 INFO mapred.MapTask: mapreduce.task.io.sort.mb: 100
+2026-09-26 07:10:20,464 INFO mapred.MapTask: soft limit at 83886080
+2026-09-26 07:10:20,464 INFO mapred.MapTask: bufstart = 0; bufvoid = 104857600
+2026-09-26 07:10:20,464 INFO mapred.MapTask: kvstart = 26214396; length = 6553600
+2026-09-26 07:10:20,466 INFO mapred.MapTask: Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-09-26 07:10:20,497 INFO mapred.LocalJobRunner:
+2026-09-26 07:10:20,498 INFO mapred.MapTask: Starting flush of map output
+2026-09-26 07:10:20,498 INFO mapred.MapTask: Spilling map output
+2026-09-26 07:10:20,498 INFO mapred.MapTask: bufstart = 0; bufend = 210; bufvoid = 104857600
+2026-09-26 07:10:20,498 INFO mapred.MapTask: kvstart = 26214396(104857584); kvend = 26214340(104857360); length = 57/6553600
+2026-09-26 07:10:20,503 INFO mapred.MapTask: Finished spill 0
+2026-09-26 07:10:20,509 INFO mapred.Task: Task:attempt_local345352131_0001_m_000000_0 is done. And is in the process of committing
+2026-09-26 07:10:20,511 INFO mapred.LocalJobRunner: map
+2026-09-26 07:10:20,511 INFO mapred.Task: Task 'attempt_local345352131_0001_m_000000_0' done.
+2026-09-26 07:10:20,515 INFO mapred.Task: Final Counters for attempt_local345352131_0001_m_000000_0: Counters: 23
+        File System Counters
+                FILE: Number of bytes read=3314
+                FILE: Number of bytes written=636156
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=901
+                HDFS: Number of bytes written=0
+                HDFS: Number of read operations=5
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=1
+                HDFS: Number of bytes read erasure-coded=0
+        Map-Reduce Framework
+                Map input records=16
+                Map output records=15
+                Map output bytes=210
+                Map output materialized bytes=246
+                Input split bytes=117
+                Combine input records=0
+                Spilled Records=15
+                Failed Shuffles=0
+                Merged Map outputs=0
+                GC time elapsed (ms)=0
+                Total committed heap usage (bytes)=184549376
+        File Input Format Counters
+                Bytes Read=901
+2026-09-26 07:10:20,515 INFO mapred.LocalJobRunner: Finishing task: attempt_local345352131_0001_m_000000_0
+2026-09-26 07:10:20,515 INFO mapred.LocalJobRunner: map task executor complete.
+2026-09-26 07:10:20,517 INFO mapred.LocalJobRunner: Waiting for reduce tasks
+2026-09-26 07:10:20,517 INFO mapred.LocalJobRunner: Starting task: attempt_local345352131_0001_r_000000_0
+2026-09-26 07:10:20,520 INFO output.PathOutputCommitterFactory: No output committer factory defined, defaulting to FileOutputCommitterFactory
+2026-09-26 07:10:20,520 INFO output.FileOutputCommitter: File Output Committer Algorithm version is 2
+2026-09-26 07:10:20,520 INFO output.FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-09-26 07:10:20,520 INFO mapred.Task:  Using ResourceCalculatorProcessTree : [ ]
+2026-09-26 07:10:20,521 INFO mapred.ReduceTask: Using ShuffleConsumerPlugin: org.apache.hadoop.mapreduce.task.reduce.Shuffle@23c1c4c5
+2026-09-26 07:10:20,522 WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-09-26 07:10:20,530 INFO reduce.MergeManagerImpl: MergerManager: memoryLimit=2905184512, maxSingleShuffleLimit=726296128, mergeThreshold=1917421824, ioSortFactor=10, memToMemMergeOutputsThreshold=10
+2026-09-26 07:10:20,531 INFO reduce.EventFetcher: attempt_local345352131_0001_r_000000_0 Thread started: EventFetcher for fetching Map Completion Events
+2026-09-26 07:10:20,543 INFO reduce.LocalFetcher: localfetcher#1 about to shuffle output of map attempt_local345352131_0001_m_000000_0 decomp: 242 len: 246 to MEMORY
+2026-09-26 07:10:20,545 INFO reduce.InMemoryMapOutput: Read 242 bytes from map-output for attempt_local345352131_0001_m_000000_0
+2026-09-26 07:10:20,546 INFO reduce.MergeManagerImpl: closeInMemoryFile -> map-output of size: 242, inMemoryMapOutputs.size() -> 1, commitMemory -> 0, usedMemory ->242
+2026-09-26 07:10:20,546 INFO reduce.EventFetcher: EventFetcher is interrupted.. Returning
+2026-09-26 07:10:20,547 INFO mapred.LocalJobRunner: 1 / 1 copied.
+2026-09-26 07:10:20,547 INFO reduce.MergeManagerImpl: finalMerge called with 1 in-memory map-outputs and 0 on-disk map-outputs
+2026-09-26 07:10:20,550 INFO mapred.Merger: Merging 1 sorted segments
+2026-09-26 07:10:20,550 INFO mapred.Merger: Down to the last merge-pass, with 1 segments left of total size: 234 bytes
+2026-09-26 07:10:20,551 INFO reduce.MergeManagerImpl: Merged 1 segments, 242 bytes to disk to satisfy reduce memory limit
+2026-09-26 07:10:20,551 INFO reduce.MergeManagerImpl: Merging 1 files, 246 bytes from disk
+2026-09-26 07:10:20,551 INFO reduce.MergeManagerImpl: Merging 0 segments, 0 bytes from memory into reduce
+2026-09-26 07:10:20,551 INFO mapred.Merger: Merging 1 sorted segments
+2026-09-26 07:10:20,552 INFO mapred.Merger: Down to the last merge-pass, with 1 segments left of total size: 234 bytes
+2026-09-26 07:10:20,552 INFO mapred.LocalJobRunner: 1 / 1 copied.
+2026-09-26 07:10:20,568 INFO Configuration.deprecation: mapred.skip.on is deprecated. Instead, use mapreduce.job.skiprecords
+2026-09-26 07:10:20,600 INFO mapred.Task: Task:attempt_local345352131_0001_r_000000_0 is done. And is in the process of committing
+2026-09-26 07:10:20,602 INFO mapred.LocalJobRunner: 1 / 1 copied.
+2026-09-26 07:10:20,602 INFO mapred.Task: Task attempt_local345352131_0001_r_000000_0 is allowed to commit now
+2026-09-26 07:10:20,613 INFO output.FileOutputCommitter: Saved output of task 'attempt_local345352131_0001_r_000000_0' to hdfs://localhost:9000/ecommerce/output/customer_spend
+2026-09-26 07:10:20,614 INFO mapred.LocalJobRunner: reduce > reduce
+2026-09-26 07:10:20,614 INFO mapred.Task: Task 'attempt_local345352131_0001_r_000000_0' done.
+2026-09-26 07:10:20,615 INFO mapred.Task: Final Counters for attempt_local345352131_0001_r_000000_0: Counters: 30
+        File System Counters
+                FILE: Number of bytes read=3838
+                FILE: Number of bytes written=636402
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=901
+                HDFS: Number of bytes written=110
+                HDFS: Number of read operations=10
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=3
+                HDFS: Number of bytes read erasure-coded=0
+        Map-Reduce Framework
+                Combine input records=0
+                Combine output records=0
+                Reduce input groups=8
+                Reduce shuffle bytes=246
+                Reduce input records=15
+                Reduce output records=8
+                Spilled Records=15
+                Shuffled Maps =1
+                Failed Shuffles=0
+                Merged Map outputs=1
+                GC time elapsed (ms)=0
+                Total committed heap usage (bytes)=184549376
+        Shuffle Errors
+                BAD_ID=0
+                CONNECTION=0
+                IO_ERROR=0
+                WRONG_LENGTH=0
+                WRONG_MAP=0
+                WRONG_REDUCE=0
+        File Output Format Counters
+                Bytes Written=110
+2026-09-26 07:10:20,615 INFO mapred.LocalJobRunner: Finishing task: attempt_local345352131_0001_r_000000_0
+2026-09-26 07:10:20,615 INFO mapred.LocalJobRunner: reduce task executor complete.
+2026-09-26 07:10:21,363 INFO mapreduce.Job: Job job_local345352131_0001 running in uber mode : false
+2026-09-26 07:10:21,363 INFO mapreduce.Job:  map 100% reduce 100%
+2026-09-26 07:10:21,365 INFO mapreduce.Job: Job job_local345352131_0001 completed successfully
+2026-09-26 07:10:21,370 INFO mapreduce.Job: Counters: 36
+        File System Counters
+                FILE: Number of bytes read=7152
+                FILE: Number of bytes written=1272558
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=1802
+                HDFS: Number of bytes written=110
+                HDFS: Number of read operations=15
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=4
+                HDFS: Number of bytes read erasure-coded=0
+        Map-Reduce Framework
+                Map input records=16
+                Map output records=15
+                Map output bytes=210
+                Map output materialized bytes=246
+                Input split bytes=117
+                Combine input records=0
+                Combine output records=0
+                Reduce input groups=8
+                Reduce shuffle bytes=246
+                Reduce input records=15
+                Reduce output records=8
+                Spilled Records=30
+                Shuffled Maps =1
+                Failed Shuffles=0
+                Merged Map outputs=1
+                GC time elapsed (ms)=0
+                Total committed heap usage (bytes)=369098752
+        Shuffle Errors
+                BAD_ID=0
+                CONNECTION=0
+                IO_ERROR=0
+                WRONG_LENGTH=0
+                WRONG_MAP=0
+                WRONG_REDUCE=0
+        File Input Format Counters
+                Bytes Read=901
+        File Output Format Counters
+                Bytes Written=110
+dbda@ACTS43:~$ hdfs dfs -cat /ecommerce/output/customer_spend/part-r-00000
+C1001   87000.0
+C1002   90000.0
+C1003   13000.0
+C1004   57000.0
+C1005   4000.0
+C1006   55000.0
+C1007   63000.0
+C1008   3500.0
+dbda@ACTS43:~$ hdfs dfs -ls /ecommerce/output/customer_spend
+Found 2 items
+-rw-r--r--   1 dbda supergroup          0 2026-09-26 07:10 /ecommerce/output/customer_spend/_SUCCESS
+-rw-r--r--   1 dbda superg

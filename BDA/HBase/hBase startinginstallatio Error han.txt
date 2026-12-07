@@ -1,0 +1,32 @@
+hBase starting/installatio Error handling
+
+tail -n 60 /home/ubuntu/hbase/logs/hbase-ubuntu-regionserver-BaseVM.out
+If output:
+WARN  [main] regionserver.HRegionServerCommandLine (HRegionServerCommandLine.java:start(59)) - Not starting a distinct region server because hbase.cluster.distributed is false
+
+nano /home/ubuntu/hbase/conf/hbase-site.xml
+
+change content to:
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <property>
+    <name>hbase.cluster.distributed</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>hbase.rootdir</name>
+    <value>hdfs://localhost:9000/hbase</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.property.dataDir</name>
+    <value>/home/ubuntu/zookeeper-data</value>
+  </property>
+  <property>
+    <name>hbase.unsafe.stream.capability.enforce</name>
+    <value>false</value>
+  </property>
+</configuration>
+
+
+restart hbase and then jps

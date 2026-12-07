@@ -1,0 +1,71 @@
+Problem Statement
+
+USE CASE 4:
+Online Learning Platform Analytics using Hive
+
+//Concepts
+Create a Hive database
+Create an Internal/Managed table
+Create an External table
+Load data using LOCAL INPATH
+Load data using HDFS INPATH
+Perform Inner Join
+Perform Outer Joins
+Perform Map-Side Join
+Perform Reduce-Side Join
+Create a Partitioned table
+Query partitioned data
+Understand when each concept is useful in a corporate environment
+
+
+An online learning platform stores information about learners, courses, and course enrollments.
+
+The data engineering team needs to build a Hive-based analytics system to answer questions such as:
+
+Which learners are enrolled in which courses?
+Which courses have the highest number of enrollments?
+Which learners have not enrolled in any course?
+Which courses currently have no learners?
+How can small reference tables such as course information be joined efficiently with a large enrollment table?
+How can enrollment data be partitioned so that queries process only the required data?
+
+The organization wants to store raw data in HDFS and use Hive for SQL-based analytics.
+
+//DO THIS:
+1. Start Hadoop
+       ↓
+2. Create local CSV files
+       ↓
+3. Put raw data into HDFS
+       ↓
+4. Start Hive
+       ↓
+5. CREATE DATABASE
+       ↓
+6. CREATE MANAGED TABLE
+       ↓
+7. LOAD DATA LOCAL INPATH
+       ↓
+8. CREATE EXTERNAL TABLE
+       ↓
+9. LOAD DATA INPATH
+       ↓
+10. CREATE enrollment table
+       ↓
+11. INNER JOIN
+       ↓
+12. LEFT / RIGHT / FULL OUTER JOIN
+       ↓
+13. MAP-SIDE JOIN
+       ↓
+14. REDUCE-SIDE JOIN
+       ↓
+15. CREATE PARTITIONED TABLE
+       ↓
+16. INSERT INTO PARTITION
+       ↓
+17. SHOW PARTITIONS
+       ↓
+18. QUERY PARTITION
+       ↓
+19. Combine partition + JOIN

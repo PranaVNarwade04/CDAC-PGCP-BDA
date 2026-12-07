@@ -1,0 +1,159 @@
+
+SQL
+pyspark
+pandas 
+
+Pandas:-
+========
+>> in memory data base
+>> two data structures - DataFrame - "n" dim array
+                       - Series    -  1  dim array
+>> data types of pandas
+           string  => object
+           integer => int
+           float   => float
+           date    => datetime
+           null    => object
+
+
+Demo1:-
+========
+
+import pandas as pd
+
+names = ["arvind", "ayush",   "vivek", "ganesh", "naveen"]
+gfs   = ["pavi"  , "ashwini", "nikki", "madhoo", "palavi"]
+
+#df = pd.DataFrame({"label" : listname,
+#                   "label" : listname})  
+
+df = pd.DataFrame({"name" : names,
+                   "frnd" : gfs})
+
+#step1 - verify DF has COLUMN LABEL - read_csv("data.csv", names=["lab1","lab2"])
+#      - verify DF has ROW LABEL    - 
+#      - df.info() - verify the data types - 
+#      - verify count of rows 
+
+#step2 - check for missing values = df.isnull().sum()
+
+#step3 - data transformations 
+         data cleaning
+         data pre-processing
+
+#step4 - EDA
+
+#step5 - Feature Enggineering - choose feature & Target
+
+
+
+
+
+Feature Enggineering:-
+======================
+Data =  Linear
+        Non-Linear 
+
+
+1) check linearity with the help of scatter plot -  sns.pairplot
+   check for distribution - histrogram           -  sns.countplot
+   
+2) check for the co-relation                     -   sns.heatmap
+    1  = strong +ve co-relation
+    0  = weak co-relation
+    -1 = strong -ve co-relation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Lab1:-
+======
+watch the video of maths behind Multi Linear regression math
+& build  ML model using numpy
+
+https://www.youtube.com/watch?v=_OyKjstWe80
+
+>>x1,x2,x3,x4,y
+>>feature1,feature2,feature3,feature4,target
+>>use the following data for MLR 
+
+Lab2:-
+======
+>> for given data apply FEATURE ENGG and find the 
+   good features and target variable
+
+slno	Zone	Area	Bedrooms	Age	HousePrice
+1	north	1400	3		15	245
+2	east	1600	3		10	312
+3	west	1700	3		20	279
+4	east	1875	4		5	380
+5	south	1100	2		30	199
+6	west	1550	3		12	295
+7	north	2350	4		8	440
+8	south	2450	4		2	485
+9	east	1425	2		18	250
+10	west	1700	3		14	310
+
+
+
+Lab3:-
+======
+Given:-
+========
+lab3.csv
+----------
+10-20
+30-40
+50-60
+70-80
+90-15
+11-12
+13-13
+4-6
+34-65
+32-56
+
+
+Expected output:-
+-----------------
+num1 num2 sum  avg 
+10   20   ?    ?
+30   40   ?    ?
+50   60   ?    ?
+70   80   ?    ?
+
+Lab4:-
+=======
+data4.csv:-
+------------
+num1,num2
+10,20
+30,40
+50,a
+60,70
+80,b
+90,15
+c,25
+10,15
+
+Expected output:-
+=================
+num1  num2  sum  avg 
+10    20    30    ?
+30    40    70    ?
+50    0     50    ?
+
+

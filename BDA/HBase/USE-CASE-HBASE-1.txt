@@ -1,0 +1,1181 @@
+//Corporate use case: Customer 360 / Transaction Analytics
+
+We will build a small banking/e-commerce style system:
+
+Data source → HDFS → HBase → queries/updates → Hadoop MapReduce → business report
+
+//Example:
+
+CSV Customer Transactions
+        ↓
+      HDFS
+        ↓
+     HBase
+        ↓
+ Customer + Transaction lookup
+        ↓
+ MapReduce aggregation
+        ↓
+ Monthly customer spending report
+
+//We can use:
+
+Hadoop HDFS – data lake/storage
+HBase – real-time NoSQL access
+MapReduce – batch processing
+Java – HBase/MapReduce application
+Linux commands – operational/admin work
+
+
+
+1. Verify Hadoop & HBase installation
+2. Start HDFS/YARN/HBase
+3. Create project folders
+4. Create realistic customer/transaction CSV files
+5. Upload files to HDFS
+
+
+6. Create HBase tables
+7. Load data into HBase
+8. Perform put, get, scan, delete, count
+9. Design proper HBase row keys
+
+create 'cdac' 'info'
+
+
+10. Create customer transaction lookup
+11. Run a MapReduce job
+
+12. Generate a business report
+13. Handle an HBase update
+14. Demonstrate failure/recovery concepts
+15. Stop services cleanly
+16. Explain what each command means and what output you should expect
+
+
+
+java -version
+
+hadoop version
+
+hdfs version
+
+hbase version
+
+Then:
+
+jps
+
+
+//Project: E-Commerce Customer 360
+
+//Business requirement
+
+An e-commerce company wants to:
+
+Store customer profiles
+
+Store every customer transaction
+
+Quickly find a customer's complete transaction history
+
+Update customer information in real time
+
+Find high-value customers
+
+Calculate total spending by customer
+
+Keep large transaction data in Hadoop/HBase
+
+
+Architecture
+
+E-COMMERCE APPLICATION
+                           |
+                           | Customer / Order data
+                           ↓
+                    ┌───────────────┐
+                    │     HDFS      │
+                    │ Data Lake     │
+                    └───────┬───────┘
+                            |
+                            ↓
+                    ┌───────────────┐
+                    │     HBase     │
+                    │ NoSQL Database│
+                    └───────┬───────┘
+                            |
+             ┌──────────────┼──────────────┐
+             ↓              ↓              ↓
+          GET/PUT         SCAN          UPDATE
+             |
+             ↓
+       Customer 360
+             |
+             ↓
+       MapReduce
+             |
+             ↓
+    Business Analytics
+
+
+---
+
+STEP 1 — Verify Java
+
+Run:
+
+java -version
+
+Example:
+
+openjdk version "11.0.xx"
+
+Then:
+
+echo $JAVA_HOME
+
+If it is empty:
+
+readlink -f $(which java)
+
+For example, if Java is installed at:
+
+/usr/lib/jvm/java-11-openjdk-amd64/bin/java
+
+set:
+
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+
+Verify:
+
+echo $JAVA_HOME
+
+
+---
+
+STEP 2 — Verify Hadoop
+
+hadoop version
+
+Expected:
+
+Hadoop 3.3.6
+
+Check HDFS:
+
+hdfs version
+
+
+---
+
+STEP 3 — Start Hadoop
+
+Start HDFS:
+
+start-dfs.sh
+
+Start YARN:
+
+start-yarn.sh
+
+Check:
+
+jps
+
+You should normally see processes such as:
+
+NameNode
+DataNode
+SecondaryNameNode
+ResourceManager
+NodeManager
+
+Check HDFS:
+
+hdfs dfs -ls /
+
+You should get directories such as:
+
+drwxr-xr-x   ... /tmp
+drwxr-xr-x   ... /user
+
+
+---
+
+STEP 4 — Create our corporate project directories
+
+Local machine:
+
+mkdir -p ~/ecommerce-hbase/data
+mkdir -p ~/ecommerce-hbase/output
+mkdir -p ~/ecommerce-hbase/scripts
+
+Check:
+
+tree ~/ecommerce-hbase
+
+If tree isn't installed:
+
+find ~/ecommerce-hbase -type d
+
+
+---
+
+STEP 5 — Create Customer data
+
+Create:
+
+nano ~/ecommerce-hbase/data/customers.csv
+
+Paste:
+
+customer_id,name,city,state,email,segment
+C1001,Ravi Kumar,Bangalore,Karnataka,ravi@gmail.com,GOLD
+C1002,Anita Sharma,Mumbai,Maharashtra,anita@gmail.com,SILVER
+C1003,Arun Patel,Ahmedabad,Gujarat,arun@gmail.com,GOLD
+C1004,Priya Rao,Chennai,Tamil Nadu,priya@gmail.com,PLATINUM
+C1005,Meena Singh,Delhi,Delhi,meena@gmail.com,SILVER
+C1006,Kiran Das,Kolkata,West Bengal,kiran@gmail.com,GOLD
+C1007,Suresh N,Bangalore,Karnataka,suresh@gmail.com,PLATINUM
+C1008,Deepa R,Mysore,Karnataka,deepa@gmail.com,SILVER
+
+Save:
+
+Ctrl + O
+Enter
+Ctrl + X
+
+Check:
+
+cat ~/ecommerce-hbase/data/customers.csv
+
+
+---
+
+STEP 6 — Create transaction data
+
+Create:
+
+nano ~/ecommerce-hbase/data/transactions.csv
+
+Paste:
+
+transaction_id,customer_id,product,category,amount,transaction_date,payment_mode
+T10001,C1001,Laptop,Electronics,65000,2026-09-01,UPI
+T10002,C1001,Mouse,Electronics,1500,2026-09-02,CARD
+T10003,C1002,Mobile,Electronics,30000,2026-09-02,CARD
+T10004,C1003,Headphones,Electronics,5000,2026-09-03,UPI
+T10005,C1004,Refrigerator,Appliances,45000,2026-09-03,NETBANKING
+T10006,C1001,Keyboard,Electronics,2500,2026-09-04,UPI
+T10007,C1005,Shoes,Fashion,4000,2026-09-05,CARD
+T10008,C1006,TV,Electronics,55000,2026-09-06,UPI
+T10009,C1007,WashingMachine,Appliances,35000,2026-09-06,CARD
+T10010,C1004,Microwave,Appliances,12000,2026-09-07,UPI
+T10011,C1003,SmartWatch,Electronics,8000,2026-09-08,CARD
+T10012,C1007,Mobile,Electronics,28000,2026-09-09,UPI
+T10013,C1008,Dress,Fashion,3500,2026-09-10,CARD
+T10014,C1002,Laptop,Electronics,60000,2026-09-10,NETBANKING
+T10015,C1001,Monitor,Electronics,18000,2026-09-11,CARD
+
+Check:
+
+cat ~/ecommerce-hbase/data/transactions.csv
+
+
+---
+
+STEP 7 — Put raw data into HDFS
+
+Create HDFS directory:
+
+hdfs dfs -mkdir -p /ecommerce/raw
+
+Upload:
+
+hdfs dfs -put ~/ecommerce-hbase/data/customers.csv /ecommerce/raw/
+
+hdfs dfs -put ~/ecommerce-hbase/data/transactions.csv /ecommerce/raw/
+
+Check:
+
+hdfs dfs -ls /ecommerce/raw
+
+Expected:
+
+customers.csv
+transactions.csv
+
+
+---
+
+STEP 8 — Read data directly from HDFS
+
+hdfs dfs -cat /ecommerce/raw/customers.csv
+
+And:
+
+hdfs dfs -cat /ecommerce/raw/transactions.csv
+
+This demonstrates an important corporate concept:
+
+Raw data → HDFS Data Lake
+
+
+---
+
+STEP 9 — Start HBase
+
+Depending on your installation:
+
+start-hbase.sh
+
+Check:
+
+jps
+
+You should normally see:
+
+HMaster
+HRegionServer
+
+You may also see Hadoop processes:
+
+NameNode
+DataNode
+ResourceManager
+NodeManager
+HMaster
+HRegionServer
+
+
+---
+
+STEP 10 — Enter HBase shell
+
+hbase shell
+
+You should see:
+
+hbase(main):001:0>
+
+Now we're inside HBase.
+
+
+---
+
+STEP 11 — Create Customer table
+
+Run:
+
+create 'customers', 'profile'
+
+Expected:
+
+Created table customers
+Took ... seconds
+
+Check:
+
+list
+
+Expected:
+
+TABLE
+customers
+
+Describe it:
+
+describe 'customers'
+
+You should see the column family:
+
+profile
+
+
+---
+
+STEP 12 — Create Transactions table
+
+create 'transactions', 'details'
+
+Check:
+
+list
+
+Expected:
+
+customers
+transactions
+
+
+---
+
+STEP 13 — Insert customers into HBase
+
+Let's insert the first customer:
+
+put 'customers','C1001','profile:name','Ravi Kumar'
+
+put 'customers','C1001','profile:city','Bangalore'
+
+put 'customers','C1001','profile:state','Karnataka'
+
+put 'customers','C1001','profile:email','ravi@gmail.com'
+
+put 'customers','C1001','profile:segment','GOLD'
+
+Now insert C1002:
+
+put 'customers','C1002','profile:name','Anita Sharma'
+put 'customers','C1002','profile:city','Mumbai'
+put 'customers','C1002','profile:state','Maharashtra'
+put 'customers','C1002','profile:email','anita@gmail.com'
+put 'customers','C1002','profile:segment','SILVER'
+
+C1003:
+
+put 'customers','C1003','profile:name','Arun Patel'
+put 'customers','C1003','profile:city','Ahmedabad'
+put 'customers','C1003','profile:state','Gujarat'
+put 'customers','C1003','profile:email','arun@gmail.com'
+put 'customers','C1003','profile:segment','GOLD'
+
+C1004:
+
+put 'customers','C1004','profile:name','Priya Rao'
+put 'customers','C1004','profile:city','Chennai'
+put 'customers','C1004','profile:state','Tamil Nadu'
+put 'customers','C1004','profile:email','priya@gmail.com'
+put 'customers','C1004','profile:segment','PLATINUM'
+
+C1005:
+
+put 'customers','C1005','profile:name','Meena Singh'
+put 'customers','C1005','profile:city','Delhi'
+put 'customers','C1005','profile:state','Delhi'
+put 'customers','C1005','profile:email','meena@gmail.com'
+put 'customers','C1005','profile:segment','SILVER'
+
+C1006:
+
+put 'customers','C1006','profile:name','Kiran Das'
+put 'customers','C1006','profile:city','Kolkata'
+put 'customers','C1006','profile:state','West Bengal'
+put 'customers','C1006','profile:email','kiran@gmail.com'
+put 'customers','C1006','profile:segment','GOLD'
+
+C1007:
+
+put 'customers','C1007','profile:name','Suresh N'
+put 'customers','C1007','profile:city','Bangalore'
+put 'customers','C1007','profile:state','Karnataka'
+put 'customers','C1007','profile:email','suresh@gmail.com'
+put 'customers','C1007','profile:segment','PLATINUM'
+
+C1008:
+
+put 'customers','C1008','profile:name','Deepa R'
+put 'customers','C1008','profile:city','Mysore'
+put 'customers','C1008','profile:state','Karnataka'
+put 'customers','C1008','profile:email','deepa@gmail.com'
+put 'customers','C1008','profile:segment','SILVER'
+
+
+---
+
+STEP 14 — Read one customer
+
+This is where HBase becomes useful for a real-time application.
+
+get 'customers','C1001'
+
+Expected:
+
+COLUMN                CELL
+profile:city          Bangalore
+profile:email         ravi@gmail.com
+profile:name          Ravi Kumar
+profile:segment       GOLD
+profile:state         Karnataka
+
+
+---
+
+STEP 15 — Scan all customers
+
+scan 'customers'
+
+You'll see rows:
+
+C1001
+C1002
+C1003
+...
+C1008
+
+Count:
+
+count 'customers'
+
+Expected:
+
+8 row(s)
+
+
+---
+
+STEP 16 — Insert transactions
+
+Here's an important HBase design decision.
+
+We don't use simply:
+
+T10001
+
+as the row key.
+
+Instead use:
+
+C1001_T10001
+
+This lets us group transactions by customer.
+
+Insert:
+
+put 'transactions','C1001_T10001','details:transaction_id','T10001'
+put 'transactions','C1001_T10001','details:customer_id','C1001'
+put 'transactions','C1001_T10001','details:product','Laptop'
+put 'transactions','C1001_T10001','details:category','Electronics'
+put 'transactions','C1001_T10001','details:amount','65000'
+put 'transactions','C1001_T10001','details:date','2026-09-01'
+put 'transactions','C1001_T10001','details:payment_mode','UPI'
+
+Second:
+
+put 'transactions','C1001_T10002','details:transaction_id','T10002'
+put 'transactions','C1001_T10002','details:customer_id','C1001'
+put 'transactions','C1001_T10002','details:product','Mouse'
+put 'transactions','C1001_T10002','details:category','Electronics'
+put 'transactions','C1001_T10002','details:amount','1500'
+put 'transactions','C1001_T10002','details:date','2026-09-02'
+put 'transactions','C1001_T10002','details:payment_mode','CARD'
+
+Third:
+
+put 'transactions','C1001_T10003','details:transaction_id','T10003'
+put 'transactions','C1001_T10003','details:customer_id','C1001'
+put 'transactions','C1001_T10003','details:product','Keyboard'
+put 'transactions','C1001_T10003','details:category','Electronics'
+put 'transactions','C1001_T10003','details:amount','2500'
+put 'transactions','C1001_T10003','details:date','2026-09-04'
+put 'transactions','C1001_T10003','details:payment_mode','UPI'
+
+You can similarly load the remaining transactions.
+
+But wait — doing 15 transactions manually is annoying.
+
+For a real project, we'd automate loading.
+
+That's what we'll do next.
+
+
+---
+
+STEP 17 — HBase bulk loading concept
+
+Corporate architecture usually looks like:
+
+CSV
+ ↓
+HDFS
+ ↓
+MapReduce / Spark
+ ↓
+HFile
+ ↓
+HBase
+
+For our learning project, we're using put first because it teaches you how HBase works.
+
+
+---
+
+STEP 18 — Test transaction lookup
+
+For C1001:
+
+scan 'transactions', {STARTROW => 'C1001', STOPROW => 'C1002'}
+
+This should return the C1001 transaction rows.
+
+That's an important HBase concept:
+
+Row-key design
+      ↓
+Fast range lookup
+
+
+---
+
+STEP 19 — Get one transaction
+
+get 'transactions','C1001_T10001'
+
+Expected:
+
+details:amount       65000
+details:category     Electronics
+details:customer_id  C1001
+details:date         2026-09-01
+details:payment_mode UPI
+details:product      Laptop
+
+
+---
+
+STEP 20 — Update customer information
+
+Suppose Ravi changes his segment:
+
+put 'customers','C1001','profile:segment','PLATINUM'
+
+Read again:
+
+get 'customers','C1001'
+
+You'll see:
+
+profile:segment     PLATINUM
+
+This demonstrates an important difference from a traditional relational database:
+
+HBase = real-time random read/write at huge scale
+
+
+---
+
+STEP 21 — Delete a column
+
+Suppose Ravi changes email.
+
+Delete the old column:
+
+delete 'customers','C1001','profile:email'
+
+Insert new:
+
+put 'customers','C1001','profile:email','ravi.kumar@gmail.com'
+
+Check:
+
+get 'customers','C1001'
+
+
+---
+
+STEP 22 — Delete a transaction
+
+deleteall 'transactions','C1001_T10002'
+
+Check:
+
+get 'transactions','C1001_T10002'
+
+
+---
+
+STEP 23 — HBase filters
+
+This is very important for interviews.
+
+Find customers whose row keys start with C100:
+
+scan 'customers', {STARTROW => 'C1001', STOPROW => 'C1009'}
+
+You can also use filters.
+
+For example:
+
+scan 'customers', {FILTER => "PrefixFilter('C100')"}
+
+
+---
+
+STEP 24 — HBase architecture
+
+Your project now looks like:
+
+HBase Client
+                         |
+                         ↓
+                     HMaster
+                         |
+          ┌──────────────┴──────────────┐
+          ↓                             ↓
+    RegionServer 1                RegionServer 2
+          |                             |
+       Region                         Region
+          |                             |
+        HDFS                          HDFS
+          |                             |
+          └────────── DataNodes ────────┘
+
+HBase itself stores its data in HDFS.
+
+So:
+
+HBase
+  ↓
+HDFS
+  ↓
+DataNodes
+
+
+---
+
+STEP 25 — Verify HBase files in HDFS
+
+Exit HBase:
+
+exit
+
+Then:
+
+hdfs dfs -ls /hbase
+
+You should see HBase-related directories.
+
+Depending on your HBase version/configuration, the exact directory structure can differ.
+
+
+---
+
+STEP 26 — Check HBase processes
+
+jps
+
+Expected something similar to:
+
+NameNode
+DataNode
+SecondaryNameNode
+ResourceManager
+NodeManager
+HMaster
+HRegionServer
+
+
+---
+
+STEP 27 — Corporate scenario: customer lookup
+
+Suppose the website receives:
+
+Customer ID = C1001
+
+Application performs:
+
+get 'customers','C1001'
+
+Result:
+
+Name       = Ravi Kumar
+City       = Bangalore
+State      = Karnataka
+Email      = ravi.kumar@gmail.com
+Segment    = PLATINUM
+
+Then application retrieves transactions:
+
+scan 'transactions',
+{STARTROW => 'C1001', STOPROW => 'C1002'}
+
+Now application can construct:
+
+CUSTOMER 360
+
+Customer: Ravi Kumar
+City: Bangalore
+Segment: PLATINUM
+
+Transactions:
+Laptop       ₹65,000
+Keyboard      ₹2,500
+Monitor      ₹18,000
+
+Total:
+₹85,500
+
+That's a genuine Customer 360 pattern.
+
+
+---
+
+STEP 28 — Hadoop MapReduce business analysis
+
+Now we'll use Hadoop for batch processing.
+
+Business question:
+
+> "How much money did each customer spend?"
+
+
+
+Input:
+
+transactions.csv
+
+Output:
+
+C1001    87000
+C1002    90000
+C1003    13000
+...
+
+The MapReduce flow is:
+
+transactions.csv
+       ↓
+     Mapper
+       ↓
+C1001 → 65000
+C1001 → 1500
+C1001 → 2500
+       ↓
+    Shuffle
+       ↓
+C1001 → [65000,1500,2500]
+       ↓
+    Reducer
+       ↓
+C1001 → 69000
+
+
+---
+
+STEP 29 — Create MapReduce Java program
+
+Create:
+
+nano ~/ecommerce-hbase/scripts/CustomerSpend.java
+
+Use this structure:
+
+import java.io.IOException;
+
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.DoubleWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class CustomerSpend {
+
+    public static class SpendMapper
+            extends Mapper<Object, Text, Text, DoubleWritable> {
+
+        private Text customer = new Text();
+        private DoubleWritable amount = new DoubleWritable();
+
+        public void map(Object key, Text value, Context context)
+                throws IOException, InterruptedException {
+
+            String line = value.toString();
+
+            if (line.startsWith("transaction_id")) {
+                return;
+            }
+
+            String[] fields = line.split(",");
+
+            customer.set(fields[1]);
+
+            double spend = Double.parseDouble(fields[4]);
+
+            amount.set(spend);
+
+            context.write(customer, amount);
+        }
+    }
+
+    public static class SpendReducer
+            extends Reducer<Text, DoubleWritable, Text, DoubleWritable> {
+
+        private DoubleWritable result = new DoubleWritable();
+
+        public void reduce(Text key,
+                           Iterable<DoubleWritable> values,
+                           Context context)
+                throws IOException, InterruptedException {
+
+            double total = 0;
+
+            for (DoubleWritable value : values) {
+                total += value.get();
+            }
+
+            result.set(total);
+
+            context.write(key, result);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        Configuration conf = new Configuration();
+
+        Job job = Job.getInstance(conf, "Customer Spend");
+
+        job.setJarByClass(CustomerSpend.class);
+
+        job.setMapperClass(SpendMapper.class);
+
+        job.setReducerClass(SpendReducer.class);
+
+        job.setOutputKeyClass(Text.class);
+
+        job.setOutputValueClass(DoubleWritable.class);
+
+        FileInputFormat.addInputPath(
+                job,
+                new Path(args[0]));
+
+        FileOutputFormat.setOutputPath(
+                job,
+                new Path(args[1]));
+
+        System.exit(
+                job.waitForCompletion(true) ? 0 : 1);
+    }
+}
+
+
+---
+
+STEP 30 — Compile MapReduce program
+
+Create build directory:
+
+mkdir -p ~/ecommerce-hbase/build
+
+Compile:
+
+javac -classpath "$(hadoop classpath)" \
+-d ~/ecommerce-hbase/build \
+~/ecommerce-hbase/scripts/CustomerSpend.java
+
+Create JAR:
+
+jar -cvf ~/ecommerce-hbase/CustomerSpend.jar \
+-C ~/ecommerce-hbase/build .
+
+
+---
+
+STEP 31 — Run MapReduce
+
+First remove old output if it exists:
+
+hdfs dfs -rm -r /ecommerce/output/customer_spend
+
+If it says the path doesn't exist, that's fine.
+
+Run:
+
+hadoop jar ~/ecommerce-hbase/CustomerSpend.jar \
+CustomerSpend \
+/ecommerce/raw/transactions.csv \
+/ecommerce/output/customer_spend
+
+You should see Hadoop job information such as:
+
+Map input records=16
+Map output records=15
+Reduce input records=15
+Reduce output records=8
+Job ... completed successfully
+
+Exact counters vary.
+
+
+---
+
+STEP 32 — Read the final report
+
+hdfs dfs -cat /ecommerce/output/customer_spend/part-r-00000
+
+You'll get output similar to:
+
+C1001    87000
+C1002    90000
+C1003    13000
+C1004    57000
+C1005    4000
+C1006    55000
+C1007    63000
+C1008    3500
+
+The exact values depend on the transactions you loaded.
+
+
+---
+
+STEP 33 — Check MapReduce output directory
+
+hdfs dfs -ls /ecommerce/output/customer_spend
+
+Expected:
+
+_SUCCESS
+part-r-00000
+
+
+---
+
+STEP 34 — Corporate data flow
+
+Now you've implemented:
+
+RAW DATA
+                    |
+                    ↓
+             transactions.csv
+                    |
+                    ↓
+                   HDFS
+                    |
+          ┌─────────┴─────────┐
+          ↓                   ↓
+       HBase               MapReduce
+          ↓                   ↓
+   Real-time access      Batch analytics
+          ↓                   ↓
+     Customer 360       Spending Report
+
+This is the key architecture to understand for interviews.
+
+
+---
+
+STEP 35 — HBase vs HDFS
+
+Remember this clearly:
+
+Technology	Purpose
+
+HDFS	Distributed file storage
+HBase	Distributed NoSQL database
+YARN	Cluster resource management
+MapReduce	Batch processing
+HMaster	HBase master
+RegionServer	Handles HBase reads/writes
+ZooKeeper	HBase coordination
+WAL	HBase write-ahead logging
+
+
+
+---
+
+STEP 36 — Why not store everything directly in HDFS?
+
+Suppose the application asks:
+
+Give me C1001
+
+HDFS is primarily file-based.
+
+HBase provides:
+
+GET C1001
+
+with random read/write access.
+
+Therefore:
+
+HDFS → Data Lake / large files
+HBase → Real-time NoSQL access
+
+
+---
+
+STEP 37 — Corporate interview question: Why HBase?
+
+A good answer:
+
+> "We use HBase when we need distributed, scalable, low-latency random read/write access to very large datasets. HBase stores data on HDFS and provides row-key based access through RegionServers."
+
+
+
+
+---
+
+STEP 38 — Corporate interview question: Why row-key design matters?
+
+Our row key:
+
+C1001_T10001
+
+groups transactions by customer.
+
+Therefore:
+
+C1001_T10001
+C1001_T10002
+C1001_T10003
+
+are close in the row-key ordering.
+
+This makes customer transaction retrieval efficient.
+
+But in a large production system, we'd also consider hotspotting, region distribution, transaction volume, and access patterns before finalizing the key.
+
+
+---
+
+STEP 39 — Test HBase availability
+
+From Linux:
+
+echo "status" | hbase shell
+
+You should see information about the cluster.
+
+You can also run:
+
+echo "list" | hbase shell
+
+Expected:
+
+customers
+transactions
+
+
+---
+
+STEP 40 — Stop everything
+
+When you're finished:
+
+stop-hbase.sh
+
+Then:
+
+stop-yarn.sh
+
+Then:
+
+stop-dfs.sh
+
+Check:
+
+jps
+
+Most Hadoop/HBase daemons should no longer be running.
+
+
+--

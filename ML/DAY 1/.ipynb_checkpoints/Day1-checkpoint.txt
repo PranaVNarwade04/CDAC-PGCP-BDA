@@ -1,0 +1,556 @@
+Course Agenda
+Re-cap python & Stats
+Data Analysis - EDA
+ML   - 1) without using any inbuilt libs
+       2) with lib
+       3) Model evaluation
+       4) Model Deployment  
+       Supervised Learning
+       UnSupervised Learning
+       RL
+       Time Series Forecasting
+       Assoc principle
+
+DL     ANN
+       CNN 
+       RNN
+       LSTM
+       GRU
+       Yolo 
+
+GenAI  LLM
+       prompts
+       RAG
+       MCP
+       Agents
+
+Roles
+  1) Data Analyst
+  2) Data Engg
+  3) ML Engg
+  4) DL Engg
+  5) Gen AI Developement
+  6) Python DEvelopment
+  7) QA
+  8) Data ops / Devops
+  9) BIG DATA Engg
+  10) AI Services
+
+
+ECE = 4  = shikha,kunal, vivek dave, vivek sharma
+MECH = 4 = bhushan, dhananjay, govind, jay
+ELE  = 3 = ankit, atashi,uday
+
+
+Ex1:-
+=====
+a=10
+b=20
+res=a+b
+
+Ex2:-
+======
+a=10
+b="20"
+res=a+b  # fail
+res = a+int(b) # success
+
+Ex3:-
+======
+a=10
+b="india"
+res=a+b   # fails
+res = str(a) + b # success
+
+
+int() function can be applied only on scalars
+ 
+arr=["10","20","30","40"]
+
+res = int(arr)   # Invalid
+
+# Valid way to type convert a VECTOR 
+res = [int(e) for e in arr]  # Very imp - List COmp
+res = list(map(int, arr))    # very imp - functional pro
+
+for index in range(0,len(arr),1):
+    arr[index] = int(arr[index])   # slow code
+
+
+
+how to write a C/C++/JAva for loop
+1 to 5 - u cannot use >= and <=
+
+for(i=1; i<6; i++)  = a[1:6:1]
+
+
+1 3 5 7 9 
+for(i=1; i<10; i+=2)  a[1:10:2]
+
+2 4 6 8 10 12 14      
+for(i=2; i<16; i+=2)  a[2:16:2]
+
+for(i=5;i>0;i--)      a[5:0:-1]
+
+a[4::2]   = 
+
+
+Python:-
+=========
+string   =  indexing,slicing,split,join 
+
+         index = first element = a[0]
+               = last element  = a[-1]
+         
+         slicing = a[start:stop:step]
+                 = first 4 => a[0:4:1] => a[:4]
+  
+
+
+Task:-
+======
+Given:-
+=======
+data = "arun-cse-blr-10-20-30-40"
+
+Expected:-
+===========
+total = 100
+
+
+# scalar data
+data = "arun-cse-blr-10-20-30-40"
+
+# split the scalar - vector
+list1 = data.split("-")
+print(list1)
+
+# slicing 
+marks = list1[3:]
+print(marks)
+
+# type conversion
+marks = [int(e) for e in marks]
+print(marks)
+
+# data agg
+print(sum(marks))
+
+
+
+3 styles of solving the problem
+=================================
+1) loop
+2) list comp
+3) map & lambda
+
+
+Given:-
+=======
+data = "ravi-cse-blr-10-20-30-40"
+
+Expected:-
+===========
+total=100
+
+style1:-
+--------
+data = "ravi-cse-blr-10-20-30-40"
+total = 0
+list1 = data.split("-")
+for index in range(3, len(list1)):
+    total = total + int(list1[index])
+
+print(total)
+
+Style2:-
+---------
+total = sum([int(e) for e in data.split("-")[3:]])
+
+Style3:-
+---------
+total = sum(map(int, data.split("-")[3:]))
+
+
+solution:-
+===========
+data = "ravi-cse-blr-10-20-30-40"
+total = 0
+list1 = data.split("-")
+for index in range(3, len(list1)):
+    total = total + int(list1[index])
+
+print("loop = ",total)
+
+total = sum([int(e) for e in data.split("-")[3:]])
+print("Comp = ",total)
+
+total = sum(map(int, data.split("-")[3:]))
+print("map = ",total)
+
+Task:-
+======
+Given:-
+=======
+data = "arun-cse-blr-math-10-sci-20-soc-30"
+
+Expected:-
+==========
+total = 60
+
+total = sum([int(e) for e in data.split("-")[4::2])
+total = sum(map(int, data.split("-")[4::2]))
+
+
+Task3:-
+========
+Given:-
+========
+data = "arun-cse-math,10,sci,20,sci,30"
+
+Expected:-
+==========
+Total = 60
+
+
+Task4:-
+========
+Given:-
+========
+data = "arun-cse-math=10,sci=20,sci=30"
+
+Expected:-
+==========
+Total = 60
+
+==============================================================================
+key take away:-
+================
+1) string operations      - index, slicing,split, join
+2) looping                - for 
+3) branching statements   - if-else
+4) list                   - mutable 
+
+
+Benchmarking:-
+==============
+import time
+
+nums = list(range(1,9999))
+
+# iterative way
+start = time.time()
+res1 = []
+for element in nums:   
+    res1.append(element**2)
+end = time.time()
+print("Iterative way took =",end-start)
+
+# comp way
+start = time.time()
+res2 = [e**2 for e in nums ]
+end = time.time()
+print("Comp way took =",end-start)
+
+# functional way
+start = time.time()
+res3 = list(map(lambda x : x**2, nums))
+end = time.time()
+print("Functional way took =",end-start)
+
+
+=============================================================================
+Deep profiling :-
+==================
+import cProfile
+
+nums = list(range(1,101))
+
+def fun1():
+  res1 = []
+  for element in nums:   
+     res1.append(element**2)
+
+def fun2():
+  res2 = [e**2 for e in nums ]
+
+def fun3():
+  res3 = list(map(lambda x : x**2, nums))
+
+cProfile.run("fun3()")
+
+
+
+key take away:-
+=================
+>> benchmarking 
+>> profiling
+>> visualize the python code  = https://pythontutor.com/visualize.html#mode=edit
+
+
+Time complexity of linear search             = BIGOH(n)
+Time complexity of search an key in a hash   = BIGOH(1) 
+
+
+===============================================================================
+
+a=(10,20,30,40)  # tuple
+b=[10,20,30,40]  # list
+c={10,20,30,40}  # set
+
+d={"alpha" : 10,
+   "beta"  : 20,
+   "delta" : 30
+  }
+
+Task5:-
+=======
+Given:-
+=======
+locs = {
+        "blr" : 10,
+        "chn" : 20,
+        "tpm" : 30,
+        "hyd" : 40,
+        "mum" : 50
+       }
+
+
+Expected:-
+----------
+Enter u r city = blr
+FOUND
+value = 10
+
+Enter u r city = delhi
+NOT FOUND
+
+# BIGOH(n)
+city = input("Enter the city name : ")
+for key,value in locs.items():
+    if key==city:
+       print(key,locs[key])
+
+
+city = input("Enter the city name : ")
+if city in locs:
+       print(locs[key])
+else:
+       print("NOT FOUND")
+
+
+
+Nesting:-
+=========
+tuple,list,set,dict
+
+Ex1:-
+=====
+a=((10,20),(30,40),(50,60))
+
+get 10       = a[0][0]
+get (30,40)  = a[1]
+is it valid  = a[0][0] = 0     # Invalid
+is it valid  = a.append(25)    # Invalid 
+is it valid  = a[0].append(30) # Invalid 
+
+
+Ex2:-
+=====
+a=([10,20],[30,40],[50,60])
+
+get 50       = a[-1][0]
+get (30,40)  = a[-2]
+is it valid  = a[0][0] = 0     # valid
+is it valid  = a.append(25)    # invalid
+is it valid  = a[0].append(30) # valid
+
+
+Ex3:-
+======
+a=[(10,20),(30,40), (50,60)]
+
+get 30      = a[1][0] 
+get (50,60) = a[2]/a[-1]
+is it valid = a[0][0] = 0   # invalid
+is it valid = a.append(25)  # valid
+is it valid = a[0].append(30) # invalid
+
+Ex4:-
+======
+a=[[10,20],[30,40], [50,60]]   # matrix
+
+get 30      = a[1][0] 
+get (50,60) = a[2]/a[-1]
+is it valid = a[0][0] = 0     # valid
+is it valid = a.append(25)    # valid
+is it valid = a[0].append(30) # valid
+
+
+Ex5:-
+=====
+a={
+    "north" : [10,20],
+    "south" : [30,40],
+    "west"  : [50,60],
+    "east"  : [70,80]
+  }
+
+to get 10    :  a["north"][0]
+to get 50,60 :  a["west"]
+is it valid  :  a["south"][-1] = 0    # valid
+is it valid  :  a["north"].append(25) # valid 
+add new zone  
+  "ne" [11,22]:  a["ne"] = [11,22]
+
+how to print first element of each zone ?
+for key,value in a.items():
+    print(value[0]) 
+
+
+Ex6:-
+======
+a={
+   "north" : {"loc" :"delhi", "vals": [10,20] },
+   "south" : {"loc" :"blr"  , "vals": [30,40] },
+   "east"  : {"loc" :"mum"  , "vals": [50,60] },
+   "west"  : {"loc" :"kols"  , "vals": [70,80] },
+  }
+Questions:-
+-----------
+6.1) which zone has the max value ? =  west
+6.2) which zone has the min value ? =  north
+6.3) sum of each zone ?  north = 30
+                    south = 70
+                    east  = ?
+                    west  = ?
+6.4) display all the city names which has exactly 3 letters
+6.5) add new member called "total" 
+a={
+   "north" : {"loc" :"delhi", "vals": [10,20], "total" : 30 },
+   "south" : {"loc" :"blr"  , "vals": [30,40],"total"  : 70 },
+   "east"  : {"loc" :"mum"  , "vals": [50,60],"total"  :110  },
+   "west"  : {"loc" :"kols"  , "vals": [70,80]."total" :150  },
+  }
+
+
+
+Ex7:-
+=====
+a=[
+    {"name" : "alpha", "sales" : {"q1":10, "q2":54}},
+    {"name" : "beta" , "sales  : {"q1":25, "q2":32,"q3":45,"q4":65}},
+    {"name" : "delta", "sales" : {"q1":15, "q2":62,"q3":43}},
+    {"name" : "omega", "sales" : {"q1":55, "q2":22,"q3":75,"q4":150}},
+   ]
+
+7.1) find best sales qtr in each 
+7.2) find total sales of each 
+7.3) convert the names to upper case 
+7.4) find best "name" based on q1 sales ? 
+7.5) sort them based on the sales ?
+
+
+
+Ex8:-
+======
+Row sum,
+Row Max
+Column sum
+Column Max
+
+Given:-
+========
+data1=[
+       "arun-blr-10,40,3",
+       "ravi-mum-40,50,60",
+       "hari-chn-70,80,90",
+       "john-del-10,50,40"
+      ]
+Expected:-
+==========
+Row sum  =  60 150 240 100  
+Rows max =  40 60 90 50
+Col sum  =  130,220,193
+col max  =  70 80 90
+
+Ex9:-
+=====
+Given:-
+========
+Linear Search
+data3=[
+       "arun-blr-10,40,30",
+       "ravi-mum-40,50,60",
+       "hari-chn-70,80,90",
+       "john-del-10,50,40"
+      ]
+
+Expected:-
+----------
+Enter the student name : john
+Result = FOUND
+City   = del
+Total  = 100
+
+Enter the student name : guru
+REsult = Not FOUND 
+
+Ex10:-
+======
+data4 = ["arun=60", "sunil=80", "ravi=75", "manoj=88", "elan=70", "hari=5"]
+Sort them based on marks 
+
+Expected:-
+-----------
+hari=5
+arun=60
+elan=70
+ravi=75
+sunil=80
+manoj=88
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Functions:-
+============
+Modules:-
+==========
+Packages:-
+==========
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
