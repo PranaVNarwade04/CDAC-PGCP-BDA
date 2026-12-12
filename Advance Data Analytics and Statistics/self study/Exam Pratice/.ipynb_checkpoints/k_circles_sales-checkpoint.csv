@@ -1,0 +1,26 @@
+Item_Identifier,Item_Weight,Item_Fat_Content,Item_Type,Item_MRP,Outlet_Size,Outlet_Type,Item_Outlet_Sales,Profit
+FD001,9.30,Low Fat,Dairy,149.80,Medium,Tier 1,3735.14,12.50
+DR001,5.92,Regular,Soft Drinks,48.27,Medium,Tier 3,443.42,6.20
+FD002,17.50,LF,Snack Foods,141.62,Medium,Tier 2,2097.27,14.80
+FD003,19.20,reg,Fruits and Vegetables,182.09,Small,Tier 2,732.38,9.10
+DR002,8.93,Low Fat,Soft Drinks,53.86,High,Tier 3,994.71,11.40
+FD004,,Regular,Snack Foods,51.40,Medium,Tier 3,556.61,7.80
+FD005,13.65,Low Fat,Snack Foods,57.66,High,Tier 3,343.55,5.50
+FD006,19.00,LF,Snack Foods,107.76,Medium,Tier 2,4022.76,18.20
+FD007,16.20,Regular,Frozen Foods,96.97,Small,Tier 1,1076.60,8.90
+DR003,11.80,reg,Soft Drinks,187.82,Medium,Tier 3,4710.53,16.40
+FD008,18.50,Regular,Snack Foods,144.11,Small,Tier 2,2187.15,13.10
+FD009,15.10,Low Fat,Dairy,145.48,Medium,Tier 1,2748.42,15.00
+FD010,,Regular,Snack Foods,119.68,Medium,Tier 3,1589.26,10.20
+FD011,17.60,LF,Snack Foods,122.31,Medium,Tier 2,3608.64,17.50
+DR014,16.35,Regular,Soft Drinks,196.44,Medium,Tier 3,2748.42,14.20
+FD012,12.85,Low Fat,Snack Foods,56.56,Medium,Tier 3,1793.67,11.80
+FD013,18.85,Low Fat,Snack Foods,99.90,High,Tier 3,1563.96,9.60
+FD014,14.60,Regular,Breads,196.44,Small,Tier 1,3084.32,15.90
+FD015,13.85,LF,Snack Foods,165.02,Medium,Tier 3,2748.42,13.70
+FD016,19.60,Regular,Snack Foods,450.00,Medium,Tier 3,6200.00,24.50
+FD017,11.30,Low Fat,Dairy,120.50,Small,Tier 2,1850.00,10.80
+DR005,7.50,Regular,Soft Drinks,85.40,Medium,Tier 1,1120.00,8.40
+FD018,16.80,Low Fat,Snack Foods,135.20,Medium,Tier 2,2950.00,15.60
+FD019,10.40,reg,Frozen Foods,110.00,Medium,Tier 3,1490.00,9.50
+FD020,18.10,Low Fat,Snack Foods,520.00,High,Tier 3,7100.00,28.00
