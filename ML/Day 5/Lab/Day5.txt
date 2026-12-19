@@ -1,0 +1,254 @@
+Choosing "x" & "y" :-
+=====================
+In [28]: df
+Out[28]:
+#index 0     1      2        3        4 
+     name  study  screen  revision  marks
+0    arun   10.0     1.0       4.0   10.0
+1    hari    8.0     1.0       4.0    9.0
+2    manu    6.0     5.0       3.0    7.0
+3    guru    5.0     6.0       1.0    6.5
+4    dinu    1.0     8.0       1.0    5.0
+5    john    8.0     1.0       4.0    8.5
+6    elan    4.0     7.0       2.0    5.5
+7    raja    3.0     7.0       2.0    5.1
+8    somu    2.0     8.0       1.0    5.2
+9   reena    NaN     NaN       NaN    NaN
+10   paal    1.0     NaN       NaN    NaN
+
+
+# Human readable form
+In [29]: x = df[["name","study", "screen", "revision"]]
+In [30]: y = df["marks"]
+
+OR
+# mathematical form 
+In [33]: x = df.iloc[:,0:4].values
+In [34]: y = df.iloc[:,4].values
+
+
+========================================================================
+Polynomial Regression Demo:-
+============================
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as mtp
+import seaborn as sns
+
+a=["BA","JC","SC","Mgr","CM","RM","P","SP","CFO","CEO"]
+b=[1,2,3,4,5,6,7,8,9,10]
+c=[45000,50000,60000,80000,110000,150000,200000,300000,500000,1000000]
+
+df = pd.DataFrame({"position":a,"level":b,"salary":c})
+print(df)
+
+x = df.iloc[:,1:2].values
+y = df.iloc[:,2].values
+
+#Fitting the Polynomial regression to the dataset  
+from sklearn.preprocessing import PolynomialFeatures  
+from sklearn.linear_model import LinearRegression
+in_regs= LinearRegression()  
+lin_regs.fit(x,y) 
+
+poly_regs= PolynomialFeatures(degree= 4)  
+x_poly= poly_regs.fit_transform(x)  
+
+lin_reg_2 =LinearRegression()  
+lin_reg_2.fit(x_poly, y)
+
+mtp.scatter(x,y,color="blue")  
+mtp.plot(x,lin_reg_2.predict(poly_regs.fit_transform(x)), color="red")  
+mtp.title("Bluff detection model(Linear Regression)")  
+mtp.xlabel("Position Levels")  
+mtp.ylabel("Salary")  
+mtp.show()   
+
+
+=========================================================================
+Model Fitting:-
+===============
+
+             training   testing 
+Under fit -   low       low
+Best fit  -   high      high
+Over fit  -   high      low
+
+
+Demo code:-
+-----------
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+#step1
+df = pd.read_csv("data.csv")
+x = df[["col1","col2","col3","col4"]]
+y = df["col5"]
+
+#step2
+# to test or evaluate the model - actual data is divided into 2 parts
+# training data = 75%
+# testing data  = 25%
+x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.25,random_state=42) 
+
+#step3
+model = LinearRegression()
+model.fit(x_train,y_train)
+print("Training Score = ",model.score(x_train,y_train))
+
+yhat = model.predict(x_test)
+print("Testing Score = ",model.score(x_test,yhat))
+
+
+
+Guess:-
+========
+Multi co-linearity problems occurs in which of the following model ?
+
+A) Simple Linear Regression
+
+B) Multi Linear Regression
+
+C) Polynomial Regression with one feature
+
+D) All the above
+
+
+
+Guess:-
+=======
+Before 
+Assume co-eff are 
+     17.65 - F1
+    150.85 - F2
+      2.5  - F3
+     25.8  - F4
+      0.1  - F5
+      0.044 - F6
+
+After applying regularization 
+     1.65 - F1
+     1.85 - F2
+     2.5  - F3
+     2.8  - F4
+     0.1  - F5
+     0.044 - F6
+
+A) Lasso
+B) Ridge
+C) None of the above
+
+
+
+Guess:-
+=======
+Before 
+Assume co-eff are 
+     17.65 - F1
+    150.85 - F2
+      2.5  - F3
+     25.8  - F4
+      0.1  - F5
+      0.044 - F6
+
+After applying regularization 
+     17.65  - F1
+     150.85 - F2
+     2.5    - F3
+    25.8    - F4
+     0.0    - F5
+     0.0    - F6
+
+A) Lasso
+B) Ridge
+C) None of the above
+
+==============================================================================
+
+Lab1:-
+=====
+Dataset:-
+==========
+name ,no_dependents ,locality ,own_house ,salary ,expenses
+manav,0,1,1,75000,40000
+harsha,2,1,1,75000,60000
+dinesh,0,2,0,85000,50000
+ramesh,1,2,1,70000,45000
+suresh,2,2,1,80000,70000
+mahesh,1,3,1,85000,60000
+harish,2,3,1,90000,80000
+hitesh,3,1,1,95000,90000
+rajesh,0,1,1,60000,30000
+yuvan,0,1,0,85000,50000
+pavan,1,1,0,100000,60000
+jeevan,1,2,0,95000,75000
+ramana,3,2,1,125000,100000
+farheen,2,3,1,85000,80000
+priya,1,1,1,75000,50000
+guru,0,2,1,65000,45000
+manju,1,3,0,95000,85000
+thanuja,2,2,1,150000,120000
+tanisha,3,1,0,100000,95000
+pallavi,2,1,1,115000,100000
+
+find the VIF of all the above cols w.r.t TARGET variable
+
+Lab2:-
+======
+year      = np.array([2018,2019,2020,2021,2022,2023,2024,2025])
+advertise = np.array([10,12,15,16,17,18,19,20])
+news_ads  = np.array([5,6,7,8,10,11,12,13])
+sales     = np.array([100,110,115,120,130,150,180,200])
+
+
+df = pd.DataFrame({"year"  : year,
+                   "adv"   : advertise,
+                   "news"  : news_ads,
+                   "sales" : sales
+                  })
+
+
+plot scatter plot & line chart for linear regression
+
+
+Lab3 :-
+========
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import Ridge
+from sklearn.linear_model import Lasso
+
+year      = np.array([2018,2019,2020,2021,2022,2023,2024,2025])
+advertise = np.array([10,12,15,16,17,18,19,20])
+news_ads  = np.array([5,6,7,8,10,11,12,13])
+sales     = np.array([100,110,115,120,130,150,180,200])
+
+
+df = pd.DataFrame({"year"  : year,
+                   "adv"   : advertise,
+                   "news"  : news_ads,
+                   "sales" : sales
+                  })
+
+1) display the training score and testing score
+2) apply ridge & draw graph for coefficents
+3) apply lasso & draw graph for coefficents
+4) apply elastic net & draw graph for coefficents
+
+
+Lab4:-
+=======
+https://www.kaggle.com/datasets/ashydv/advertising-dataset
+
+1) Dataset already shared in cloud - advertising.csv 
+2) perform EDA on data
+3) build a model building
+4) build a dataframe with following 
+   features,groundtruth,ypred,residuals
+
+
+
+

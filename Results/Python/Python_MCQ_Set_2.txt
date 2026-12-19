@@ -1,0 +1,146 @@
+1. What is the output of the following Python f-string expression?
+name = 'Vinod'
+score = 95
+print(f'{name}: {score + 5}')
+       A. name: score + 5
+       B. Vinod: 100
+       C. Vinod: 95 + 5
+       D. Vinod: 95
+
+2. Which of the following values evaluates to True when passed to bool() in Python?
+       A. 0
+       B. ""
+       C. []
+       D. [0]
+
+3. What happens when you execute the following code in Python?
+t = (10, 20, 30)
+t[0] = 99
+       A. The first element of t is updated to 99
+       B. Python raises a TypeError because tuples are immutable
+       C. A new tuple is automatically created and assigned to t
+       D. Python implicitly converts the tuple to a list
+
+4. What does the string method call 'Python   is   awesome'.split() return when executed without arguments?
+       A. ['Python', '', '', 'is', '', '', 'awesome']
+       B. ['Python', 'is', 'awesome']
+       C. 'Python is awesome'
+       D. ['P', 'y', 't', 'h', 'o', 'n']
+
+5. Which list method searches for and removes the FIRST occurrence of a specific value from a list?
+       A. list.pop()
+       B. list.delete()
+       C. list.remove()
+       D. list.discard()
+
+6. What is the primary difference between my_list.sort() and sorted(my_list) in Python?
+       A. sort() modifies the list in-place and returns None, whereas sorted() returns a new sorted list
+       B. sorted() modifies the list in-place, whereas sort() returns a new list
+       C. sort() only works on strings, whereas sorted() only works on numbers
+       D. There is no difference; they are identical aliases
+
+7. Which method returns a dynamic view of all keys in a Python dictionary?
+       A. dict.all_keys()
+       B. dict.keys()
+       C. dict.get_keys()
+       D. dict.items()
+
+8. In Python, what is the correct syntax for catching both ValueError and TypeError within a single except block?
+       A. except ValueError or TypeError:
+       B. except (ValueError, TypeError):
+       C. except [ValueError, TypeError]:
+       D. except ValueError, TypeError:
+
+9. Which keyword is used to create small, anonymous inline functions in Python?
+       A. def
+       B. anon
+       C. lambda
+       D. func
+
+10. What is the output of list(zip(['a', 'b', 'c'], [1, 2, 3]))?
+       A. [['a', 1], ['b', 2], ['c', 3]]
+       B. [('a', 1), ('b', 2), ('c', 3)]
+       C. {'a': 1, 'b': 2, 'c': 3}
+       D. ('a', 'b', 'c', 1, 2, 3)
+
+11. What is the special dunder method name used to initialize newly created object instances in Python?
+       A. __start__()
+       B. __construct__()
+       C. __init__()
+       D. __new__()
+
+12. Which decorator should be applied to a method inside a class if it does not access or modify instance state (self) or class state (cls)?
+       A. @classmethod
+       B. @property
+       C. @staticmethod
+       D. @abstractmethod
+
+13. Which file mode should you specify in open() to write data to the end of an existing file without overwriting its existing content?
+       A. 'r'
+       B. 'w'
+       C. 'a'
+       D. 'r+'
+
+14. Which function from Python's standard json module parses a JSON-formatted string into a native Python dictionary or list?
+       A. json.dump()
+       B. json.load()
+       C. json.loads()
+       D. json.dumps()
+
+15. In Python's sqlite3 module, what does cursor.fetchone() return when no more rows remain in the query result?
+       A. []
+       B. ()
+       C. None
+       D. StopIteration
+
+16. Which standard HTTP status code signifies that the requested resource could not be found on the server?
+       A. 400 Bad Request
+       B. 401 Unauthorized
+       C. 403 Forbidden
+       D. 404 Not Found
+
+17. Which command creates an isolated Python virtual environment named .venv in the current working directory?
+       A. python -m pip install .venv
+       B. python -m venv .venv
+       C. python create-env .venv
+       D. pipenv new .venv
+
+18. What is the standard HTTP status code returned for a successful GET request?
+       A. 200 OK
+       B. 201 Created
+       C. 204 No Content
+       D. 301 Moved Permanently
+
+19. Given a 2D NumPy array arr = np.array([[1, 2], [3, 4]]), which attribute returns the number of dimensions (axes)?
+       A. arr.size
+       B. arr.ndim
+       C. arr.shape
+       D. arr.dtype
+
+20. In Pandas, how do you select multiple columns named 'Price' and 'Units' from a DataFrame df?
+       A. df['Price', 'Units']
+       B. df[['Price', 'Units']]
+       C. df.select('Price', 'Units')
+       D. df.get('Price' & 'Units')
+
+Answer Keys:
+1 --> B
+2 --> D
+3 --> B
+4 --> B
+5 --> C
+6 --> A
+7 --> B
+8 --> B
+9 --> C
+10 --> B
+11 --> C
+12 --> C
+13 --> C
+14 --> C
+15 --> C
+16 --> D
+17 --> B
+18 --> A
+19 --> B
+20 --> B

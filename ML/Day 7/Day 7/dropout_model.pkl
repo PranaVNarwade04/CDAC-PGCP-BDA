@@ -1,0 +1,120 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "cfafce59-a203-4cb8-8bcb-e67921509cbd",
+   "metadata": {},
+   "outputs": [
+    {
+     "ename": "SyntaxError",
+     "evalue": "invalid character '—' (U+2014) (2221036927.py, line 36)",
+     "output_type": "error",
+     "traceback": [
+      "  \u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[32mIn[2]\u001b[39m\u001b[32m, line 36\u001b[39m\n\u001b[31m    \u001b[39m\u001b[31mLoads `dropout_model.pkl` directly—no retraining:\u001b[39m\n                                      ^\n\u001b[31mSyntaxError\u001b[39m\u001b[31m:\u001b[39m invalid character '—' (U+2014)\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pickle\n",
+    "import pandas as pd\n",
+    "from sklearn.impute import SimpleImputer\n",
+    "from sklearn.linear_model import LogisticRegression\n",
+    "from sklearn.pipeline import Pipeline\n",
+    "from sklearn.preprocessing import StandardScaler\n",
+    "\n",
+    "df = pd.read_csv(\"LAB75.csv\", sep=\";\")\n",
+    "df.columns = [c.strip() for c in df.columns]\n",
+    "\n",
+    "X = df.drop(columns=[\"Target\"])\n",
+    "y = df[\"Target\"]\n",
+    "\n",
+    "pipe = Pipeline([\n",
+    "    (\"imputer\", SimpleImputer(strategy=\"median\")),\n",
+    "    (\"scaler\", StandardScaler()),\n",
+    "    (\"clf\", LogisticRegression(max_iter=1000)),\n",
+    "])\n",
+    "pipe.fit(X, y)\n",
+    "\n",
+    "bundle = {\n",
+    "    \"model\": pipe,\n",
+    "    \"columns\": X.columns.tolist(),\n",
+    "    \"defaults\": X.median(numeric_only=True).to_dict(),\n",
+    "}\n",
+    "with open(\"dropout_model.pkl\", \"wb\") as f:\n",
+    "    pickle.dump(bundle, f)\n",
+    "\n",
+    "print(\"Saved dropout_model.pkl\")\n",
+    "```[cite: 4, 7]\n",
+    "\n",
+    "---\n",
+    "\n",
+    "### 2. Flask UI (`app.py` + `templates/index.html`)\n",
+    "\n",
+    "Loads `dropout_model.pkl` directly—no retraining:\n",
+    "\n",
+    "```python\n",
+    "import pickle\n",
+    "import pandas as pd\n",
+    "from flask import Flask, render_template, request\n",
+    "\n",
+    "app = Flask(__name__)\n",
+    "\n",
+    "with open(\"dropout_model.pkl\", \"rb\") as f:\n",
+    "    bundle = pickle.load(f)\n",
+    "\n",
+    "model = bundle[\"model\"]\n",
+    "cols = bundle[\"columns\"]\n",
+    "defaults = bundle[\"defaults\"]\n",
+    "\n",
+    "@app.route(\"/\", methods=[\"GET\", \"POST\"])\n",
+    "def home():\n",
+    "    pred = None\n",
+    "    if request.method == \"POST\":\n",
+    "        row = {c: defaults.get(c, 0.0) for c in cols}\n",
+    "        for k in [\n",
+    "            \"Admission grade\",\n",
+    "            \"Age at enrollment\",\n",
+    "            \"Curricular units 1st sem (approved)\",\n",
+    "            \"Curricular units 1st sem (grade)\",\n",
+    "        ]:\n",
+    "            if request.form.get(k):\n",
+    "                row[k] = float(request.form[k])\n",
+    "        pred = model.predict(pd.DataFrame([row])[cols])[0]\n",
+    "    return render_template(\"index.html\", pred=pred)\n",
+    "\n",
+    "if __name__ == \"__main__\":\n",
+    "    app.run(debug=True, port=5000)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "930cb3a7-c69a-404e-bc99-f99001d96f9f",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.7"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

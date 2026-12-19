@@ -1,0 +1,102 @@
+Lab1) Try gridsearchCV program with Decision Tree from slides
+Lab2) Try all the ensemble programs  ( Given below in this notes ) 
+      voting 
+      bagging
+      boosting
+Lab3) Install xgboost & try regression & classifier with any dataset 
+      xgboostregressor & xgboostclassifers
+Lab4) Try Navie Bayes & KNN 
+Lab5) Try Gradient Boosting
+
+
+voting ensemble code:-
+=======================
+from sklearn.model_selection import train_test_split
+from sklearn.datasets import make_moons
+from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import VotingClassifier
+from sklearn.metrics import accuracy_score
+
+
+# generating synthetic dataset 
+X, y = make_moons(n_samples=500, noise=0.30)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y)
+
+
+# created LR model
+log = LogisticRegression()
+# created RF model
+rnd = RandomForestClassifier(n_estimators=100)
+# created SVC model
+svm = SVC(kernel="linear")
+
+# array of models
+voting = VotingClassifier(
+    estimators=[('logistics_regression', log), ('random_forest', rnd), ('support_vector_machine', svm)],
+    voting='hard')
+
+voting.fit(X_train, y_train)
+
+for clf in (log, rnd, svm, voting):
+    clf.fit(X_train, y_train)
+    y_pred = clf.predict(X_test)
+    print(clf.__class__.__name__, accuracy_score(y_test, y_pred))
+
+
+Demo code for Bagging :-
+=========================
+from sklearn.model_selection import train_test_split
+from sklearn.datasets import make_moons
+from sklearn.ensemble import BaggingClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+
+
+X, y = make_moons(n_samples=500, noise=0.30)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y)
+
+#For regression, you can use BaggingRegressors
+
+bagging_clf = BaggingClassifier(
+    DecisionTreeClassifier(), n_estimators=250,
+    max_samples=100, bootstrap=True, random_state=101)
+
+
+bagging_clf.fit(X_train, y_train)
+y_pred = bagging_clf.predict(X_test)
+print("ACC = ",accuracy_score(y_test, y_pred))
+print("SCORE = ",bagging_clf.oob_score)
+
+
+
+Demo code for Boosting:-
+========================
+from sklearn.ensemble import AdaBoostClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.datasets import make_moons
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+
+
+X, y = make_moons(n_samples=500, noise=0.30)
+X_train, X_test, y_train, y_test = train_test_split(X, y)
+
+
+
+
+adaboost_clf = AdaBoostClassifier(
+    DecisionTreeClassifier(max_depth=1), n_estimators=200,
+    algorithm="SAMME.R", learning_rate=0.5, random_state=42)
+
+adaboost_clf.fit(X_train, y_train)
+
+y_pred = adaboost_clf.predict(X_test)
+print("ACCURACY = ",accuracy_score(y_test, y_pred))
+
+
