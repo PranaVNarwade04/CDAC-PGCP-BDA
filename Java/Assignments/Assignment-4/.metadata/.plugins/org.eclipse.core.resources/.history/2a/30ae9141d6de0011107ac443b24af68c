@@ -1,0 +1,26 @@
+package eLearningCourseManagement;
+
+public class labPlatformFee extends Course implements CertificateEligible
+{
+	int labPlatformFee;
+	
+	public void calculateTotalFee()
+	{
+		return baseFee+labPlatformFee;
+	}
+}
+
+/* 3. Create Derived Class: ProgrammingCourse (4 Marks)
+
+Inherits Course and Implements CertificateEligible.
+
+Additional Variable: labPlatformFee (double).
+
+Constructor: Parameterized constructor using super().
+
+Overridden Methods:
+
+calculateTotalFee(): Returns baseFee + .
+
+issueCertificate(): Returns the string: "Certificate of Completion awarded for Programming."
+/

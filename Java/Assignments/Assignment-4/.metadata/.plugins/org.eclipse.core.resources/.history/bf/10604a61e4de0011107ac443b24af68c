@@ -1,0 +1,44 @@
+package employeeAllocationJDBC;
+import java.util.*;
+import java.sql.*;
+
+public class EmployeeMain
+{
+	Scanner s = new Scanner(System.in);
+	
+	public static void line()
+	{
+		System.out.println("--------------------------------------------------------------------------------------------------------------------");
+	}
+	
+	public static void main(String[] args) throws SQLException, ClassNotFoundException
+	{
+		LogicEmployees e = new LogicEmployees();
+	   	boolean run=true;
+	   	
+	   	while(run)
+	   	{
+	   		System.out.println("Enter your Choice to perform Operation: ");
+	   		int choice=s.nextInt();
+	   		
+	   		switch(choice)
+	   		{
+	   			case 1:
+	   				e.addEmployee();
+	   				break;
+	   			case 2:
+	   				e.viewEmployee();
+	   				break;
+	   			case 3:
+	   				e.viewByID();
+	   			case 4:
+	   				
+	   			case 5:
+	   				
+	   			case 6:
+	   				
+	   			default:
+	   		}
+	   	}
+	}
+}

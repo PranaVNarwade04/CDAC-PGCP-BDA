@@ -1,0 +1,18 @@
+package laptopArrayFileHandling;
+import java.util.*;
+
+
+public class LaptopMain
+{
+	public static void main(String[] args)
+	{
+		try
+		{
+		ArrayList <Laptop> arr=createArray();
+		}
+		catch(IOException i)
+		{
+			System.out.println("Input Output Error");
+		}
+	}
+}

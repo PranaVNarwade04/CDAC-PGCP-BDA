@@ -1,0 +1,114 @@
+0:16:38 Tab2 FinishNav48
+0:16:38 Tab2 PageLoad
+0:16:42 Tab2 StartNav49 #typed
+0:16:42 Tab2 FinishNav49
+0:16:42 Tab2 PageLoad
+0:16:44 Tab2 StartNav50 #typed
+0:16:44 Tab2 FinishNav50
+0:16:44 Tab2 PageLoad
+0:16:48 Tab2 StartNav51 #typed
+0:16:48 Tab2 FinishNav51
+0:16:48 Tab2 PageLoad
+0:18:03 Tab2 StartNav52 #typed
+0:18:03 Tab2 FinishNav52
+0:18:03 Tab2 PageLoad
+0:18:07 Tab2 StartNav53 #typed
+0:18:07 Tab2 FinishNav53
+0:18:07 Tab2 PageLoad
+0:18:09 Tab2 StartNav54 #typed
+0:18:09 Tab2 FinishNav54
+0:18:09 Tab2 PageLoad
+0:18:10 Tab2 StartNav55 #typed
+0:18:10 Tab2 FinishNav55
+0:18:10 Tab2 PageLoad
+0:18:11 Tab2 StartNav56 #typed
+0:18:11 Tab2 FinishNav56
+0:18:11 Tab2 PageLoad
+0:18:13 Tab2 StartNav57 #typed
+0:18:13 Tab2 FinishNav57
+0:18:13 Tab2 PageLoad
+0:18:17 Tab2 StartNav58 #typed
+0:18:17 Tab2 FinishNav58
+0:18:17 Tab2 PageLoad
+0:18:18 Tab2 StartNav59 #typed
+0:18:18 Tab2 FinishNav59
+0:18:18 Tab2 PageLoad
+0:18:19 Tab2 StartNav60 #typed
+0:18:19 Tab2 FinishNav60
+0:18:19 Tab2 PageLoad
+0:18:28 Tab2 StartNav61 #typed
+0:18:28 Tab2 FinishNav61
+0:18:28 Tab2 PageLoad
+0:18:30 Tab2 StartNav62 #typed
+0:18:30 Tab2 FinishNav62
+0:18:30 Tab2 PageLoad
+0:18:37 Tab2 StartNav63 #typed
+0:18:37 Tab2 FinishNav63
+0:18:37 Tab2 PageLoad
+0:18:38 Tab2 StartNav64 #typed
+0:18:38 Tab2 FinishNav64
+0:18:38 Tab2 PageLoad
+0:18:40 Tab2 StartNav65 #typed
+0:18:40 Tab2 FinishNav65
+0:18:40 Tab2 PageLoad
+0:18:43 Tab2 StartNav66 #typed
+0:18:43 Tab2 FinishNav66
+0:18:43 Tab2 PageLoad
+0:20:26 Tab2 StartNav67 #typed
+0:20:26 Tab2 FinishNav67
+0:20:26 Tab2 PageLoad
+0:20:28 Tab2 StartNav68 #typed
+0:20:28 Tab2 FinishNav68
+0:20:28 Tab2 PageLoad
+0:20:31 Tab2 StartNav69 #typed
+0:20:31 Tab2 FinishNav69
+0:20:31 Tab2 PageLoad
+0:20:33 Tab2 StartNav70 #typed
+0:20:33 Tab2 FinishNav70
+0:20:33 Tab2 PageLoad
+0:20:35 Tab2 StartNav71 #typed
+0:20:35 Tab2 FinishNav71
+0:20:35 Tab2 PageLoad
+0:20:36 Tab2 StartNav72 #typed
+0:20:36 Tab2 FinishNav72
+0:20:36 Tab2 PageLoad
+0:20:37 Tab2 StartNav73 #typed
+0:20:37 Tab2 FinishNav73
+0:20:37 Tab2 PageLoad
+0:20:44 Tab2 StartNav74 #typed
+0:20:44 Tab2 FinishNav74
+0:20:44 Tab2 PageLoad
+0:20:45 Microsoft.Shutdown.OnWindowClosing
+0:20:45 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+0:20:45 Microsoft.UnloadController.HasCompletedUnloadProcessing_False
+0:20:45 Microsoft.Shutdown.TabStripModel.CloseAllTabs
+0:20:45 Microsoft.Shutdown.TabStripModel.CloseTabs
+0:20:45 Microsoft.Shutdown.TabStripModel.CloseTabs_EdgeBeforeClosingAllTabs
+0:20:45 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl
+0:20:45 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_TabClosable
+0:20:45 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosingAll
+0:20:45 Microsoft.Shutdown.TabStripModel.CloseWebContentses
+0:20:45 Microsoft.Shutdown.TabStripModel.CloseWebContentses_FastShutdown
+0:20:45 Tab2 RenderProcessGone
+0:20:45 Microsoft.UnloadController.ClearUnloadState
+0:20:45 Microsoft.Shutdown.TabStripModel.RunUnloadListenerBeforeClosing_false
+0:20:45 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosedAll
+0:20:45 Microsoft.Shutdown.TabStripModel.SendDetachWebContentsNotifications
+0:20:45 Microsoft.UnloadController.ClearUnloadState
+0:20:45 Browser2 Close Tab2 at 0
+0:20:45 Tab2 WebContentsDestroyed
+0:20:45 Microsoft.Shutdown.OnWindowClosing
+0:20:45 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+0:20:45 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+0:20:45 Microsoft.Shutdown.OnWindowClosing_MaybeClearBrowsingDataOnExit
+0:20:45 Microsoft.Shutdown.OnWindowClosing_ClearBrowsingDataOnExitNotInProgress
+0:20:45 Microsoft.Shutdown.OnWindowClosingPostClearBrowsingData_NoBrowsingDataCleared
+0:20:45 Widget Closed: WebView2MinimalFrame
+0:20:45 Microsoft.UnloadController.TabStripEmpty
+0:20:45 Widget Closed: WebView2MinimalFrame
+0:20:45 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+0:20:45 Microsoft.Shutdown.OnWindowClosing
+0:20:45 Microsoft.Shutdown.OnWindowClosing_DeleteScheduled
+0:20:45 Microsoft.Browser_Removed
+0:20:45 Widget Closed: WebView2MinimalFrame
+0:23:17 Microsoft.Shutdown.OnWindowClosing

@@ -1,0 +1,829 @@
+warning: in the working copy of 'ML/DAY 1/.ipynb_checkpoints/Nesting-checkpoint.ipynb', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ML/DAY 1/Nesting.ipynb', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ML/DAY 3/Machine Learning/.ipynb_checkpoints/lab4-checkpoint.ipynb', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ML/DAY 3/Machine Learning/lab4.ipynb', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ML/Day 4/.ipynb_checkpoints/lab2-checkpoint.ipynb', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ML/Day 4/lab2.ipynb', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day1.zip b/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day1.zip[m
+[1mdeleted file mode 100644[m
+[1mindex caaf6cf..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day1.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day2.zip b/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day2.zip[m
+[1mdeleted file mode 100644[m
+[1mindex 55e6cf2..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day2.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day3.zip b/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day3.zip[m
+[1mdeleted file mode 100644[m
+[1mindex a7ae78b..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day3.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day4.zip b/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day4.zip[m
+[1mdeleted file mode 100644[m
+[1mindex e3ebc39..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day4.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day5.zip b/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day5.zip[m
+[1mdeleted file mode 100644[m
+[1mindex ca38acf..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day5.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day6.zip b/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day6.zip[m
+[1mdeleted file mode 100644[m
+[1mindex d6e8731..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25034_Hemant Rathore_AD_Stats/25034_Hemant Rathore_AD_Stats Day6.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day1.zip b/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day1.zip[m
+[1mdeleted file mode 100644[m
+[1mindex caaf6cf..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day1.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day2.zip b/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day2.zip[m
+[1mdeleted file mode 100644[m
+[1mindex 55e6cf2..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day2.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day3.zip b/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day3.zip[m
+[1mdeleted file mode 100644[m
+[1mindex a7ae78b..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day3.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day4.zip b/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day4.zip[m
+[1mdeleted file mode 100644[m
+[1mindex e3ebc39..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day4.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day5.zip b/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day5.zip[m
+[1mdeleted file mode 100644[m
+[1mindex dc42c3f..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD Stats_Day5.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD_Stats Day 6.zip b/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD_Stats Day 6.zip[m
+[1mdeleted file mode 100644[m
+[1mindex de9cefb..0000000[m
+Binary files a/Assignments Submitted/AD Stats/25057_Pranav Narwade_AD_Stats/25057_Pranav Narwade_AD_Stats Day 6.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/DBMS/25057_Pranav_Narwade Assignments-01 SQL _Basic_SQL_Statements.zip b/Assignments Submitted/DBMS/25057_Pranav_Narwade Assignments-01 SQL _Basic_SQL_Statements.zip[m
+[1mdeleted file mode 100644[m
+[1mindex 15c9dfa..0000000[m
+Binary files a/Assignments Submitted/DBMS/25057_Pranav_Narwade Assignments-01 SQL _Basic_SQL_Statements.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/DBMS/25057_Pranav_Narwade Assignments-02 SQL _DDL_Exercise.zip b/Assignments Submitted/DBMS/25057_Pranav_Narwade Assignments-02 SQL _DDL_Exercise.zip[m
+[1mdeleted file mode 100644[m
+[1mindex e1b1d59..0000000[m
+Binary files a/Assignments Submitted/DBMS/25057_Pranav_Narwade Assignments-02 SQL _DDL_Exercise.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-03_SQL GroupBy_Emp .zip b/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-03_SQL GroupBy_Emp .zip[m
+[1mdeleted file mode 100644[m
+[1mindex 0acb58c..0000000[m
+Binary files a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-03_SQL GroupBy_Emp .zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-04_SQL Joins_Assignment .zip b/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-04_SQL Joins_Assignment .zip[m
+[1mdeleted file mode 100644[m
+[1mindex 5a5d1f0..0000000[m
+Binary files a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-04_SQL Joins_Assignment .zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-05_SQL_Remote_Terminal_Unit_Database_Assignment .zip b/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-05_SQL_Remote_Terminal_Unit_Database_Assignment .zip[m
+[1mdeleted file mode 100644[m
+[1mindex ed9294c..0000000[m
+Binary files a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-05_SQL_Remote_Terminal_Unit_Database_Assignment .zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-06 SQL_RTU_Assignment.zip b/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-06 SQL_RTU_Assignment.zip[m
+[1mdeleted file mode 100644[m
+[1mindex 988c2f4..0000000[m
+Binary files a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-06 SQL_RTU_Assignment.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-07_SQL_Sakila_Database_100_Practice.zip b/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-07_SQL_Sakila_Database_100_Practice.zip[m
+[1mdeleted file mode 100644[m
+[1mindex 744486d..0000000[m
+Binary files a/Assignments Submitted/DBMS/25057_Pranav_Narwade_Assignments-07_SQL_Sakila_Database_100_Practice.zip and /dev/null differ
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Book.java b/Assignments Submitted/Java/Assignment -9 HP/Book.java[m
+[1mdeleted file mode 100644[m
+[1mindex 5e16713..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Book.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,21 +0,0 @@[m
+[31m-package cdac;[m
+[31m-class Book {[m
+[31m-    int bookId;[m
+[31m-    String title;[m
+[31m-    String author;[m
+[31m-    double price;[m
+[31m-[m
+[31m-    Book(int bookId, String title, String author, double price) {[m
+[31m-        this.bookId = bookId;[m
+[31m-        this.title = title;[m
+[31m-        this.author = author;[m
+[31m-        this.price = price;[m
+[31m-    }[m
+[31m-[m
+[31m-    void display() {[m
+[31m-        System.out.println("Book ID: " + bookId);[m
+[31m-        System.out.println("Title: " + title);[m
+[31m-        System.out.println("Author: " + author);[m
+[31m-        System.out.println("Price: Rs. " + price);[m
+[31m-    }[m
+[31m-}[m
+\ No newline at end of file[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Book_Main.java b/Assignments Submitted/Java/Assignment -9 HP/Book_Main.java[m
+[1mdeleted file mode 100644[m
+[1mindex 2f191bf..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Book_Main.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,128 +0,0 @@[m
+[31m-package cdac;[m
+[31m-import java.util.ArrayList;[m
+[31m-import java.util.Scanner;[m
+[31m-[m
+[31m-public class Book_Main {[m
+[31m-    public static void main(String[] args) {[m
+[31m-        ArrayList<Book> books = new ArrayList<>();[m
+[31m-        Scanner sc = new Scanner(System.in);[m
+[31m-        int choice;[m
+[31m-[m
+[31m-        do {[m
+[31m-            System.out.println("\n--- Book Inventory Menu ---");[m
+[31m-            System.out.println("1. Add Book");[m
+[31m-            System.out.println("2. Display All Books");[m
+[31m-            System.out.println("3. Search Book by ID");[m
+[31m-            System.out.println("4. Update Book Price");[m
+[31m-            System.out.println("5. Delete Book");[m
+[31m-            System.out.println("6. Total Number of Books");[m
+[31m-            System.out.println("7. Exit");[m
+[31m-            System.out.print("Enter your choice: ");[m
+[31m-            choice = sc.nextInt();[m
+[31m-            sc.nextLine();[m
+[31m-[m
+[31m-            switch (choice) {[m
+[31m-                case 1:[m
+[31m-                    System.out.print("Enter Book ID: ");[m
+[31m-                    int id = sc.nextInt();[m
+[31m-                    sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Book Title: ");[m
+[31m-                    String title = sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Author Name: ");[m
+[31m-                    String author = sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Book Price: ");[m
+[31m-                    double price = sc.nextDouble();[m
+[31m-[m
+[31m-                    books.add(new Book(id, title, author, price));[m
+[31m-                    System.out.println("Book added successfully.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 2:[m
+[31m-                    if (books.isEmpty()) {[m
+[31m-                        System.out.println("Inventory is empty.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Book Inventory:");[m
+[31m-                        for (Book b : books) {[m
+[31m-                            b.display();[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 3:[m
+[31m-                    System.out.print("Enter Book ID to search: ");[m
+[31m-                    int searchId = sc.nextInt();[m
+[31m-                    boolean found = false;[m
+[31m-[m
+[31m-                    for (Book b : books) {[m
+[31m-                        if (b.bookId == searchId) {[m
+[31m-                            System.out.println("Book Found:");[m
+[31m-                            b.display();[m
+[31m-                            found = true;[m
+[31m-                            break;[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-[m
+[31m-                    if (!found) {[m
+[31m-                        System.out.println("Book not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 4:[m
+[31m-                    System.out.print("Enter Book ID to update price: ");[m
+[31m-                    int updateId = sc.nextInt();[m
+[31m-                    found = false;[m
+[31m-[m
+[31m-                    for (Book b : books) {[m
+[31m-                        if (b.bookId == updateId) {[m
+[31m-                            System.out.print("Enter new price: ");[m
+[31m-                            b.price = sc.nextDouble();[m
+[31m-                            System.out.println("Book price updated successfully.");[m
+[31m-                            found = true;[m
+[31m-                            break;[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-[m
+[31m-                    if (!found) {[m
+[31m-                        System.out.println("Book not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 5:[m
+[31m-                    System.out.print("Enter Book ID to delete: ");[m
+[31m-                    int deleteId = sc.nextInt();[m
+[31m-                    found = false;[m
+[31m-[m
+[31m-                    for (int i = 0; i < books.size(); i++) {[m
+[31m-                        if (books.get(i).bookId == deleteId) {[m
+[31m-                            books.remove(i);[m
+[31m-                            System.out.println("Book deleted successfully.");[m
+[31m-                            found = true;[m
+[31m-                            break;[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-[m
+[31m-                    if (!found) {[m
+[31m-                        System.out.println("Book not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 6:[m
+[31m-                    System.out.println("Total number of books: "[m
+[31m-                            + books.size());[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 7:[m
+[31m-                    System.out.println("Exiting Book Inventory System.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                default:[m
+[31m-                    System.out.println("Invalid choice. Please try again.");[m
+[31m-            }[m
+[31m-        } while (choice != 7);[m
+[31m-[m
+[31m-        sc.close();[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Employee.java b/Assignments Submitted/Java/Assignment -9 HP/Employee.java[m
+[1mdeleted file mode 100644[m
+[1mindex 5aaf89f..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Employee.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,23 +0,0 @@[m
+[31m-[m
+[31m-package cdac;[m
+[31m-class Employee {[m
+[31m-    int empId;[m
+[31m-    String empName;[m
+[31m-    String department;[m
+[31m-    double salary;[m
+[31m-[m
+[31m-    Employee(int empId, String empName,[m
+[31m-             String department, double salary) {[m
+[31m-        this.empId = empId;[m
+[31m-        this.empName = empName;[m
+[31m-        this.department = department;[m
+[31m-        this.salary = salary;[m
+[31m-    }[m
+[31m-[m
+[31m-    void display() {[m
+[31m-        System.out.println("Employee ID: " + empId);[m
+[31m-        System.out.println("Employee Name: " + empName);[m
+[31m-        System.out.println("Department: " + department);[m
+[31m-        System.out.println("Salary: Rs. " + salary);[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/LinkedList_Main.java b/Assignments Submitted/Java/Assignment -9 HP/LinkedList_Main.java[m
+[1mdeleted file mode 100644[m
+[1mindex d9749e3..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/LinkedList_Main.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,139 +0,0 @@[m
+[31m-package cdac;[m
+[31m-import java.util.LinkedList;[m
+[31m-import java.util.ListIterator;[m
+[31m-import java.util.Scanner;[m
+[31m-[m
+[31m-public class LinkedList_Main {[m
+[31m-    public static void main(String[] args) {[m
+[31m-        LinkedList<Song> playlist = new LinkedList<>();[m
+[31m-        Scanner sc = new Scanner(System.in);[m
+[31m-        int choice;[m
+[31m-[m
+[31m-        do {[m
+[31m-            System.out.println("\n--- Music Playlist Menu ---");[m
+[31m-            System.out.println("1. Add Song at Beginning");[m
+[31m-            System.out.println("2. Add Song at End");[m
+[31m-            System.out.println("3. Remove Song by ID");[m
+[31m-            System.out.println("4. Display All Songs");[m
+[31m-            System.out.println("5. Display First Song");[m
+[31m-            System.out.println("6. Display Last Song");[m
+[31m-            System.out.println("7. Navigate Next Song");[m
+[31m-            System.out.println("8. Navigate Previous Song");[m
+[31m-            System.out.println("9. Exit");[m
+[31m-            System.out.print("Enter your choice: ");[m
+[31m-            choice = sc.nextInt();[m
+[31m-            sc.nextLine();[m
+[31m-[m
+[31m-            switch (choice) {[m
+[31m-                case 1:[m
+[31m-                case 2:[m
+[31m-                    System.out.print("Enter Song ID: ");[m
+[31m-                    int id = sc.nextInt();[m
+[31m-                    sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Song Title: ");[m
+[31m-                    String title = sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Artist Name: ");[m
+[31m-                    String artist = sc.nextLine();[m
+[31m-[m
+[31m-                    Song song = new Song(id, title, artist);[m
+[31m-[m
+[31m-                    if (choice == 1) {[m
+[31m-                        playlist.addFirst(song);[m
+[31m-                        System.out.println("Song added at beginning.");[m
+[31m-                    } else {[m
+[31m-                        playlist.addLast(song);[m
+[31m-                        System.out.println("Song added at end.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 3:[m
+[31m-                    System.out.print("Enter Song ID to remove: ");[m
+[31m-                    int removeId = sc.nextInt();[m
+[31m-                    boolean found = false;[m
+[31m-[m
+[31m-                    for (Song s : playlist) {[m
+[31m-                        if (s.songId == removeId) {[m
+[31m-                            playlist.remove(s);[m
+[31m-                            found = true;[m
+[31m-                            break;[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-[m
+[31m-                    if (found) {[m
+[31m-                        System.out.println("Song removed successfully.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Song not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 4:[m
+[31m-                    if (playlist.isEmpty()) {[m
+[31m-                        System.out.println("Playlist is empty.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("All Songs in Playlist:");[m
+[31m-                        for (Song s : playlist) {[m
+[31m-                            s.display();[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 5:[m
+[31m-                    if (playlist.isEmpty()) {[m
+[31m-                        System.out.println("Playlist is empty.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("First Song:");[m
+[31m-                        playlist.getFirst().display();[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 6:[m
+[31m-                    if (playlist.isEmpty()) {[m
+[31m-                        System.out.println("Playlist is empty.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Last Song:");[m
+[31m-                        playlist.getLast().display();[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 7:[m
+[31m-                    if (playlist.isEmpty()) {[m
+[31m-                        System.out.println("Playlist is empty.");[m
+[31m-                    } else {[m
+[31m-                        ListIterator<Song> nextIterator =[m
+[31m-                                playlist.listIterator();[m
+[31m-[m
+[31m-                        if (nextIterator.hasNext()) {[m
+[31m-                            System.out.println("Next Song:");[m
+[31m-                            nextIterator.next().display();[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 8:[m
+[31m-                    if (playlist.isEmpty()) {[m
+[31m-                        System.out.println("Playlist is empty.");[m
+[31m-                    } else {[m
+[31m-                        ListIterator<Song> prevIterator =[m
+[31m-                                playlist.listIterator(playlist.size());[m
+[31m-[m
+[31m-                        if (prevIterator.hasPrevious()) {[m
+[31m-                            System.out.println("Previous Song:");[m
+[31m-                            prevIterator.previous().display();[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 9:[m
+[31m-                    System.out.println("Exiting Music Playlist.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                default:[m
+[31m-                    System.out.println("Invalid choice. Try again.");[m
+[31m-            }[m
+[31m-        } while (choice != 9);[m
+[31m-[m
+[31m-        sc.close();[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Map_Main.java b/Assignments Submitted/Java/Assignment -9 HP/Map_Main.java[m
+[1mdeleted file mode 100644[m
+[1mindex 1666b44..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Map_Main.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,129 +0,0 @@[m
+[31m-package cdac;[m
+[31m-import java.util.HashMap;[m
+[31m-import java.util.Map;[m
+[31m-import java.util.Scanner;[m
+[31m-[m
+[31m-public class Map_Main {[m
+[31m-    public static void main(String[] args) {[m
+[31m-        Map<Integer, Employee> employees = new HashMap<>();[m
+[31m-        Scanner sc = new Scanner(System.in);[m
+[31m-        int choice;[m
+[31m-[m
+[31m-        do {[m
+[31m-            System.out.println("\n--- Employee Record Menu ---");[m
+[31m-            System.out.println("1. Add Employee");[m
+[31m-            System.out.println("2. Display All Employees");[m
+[31m-            System.out.println("3. Search Employee");[m
+[31m-            System.out.println("4. Update Employee Salary");[m
+[31m-            System.out.println("5. Delete Employee");[m
+[31m-            System.out.println("6. Check Employee ID");[m
+[31m-            System.out.println("7. Total Number of Employees");[m
+[31m-            System.out.println("8. Exit");[m
+[31m-            System.out.print("Enter your choice: ");[m
+[31m-            choice = sc.nextInt();[m
+[31m-            sc.nextLine();[m
+[31m-[m
+[31m-            switch (choice) {[m
+[31m-                case 1:[m
+[31m-                    System.out.print("Enter Employee ID: ");[m
+[31m-                    int id = sc.nextInt();[m
+[31m-                    sc.nextLine();[m
+[31m-[m
+[31m-                    if (employees.containsKey(id)) {[m
+[31m-                        System.out.println("Employee ID already exists.");[m
+[31m-                        break;[m
+[31m-                    }[m
+[31m-[m
+[31m-                    System.out.print("Enter Employee Name: ");[m
+[31m-                    String name = sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Department: ");[m
+[31m-                    String dept = sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Salary: ");[m
+[31m-                    double salary = sc.nextDouble();[m
+[31m-[m
+[31m-                    Employee e = new Employee(id, name, dept, salary);[m
+[31m-                    employees.put(id, e);[m
+[31m-                    System.out.println("Employee added successfully.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 2:[m
+[31m-                    if (employees.isEmpty()) {[m
+[31m-                        System.out.println("No employee records available.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("All Employee Records:");[m
+[31m-                        for (Map.Entry<Integer, Employee> entry[m
+[31m-                                : employees.entrySet()) {[m
+[31m-                            entry.getValue().display();[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 3:[m
+[31m-                    System.out.print("Enter Employee ID to search: ");[m
+[31m-                    int searchId = sc.nextInt();[m
+[31m-[m
+[31m-                    if (employees.containsKey(searchId)) {[m
+[31m-                        System.out.println("Employee Found:");[m
+[31m-                        employees.get(searchId).display();[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Employee ID not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 4:[m
+[31m-                    System.out.print("Enter Employee ID to update salary: ");[m
+[31m-                    int updateId = sc.nextInt();[m
+[31m-[m
+[31m-                    if (employees.containsKey(updateId)) {[m
+[31m-                        System.out.print("Enter New Salary: ");[m
+[31m-                        double newSalary = sc.nextDouble();[m
+[31m-[m
+[31m-                        employees.get(updateId).salary = newSalary;[m
+[31m-                        System.out.println("Salary updated successfully.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Employee ID not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 5:[m
+[31m-                    System.out.print("Enter Employee ID to delete: ");[m
+[31m-                    int deleteId = sc.nextInt();[m
+[31m-[m
+[31m-                    if (employees.containsKey(deleteId)) {[m
+[31m-                        employees.remove(deleteId);[m
+[31m-                        System.out.println("Employee deleted successfully.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Employee ID not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 6:[m
+[31m-                    System.out.print("Enter Employee ID to check: ");[m
+[31m-                    int checkId = sc.nextInt();[m
+[31m-[m
+[31m-                    if (employees.containsKey(checkId)) {[m
+[31m-                        System.out.println("Employee ID exists.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Employee ID not found.");[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 7:[m
+[31m-                    System.out.println("Total employee records: "[m
+[31m-                            + employees.size());[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 8:[m
+[31m-                    System.out.println("Exiting Employee Record System.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                default:[m
+[31m-                    System.out.println("Invalid choice. Please try again.");[m
+[31m-            }[m
+[31m-        } while (choice != 8);[m
+[31m-[m
+[31m-        sc.close();[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Queue_Main.java b/Assignments Submitted/Java/Assignment -9 HP/Queue_Main.java[m
+[1mdeleted file mode 100644[m
+[1mindex d59f909..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Queue_Main.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,81 +0,0 @@[m
+[31m-package cdac;[m
+[31m-import java.util.Queue;[m
+[31m-import java.util.LinkedList;[m
+[31m-import java.util.Scanner;[m
+[31m-[m
+[31m-public class Queue_Main {[m
+[31m-    public static void main(String[] args) {[m
+[31m-        Queue<Ticket> tickets = new LinkedList<>();[m
+[31m-        Scanner sc = new Scanner(System.in);[m
+[31m-        int choice;[m
+[31m-        int id;[m
+[31m-[m
+[31m-        do {[m
+[31m-            System.out.println("\n--- Customer Service Menu ---");[m
+[31m-            System.out.println("1. Add New Ticket");[m
+[31m-            System.out.println("2. Process Next Ticket");[m
+[31m-            System.out.println("3. Display Next Ticket");[m
+[31m-            System.out.println("4. Display All Pending Tickets");[m
+[31m-            System.out.println("5. Exit");[m
+[31m-            System.out.print("Enter your choice: ");[m
+[31m-            choice = sc.nextInt();[m
+[31m-            sc.nextLine();[m
+[31m-[m
+[31m-            switch (choice) {[m
+[31m-                case 1:[m
+[31m-                    System.out.print("Enter Ticket ID: ");[m
+[31m-                    id = sc.nextInt();[m
+[31m-                    sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Customer Name: ");[m
+[31m-                    String name = sc.nextLine();[m
+[31m-[m
+[31m-                    System.out.print("Enter Issue Description: ");[m
+[31m-                    String issue = sc.nextLine();[m
+[31m-[m
+[31m-                    tickets.add(new Ticket(id, name, issue));[m
+[31m-                    System.out.println("Ticket added successfully.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 2:[m
+[31m-                    if (tickets.isEmpty()) {[m
+[31m-                        System.out.println("No tickets pending.");[m
+[31m-                    } else {[m
+[31m-                        Ticket t = tickets.poll();[m
+[31m-                        System.out.println("Processing Ticket:");[m
+[31m-                        t.display();[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 3:[m
+[31m-                    if (tickets.isEmpty()) {[m
+[31m-                        System.out.println("No tickets pending.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Next Ticket to Process:");[m
+[31m-                        tickets.peek().display();[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 4:[m
+[31m-                    if (tickets.isEmpty()) {[m
+[31m-                        System.out.println("No tickets pending.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("All Pending Tickets:");[m
+[31m-                        for (Ticket t : tickets) {[m
+[31m-                            t.display();[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 5:[m
+[31m-                    System.out.println("Exiting Ticket Management System.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                default:[m
+[31m-                    System.out.println("Invalid choice. Please try again.");[m
+[31m-            }[m
+[31m-        } while (choice != 5);[m
+[31m-[m
+[31m-        sc.close();[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Song.java b/Assignments Submitted/Java/Assignment -9 HP/Song.java[m
+[1mdeleted file mode 100644[m
+[1mindex 0a5ecab..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Song.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,19 +0,0 @@[m
+[31m-[m
+[31m-package cdac;[m
+[31m-class Song {[m
+[31m-    int songId;[m
+[31m-    String title;[m
+[31m-    String artist;[m
+[31m-[m
+[31m-    Song(int songId, String title, String artist) {[m
+[31m-        this.songId = songId;[m
+[31m-        this.title = title;[m
+[31m-        this.artist = artist;[m
+[31m-    }[m
+[31m-[m
+[31m-    void display() {[m
+[31m-        System.out.println("Song ID: " + songId);[m
+[31m-        System.out.println("Title: " + title);[m
+[31m-        System.out.println("Artist: " + artist);[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Stack_Main.java b/Assignments Submitted/Java/Assignment -9 HP/Stack_Main.java[m
+[1mdeleted file mode 100644[m
+[1mindex 19164ab..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Stack_Main.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,69 +0,0 @@[m
+[31m-package cdac;[m
+[31m-import java.util.Stack;[m
+[31m-import java.util.Scanner;[m
+[31m-[m
+[31m-public class Stack_Main{[m
+[31m-    public static void main(String[] args) {[m
+[31m-        Stack<String> s = new Stack<>();[m
+[31m-        Scanner sc = new Scanner(System.in);[m
+[31m-        int choice;[m
+[31m-        String action;[m
+[31m-[m
+[31m-        do {[m
+[31m-            System.out.println("\n--- Text Editor Undo Menu ---");[m
+[31m-            System.out.println("1. Add Editing Action");[m
+[31m-            System.out.println("2. Undo Last Action");[m
+[31m-            System.out.println("3. Display Most Recent Action");[m
+[31m-            System.out.println("4. Display All Actions");[m
+[31m-            System.out.println("5. Exit");[m
+[31m-            System.out.print("Enter your choice: ");[m
+[31m-            choice = sc.nextInt();[m
+[31m-            sc.nextLine();[m
+[31m-[m
+[31m-            switch (choice) {[m
+[31m-                case 1:[m
+[31m-                    System.out.println("Enter action:");[m
+[31m-                    action = sc.nextLine();[m
+[31m-                    s.push(action);[m
+[31m-                    System.out.println("Action added successfully.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 2:[m
+[31m-                    if (s.isEmpty()) {[m
+[31m-                        System.out.println("No actions available to undo.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Undoing action: " + s.pop());[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 3:[m
+[31m-                    if (s.isEmpty()) {[m
+[31m-                        System.out.println("No actions in history.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Most recent action: " + s.peek());[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 4:[m
+[31m-                    if (s.isEmpty()) {[m
+[31m-                        System.out.println("No actions in history.");[m
+[31m-                    } else {[m
+[31m-                        System.out.println("Editing History (Most Recent First):");[m
+[31m-                        for (int i = s.size() - 1; i >= 0; i--) {[m
+[31m-                            System.out.println(s.get(i));[m
+[31m-                        }[m
+[31m-                    }[m
+[31m-                    break;[m
+[31m-[m
+[31m-                case 5:[m
+[31m-                    System.out.println("Exiting Text Editor.");[m
+[31m-                    break;[m
+[31m-[m
+[31m-                default:[m
+[31m-                    System.out.println("Invalid choice. Please try again.");[m
+[31m-            }[m
+[31m-        } while (choice != 5);[m
+[31m-[m
+[31m-        sc.close();[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment -9 HP/Ticket.java b/Assignments Submitted/Java/Assignment -9 HP/Ticket.java[m
+[1mdeleted file mode 100644[m
+[1mindex d9853c5..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment -9 HP/Ticket.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,18 +0,0 @@[m
+[31m-package cdac;[m
+[31m-class Ticket {[m
+[31m-    int ticketId;[m
+[31m-    String customerName;[m
+[31m-    String issueDescription;[m
+[31m-[m
+[31m-    Ticket(int ticketId, String customerName,String issueDescription) {[m
+[31m-        this.ticketId = ticketId;[m
+[31m-        this.customerName = customerName;[m
+[31m-        this.issueDescription = issueDescription;[m
+[31m-    }[m
+[31m-[m
+[31m-    void display() {[m
+[31m-        System.out.println("Ticket ID: " + ticketId);[m
+[31m-        System.out.println("Customer Name: " + customerName);[m
+[31m-        System.out.println("Issue: " + issueDescription);[m
+[31m-    }[m
+[31m-}[m
+\ No newline at end of file[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_1.java b/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_1.java[m
+[1mdeleted file mode 100644[m
+[1mindex cb2fd81..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_1.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,11 +0,0 @@[m
+[31m-class Crud {[m
+[31m-    public static void main(String[] args) {[m
+[31m-        int a = 10, b = 3;[m
+[31m-[m
+[31m-        System.out.println("Addition = " + (a + b));[m
+[31m-        System.out.println("Subtraction = " + (a - b));[m
+[31m-        System.out.println("Multiplication = " + (a * b));[m
+[31m-        System.out.println("Division = " + (a / b));[m
+[31m-        System.out.println("Remainder = " + (a % b));[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_10.java b/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_10.java[m
+[1mdeleted file mode 100644[m
+[1mindex 0ba704e..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_10.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,10 +0,0 @@[m
+[31m-class Result {[m
+[31m-    public static void main(String[] args) {[m
+[31m-        int marks = 65;[m
+[31m-[m
+[31m-        if (marks >= 40)[m
+[31m-            System.out.println("Pass");[m
+[31m-        else[m
+[31m-            System.out.println("Fail");[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_2.java b/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_2.java[m
+[1mdeleted file mode 100644[m
+[1mindex fc3c73b..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_2.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,10 +0,0 @@[m
+[31m-class Circle {[m
+[31m-    public static void main(String[] args) {[m
+[31m-        double r = 5;[m
+[31m-        double area = 3.14 * r * r;[m
+[31m-        double circumference = 2 * 3.14 * r;[m
+[31m-[m
+[31m-        System.out.println("Area = " + area);[m
+[31m-        System.out.println("Circumference = " + circumference);[m
+[31m-    }[m
+[31m-}[m
+[1mdiff --git a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_3.java b/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_3.java[m
+[1mdeleted file mode 100644[m
+[1mindex 48ff665..0000000[m
+[1m--- a/Assignments Submitted/Java/Assignment-1-HP/25034_HEMANT_Assignment1_java/Question_3.java[m	
+[1m+++ /dev/null[m
+[36m@@ -1,10 +0,0 @@[m
+[31m-class SI{[m
+[31m-    public static void main(String[] args) {[m
+[31m-        double p = 1000, r = 5, t = 2;[m
+[31m-        double si = (p * r * t) / 100;[m
+[31m-        double amount = p + si;[m
+[31m-[m
+[31m-        System.out.println("Simple Interest = " + si);[m
+[31m-        System.out.println("Total Amount = " + amount);[m
+[31m-    }[

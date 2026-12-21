@@ -1,0 +1,14 @@
+package bookManagementSystem;
+
+public class BookMenu
+{
+	public static void displayMenu()
+	{
+		System.out.println("1.Add New  Book  :");
+		System.out.println("2.View All Books :");
+		System.out.println("1.Add Book :");
+		System.out.println("1.Add Book :");
+		System.out.println("1.Add Book :");
+		System.out.println("1.Add Book :");
+	}
+}

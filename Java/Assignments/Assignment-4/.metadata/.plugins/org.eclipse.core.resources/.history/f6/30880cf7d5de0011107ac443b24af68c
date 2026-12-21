@@ -1,0 +1,11 @@
+package eLearningCourseManagement;
+
+public class labPlatformFee extends Course implements CertificateEligible
+{
+
+	public labPlatformFee(int courseId, String courseName, String baseFee) {
+		super(courseId, courseName, baseFee);
+		// TODO Auto-generated constructor stub
+	}
+	
+}

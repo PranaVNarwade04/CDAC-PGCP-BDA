@@ -1,0 +1,9 @@
+package eLearningCourseManagement;
+
+public class CourseMain
+{
+	public static void main(String[] args)
+	{
+		labPlatformFee l1 = new labPlatformFee(101,"Pranav",20000,);
+	}
+}

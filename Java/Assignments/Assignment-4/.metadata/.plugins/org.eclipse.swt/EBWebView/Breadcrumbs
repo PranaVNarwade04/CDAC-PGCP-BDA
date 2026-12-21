@@ -1,0 +1,40 @@
+5:50:26 Microsoft.UnloadController.HasCompletedUnloadProcessing_False
+5:50:26 Microsoft.Shutdown.TabStripModel.CloseAllTabs
+5:50:26 Microsoft.Shutdown.TabStripModel.CloseTabs
+5:50:26 Microsoft.Shutdown.TabStripModel.CloseTabs_EdgeBeforeClosingAllTabs
+5:50:26 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl
+5:50:26 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_TabClosable
+5:50:26 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosingAll
+5:50:26 Microsoft.Shutdown.TabStripModel.CloseWebContentses
+5:50:26 Microsoft.Shutdown.TabStripModel.CloseWebContentses_FastShutdown
+5:50:26 Tab56 RenderProcessGone
+5:50:26 Microsoft.UnloadController.ClearUnloadState
+5:50:26 Microsoft.Shutdown.TabStripModel.RunUnloadListenerBeforeClosing_false
+5:50:26 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosedAll
+5:50:26 Microsoft.Shutdown.TabStripModel.SendDetachWebContentsNotifications
+5:50:26 Microsoft.UnloadController.ClearUnloadState
+5:50:26 Browser56 Close Tab56 at 0
+5:50:26 Microsoft.Shutdown.OnWindowClosing
+5:50:26 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+5:50:26 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+5:50:26 Microsoft.Shutdown.OnWindowClosing_MaybeClearBrowsingDataOnExit
+5:50:26 Microsoft.Shutdown.OnWindowClosing_ClearBrowsingDataOnExitNotInProgress
+5:50:26 Microsoft.Shutdown.OnWindowClosingPostClearBrowsingData_NoBrowsingDataCleared
+5:50:26 Widget Closed: WebView2MinimalFrame
+5:50:26 Microsoft.UnloadController.TabStripEmpty
+5:50:26 Widget Closed: WebView2MinimalFrame
+5:50:26 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+5:50:26 Microsoft.Shutdown.OnWindowClosing
+5:50:26 Microsoft.Shutdown.OnWindowClosing_DeleteScheduled
+5:50:26 Microsoft.Browser_Removed
+5:50:26 Widget Closed: WebView2MinimalFrame
+5:56:32 Tab52 StartNav535 #typed
+5:56:32 Tab52 FinishNav535
+5:56:32 Tab52 PageLoad
+5:56:33 Tab52 StartNav536 #typed
+5:56:33 Tab52 FinishNav536
+5:56:33 Tab52 PageLoad
+5:56:46 Tab52 StartNav537 #typed
+5:56:46 Tab52 FinishNav537
+5:56:46 Tab52 PageLoad
+5:58:24 Microsoft.Shutdown.OnWindowClosing

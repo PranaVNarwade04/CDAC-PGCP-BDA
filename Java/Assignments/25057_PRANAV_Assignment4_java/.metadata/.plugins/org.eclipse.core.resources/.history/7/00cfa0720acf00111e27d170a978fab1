@@ -1,0 +1,8 @@
+package Bank;
+
+public class BankMain
+{
+	BankLogic bl = new BankLogic();
+	AccArr=bl.CreateCustomerArray();
+	BankLogic.displayAcc(AccArr);
+}

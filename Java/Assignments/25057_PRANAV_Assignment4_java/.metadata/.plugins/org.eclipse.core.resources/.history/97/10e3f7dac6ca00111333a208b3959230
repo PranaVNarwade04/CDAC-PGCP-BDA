@@ -1,0 +1,13 @@
+package cdac;
+
+import java.util.Scanner;
+
+public class Student {
+	
+	int stud_id;
+	String name;
+	int marks;
+	
+	
+
+}

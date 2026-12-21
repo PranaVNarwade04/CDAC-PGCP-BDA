@@ -1,0 +1,6 @@
+package gymOOPs;
+
+public interface DiscountApplicable
+{
+
+}

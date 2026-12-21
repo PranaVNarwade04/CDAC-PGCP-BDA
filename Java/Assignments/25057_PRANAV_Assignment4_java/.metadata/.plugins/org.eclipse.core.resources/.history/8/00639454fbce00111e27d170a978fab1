@@ -1,0 +1,12 @@
+package Bank;
+
+public class BankBase
+{
+	int number;
+	String name;
+	int balance;
+	
+	static int accountCount ;
+	static String bankName ;
+
+}

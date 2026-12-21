@@ -1,0 +1,47 @@
+Questions (40 Marks Total)
+
+Question 1: 
+
+Data Inspection, Cleaning & Univariate Statistics (12 Marks)
+Load edutech_courses.csv into a Pandas DataFrame and perform the following:Basic Info (2 Marks): Display 
+(a) shape (rows & columns), 
+(b) column data types, 
+(c) column names, and 
+(d) statistical summary .
+
+Tasks (10 Marks — 1 Mark each):
+
+Count the frequency of each value in Course_Level.
+Display all unique values in Category.
+Standardize Course_Level by replacing 'Beg' with 'Beginner', 'Inter' with 'Intermediate', and 'Adv' with 'Advanced'.
+Find the median Course_Fee of all 'Data Science' courses.
+Find the average Completion_Rate of courses whose Enrollments exceed 400.
+Compute the Interquartile Range ($\text{IQR}$) of Enrollments.
+Find the 40th and 85th percentiles of Completion_Rate.
+Calculate variance, standard deviation, and coefficient of variation ($\text{CV}$) of Enrollments.
+Compute skewness and kurtosis of Completion_Rate and comment on the shape.
+Plot a count/bar chart of Category with proper axis labels and title.
+
+Question 2: Probability Distributions & Skewness Transformation (6 Marks)
+
+a) Generate 600 random values from a normal distribution with Mean $= 75$ and Standard Deviation $= 8$ (set a seed for reproducibility).
+Plot a histogram with KDE curve, compute mean, median, and mode, and comment on the symmetry. (2 Marks)
+b) Transform the generated dataset to introduce strong left skewness (hint: try reversing/reflecting the right-skewed transformation, e.g., $C - X^4$ or $\log(X)$ on heavily right-skewed values).(2 Marks)
+c) Compute mean, median, and mode of the transformed data, plot its histogram, and verify the $\text{Mean} < \text{Median} < \text{Mode}$ relationship. (2 Marks)
+
+Question 3: Missing Values, Covariance, Correlation & Filtering (8 Marks)Using edutech_courses.csv:
+
+a) Identify columns with missing values and impute them using the column's mean (rounded to 2 decimal places). (1.5 Marks)
+b) Compute the covariance between Duration_Hours and Course_Fee. (1.5 Marks)
+c) Compute Pearson's correlation coefficient ($r$) between Enrollments and Completion_Rate, and interpret its direction and strength. (1.5 Marks)
+d) Visualize the relationship between Enrollments and Completion_Rate using a scatter plot (with regression line if desired). (1.5 Marks)
+e) Create a filtered DataFrame containing 'Advanced' courses in 'Data Science' or 'AI & ML' offered via 'Live' delivery mode with Completion_Rate > 80. (2 Marks)
+
+Question 4: Outlier Detection & Removal (5 Marks)
+
+Detect outliers in the Course_Fee column using the IQR method ($Q_1 - 1.5\cdot\text{IQR}$ and $Q_3 + 1.5\cdot\text{IQR}$).
+Display the detected outlier rows, remove them into a new DataFrame, compare the mean and standard deviation of Course_Fee before and after removal, and write a brief conclusion.
+
+Question 5: Conditional Probability & Bayes' Theorem (4 Marks)A course is selected randomly from the 'Data Science' category. Using Bayes' Theorem, calculate the probability that the selected Data Science course is delivered in Live mode, given that it belongs to Tier 1. Print all intermediate probabilities ($P(\text{Live})$, $P(\text{Tier 1} \mid \text{Live})$, $P(\text{Tier 1})$) and the final posterior probability.
+
+Question 6: Hypothesis Testing — One-Sample Right-Tailed Z-Test (5 Marks)An EdTech benchmark claims that the average enrollment for 'Live' delivery courses is at most 450 students. Using the dataset, perform a one-sample right-tailed Z-test at a $\alpha = 0.05$ (5%) significance level to test whether the true mean enrollment for 'Live' courses is significantly greater than 450. Assume the population standard deviation of enrollments is known to be $\sigma = 180$. State $H_0$, $H_1$, $Z_{\text{stat}}$, $Z_{\text{crit}}$ (and/or $p$-value), and your final decision.

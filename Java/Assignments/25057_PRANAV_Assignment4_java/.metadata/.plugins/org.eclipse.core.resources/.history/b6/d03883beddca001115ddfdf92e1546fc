@@ -1,0 +1,35 @@
+package cdac;
+
+import java.util.Scanner;
+
+public class ElectricityBill
+{
+	String name;
+	int houseNo;
+	int bill;
+	
+	
+	void read()
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		name=sc.next();
+		System.out.println("Enter customer name: ");
+		
+		houseNo=sc.nextInt();
+		System.out.println("Enter House no: ");
+		
+		bill= sc.nextInt();
+		System.out.println("Enter Bill: ");
+		
+		sc.close();
+	}
+	
+	void display
+	{
+		System.out.println("Name: "+name);
+		System.out.println("Name: "+houseNo);
+		System.out.println("Name: "+bill);
+	}
+	
+}

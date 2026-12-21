@@ -1,0 +1,6 @@
+package eLearningCourseManagement;
+
+public interface CertificateEligible
+{
+	
+}

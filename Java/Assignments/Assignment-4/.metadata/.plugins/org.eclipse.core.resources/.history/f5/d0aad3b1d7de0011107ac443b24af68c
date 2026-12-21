@@ -1,0 +1,14 @@
+package eLearningCourseManagement;
+
+public class DataScienceCourse implements CertificateEligible
+{
+	double cloudComputeFee;
+
+	public DataScienceCourse(double cloudComputeFee) {
+		super();
+		this.cloudComputeFee = cloudComputeFee;
+	}
+	
+	
+	
+}

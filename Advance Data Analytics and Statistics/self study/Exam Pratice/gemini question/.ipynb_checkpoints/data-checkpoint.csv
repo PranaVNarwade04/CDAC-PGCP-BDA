@@ -1,0 +1,26 @@
+Course_ID,Duration_Hours,Course_Level,Category,Course_Fee,Platform_Tier,Delivery_Mode,Enrollments,Completion_Rate
+CS101,12.5,Beg,Data Science,2499,Tier 1,Live,420,78.5
+CS102,8.0,Beginner,Programming,1499,Tier 2,Recorded,310,64.0
+CS103,24.0,Adv,AI & ML,4999,Tier 1,Live,580,82.0
+CS104,,Intermediate,Data Science,2999,Tier 2,Live,290,71.5
+CS105,15.0,Beginner,Cloud,1999,Tier 3,Recorded,195,58.0
+CS106,30.0,Advanced,AI & ML,5499,Tier 1,Live,640,85.0
+CS107,10.5,Beg,Programming,1299,Tier 3,Recorded,160,55.0
+CS108,18.0,Inter,Data Science,3499,Tier 1,Live,475,80.0
+CS109,22.0,Advanced,Cloud,4499,Tier 2,Recorded,350,69.0
+CS110,,Beginner,Data Science,1799,Tier 3,Recorded,210,61.0
+CS111,14.0,Intermediate,Programming,2199,Tier 2,Live,330,73.0
+CS112,28.0,Adv,AI & ML,5999,Tier 1,Live,690,88.0
+CS113,9.5,Beg,Cloud,1599,Tier 3,Recorded,180,59.5
+CS114,16.5,Intermediate,Data Science,3199,Tier 1,Live,510,79.0
+CS115,20.0,Advanced,Data Science,3999,Tier 2,Live,390,74.5
+CS116,11.0,Beginner,Programming,1399,Tier 3,Recorded,175,56.5
+CS117,25.0,Advanced,AI & ML,12500,Tier 1,Live,850,91.0
+CS118,13.5,Inter,Cloud,2599,Tier 2,Recorded,275,67.0
+CS119,19.0,Intermediate,Data Science,3699,Tier 1,Live,495,81.0
+CS120,26.0,Advanced,Cloud,14000,Tier 1,Live,910,92.5
+CS121,7.5,Beginner,Programming,1199,Tier 3,Recorded,140,52.0
+CS122,17.0,Intermediate,AI & ML,3799,Tier 2,Live,410,76.0
+CS123,21.5,Adv,Data Science,4299,Tier 2,Recorded,365,70.5
+CS124,14.5,Beginner,Data Science,2299,Tier 1,Live,445,77.0
+CS125,23.0,Advanced,Programming,4799,Tier 3,Recorded,260,65.0

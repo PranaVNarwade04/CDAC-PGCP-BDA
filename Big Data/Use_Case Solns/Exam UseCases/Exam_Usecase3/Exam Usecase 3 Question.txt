@@ -1,0 +1,30 @@
+Exam Usecase 3
+
+HBase Use Case: Customer 360 / Customer Profile
+Business problem
+A telecom company has millions of customers. It needs very fast lookup of a customer's:
+Customer ID
+Name
+City
+Mobile number
+Plan
+Status
+Data usage
+HBase is suitable because customer information can be retrieved quickly using a Customer ID as the row key.
+Flow
+Application
+    |
+    | Customer ID
+    v
++----------------------+
+|        HBase         |
+|                      |
+| customer_profiles    |
+|                      |
+| RowKey = CUST1001    |
+| RowKey = CUST1002    |
+| RowKey = CUST1003    |
++----------------------+
+    |
+    v
+Fast customer lookup

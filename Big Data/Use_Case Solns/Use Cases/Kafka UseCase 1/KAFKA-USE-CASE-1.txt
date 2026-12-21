@@ -1,0 +1,666 @@
+The latest Spark 4.x or Kafka 4.x for this exercise. Spark 4.x requires newer Java, and Kafka 4.x has removed Java 8 support. 
+Kafka 3.9.x still supports Java 8, while Spark 3.5.x is the safer choice for your existing environment. 
+
+
+//Java 8
+   |
+   +---- Hadoop 3.3.6
+   |
+   +---- HBase 2.5.8
+   |
+   +---- Spark 3.5.8
+   |
+   +---- Kafka 3.9.2
+   |
+   +---- PySpark Structured Streaming
+
+
+Java     : 1.8.0_504
+Python   : 3.12.3
+pip      : 24.0
+OS       : Ubuntu 24.04 / WSL
+
+
+
+//////////
+//Real-Time Sales Monitoring
+Kafka + Spark Structured Streaming
+
+
+1. Problem Statement
+
+An online shopping company receives customer orders continuously.
+
+//Each order contains:
+
+Order ID
+Product category
+City
+Order amount
+Event time
+
+The company wants to monitor sales in real time.
+
+//Build a streaming application that:
+
+Generates fake order events using Python.
+Sends the events to a Kafka topic named orders.
+Reads the Kafka events using Spark Structured Streaming.
+Converts the JSON data into structured columns.
+Groups orders by product category and 1-minute time window.
+Calculates:
+Total revenue
+Number of orders
+Displays the result continuously on the console
+
+//Architecture
+
+Python Producer
+       |
+       | JSON orders
+       ↓
+Kafka
+orders topic
+       |
+       ↓
+Spark Structured Streaming
+       |
+       | Parse JSON
+       ↓
+1-minute window
+       |
+       ↓
+Category-wise aggregation
+       |
+       ↓
+Revenue + Order Count
+       |
+       ↓
+Console
+
+
+//2. What Are We Building?
+
+//Suppose the producer sends:
+
+{"order_id":101,"category":"Electronics","city":"Bengaluru","amount":2499.0,"event_time":"2026-10-04 10:15:30"}
+
+//Another event:
+
+{"order_id":102,"category":"Electronics","city":"Mumbai","amount":3500.0,"event_time":"2026-10-04 10:15:40"}
+
+//Another:
+
+{"order_id":103,"category":"Grocery","city":"Delhi","amount":500.0,"event_time":"2026-10-04 10:15:45"}
+
+//Spark calculates:
+
+10:15:00 → 10:16:00
+
+Electronics
+Revenue = 5999
+Orders  = 2
+
+Grocery
+Revenue = 500
+Orders  = 1
+
+//3. New Terminologies
+
+| Term                           | Simple definition                                                             
+
+| Real-time/Streaming        | Processing data continuously as it arrives.                                   
+
+| Event                      | One incoming record, such as one order.                                       
+
+| Producer                   | Program that sends data to Kafka.                                             
+
+| Consumer                   | Program that reads data from Kafka.                                           
+
+| Kafka                      | System that receives and stores continuously      				arriving events.                 |
+| Topic                     | Named channel where Kafka stores related events.                              
+
+| Broker                     | Kafka server that stores and serves messages.                                 
+
+| Partition                  | A subdivision of a Kafka topic.                                               
+
+| KRaft                      | Kafka's built-in metadata management mode; it 				removes the need for ZooKeeper. 
+
+| Spark Structured Streaming | Spark framework for processing continuously arriving data.                    
+
+| JSON                       | Text format used to represent each order.                                     
+
+| Schema                     | Definition of the columns and their data types.                               
+
+| Window                     | Time period used to group streaming records.                                  
+
+| Watermark                  | Mechanism used by Spark to handle late-arriving 				events.                       
+
+| Aggregation                | Calculation over multiple records, such as SUM 					or COUNT.                      
+
+| Revenue                    | Total of the order amounts.                                                   
+
+| Checkpoint                 | Information Spark uses to maintain streaming 				progress/state.    
+
+
+4. java -version
+javac -version       
+echo $JAVA_HOME
+
+//You should have:
+
+/usr/lib/jvm/java-8-openjdk-amd64     
+
+5. Check Python
+python3 --version
+pip3 --version
+
+6. Install Required Python Packages
+Create a separate environment for this Spark lab.
+
+cd ~
+
+//Create:
+
+python3 -m venv sparkenv
+
+//Activate:
+
+source ~/sparkenv/bin/activate
+
+//Your prompt should look like:
+
+(sparkenv) sari@DESKTOP-CQEJB26:~$
+
+//Upgrade pip:
+
+pip install --upgrade pip
+
+//Install PySpark:
+
+pip install pyspark==3.5.1
+
+//Install Kafka Python client:
+
+pip install kafka-python-ng
+
+//Check:
+
+pyspark --version
+
+//Expected:
+
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    ...
+Version 3.5.1
+
+
+7. Install Kafka
+
+We will use Kafka 3.7.0.
+
+Kafka 3.7 officially supports Java 8, Java 11 and Java 17.
+
+//Go home:
+
+cd ~
+
+//Download:
+
+wget https://archive.apache.org/dist/kafka/3.7.0/kafka_2.13-3.7.0.tgz
+
+//Extract:
+
+tar -xzf kafka_2.13-3.7.0.tgz
+
+//Check:
+
+ls ~/kafka_2.13-3.7.0
+
+//Expected:
+
+bin
+config
+libs
+licenses
+NOTICE
+README
+
+8. Create the Project
+
+//Create our project folder:
+
+mkdir -p ~/spark-kafka-demo
+
+//Go inside:
+
+cd ~/spark-kafka-demo
+
+//Check:
+
+pwd
+
+//Expected:
+
+/home/sari/spark-kafka-demo
+
+Eventually our project will look like:
+
+spark-kafka-demo/
+│
+├── producer.py
+└── consumer.py
+
+9. We Need 4 Terminals
+
+This is very important.
+
+//Open four WSL terminals.
+
+Terminal 1 → Kafka Server
+
+Terminal 2 → Kafka Topic / commands
+
+Terminal 3 → Spark Streaming Consumer
+
+Terminal 4 → Python Producer
+
+Do not close the terminals while the lab is running.
+
+
+10. TERMINAL 1 — Start Kafka
+
+//Open Terminal 1.
+
+//Set Java 8:
+
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export PATH=$JAVA_HOME/bin:$PATH
+
+//Check:
+
+java -version
+
+//Expected:
+
+openjdk version "1.8.0_504"
+
+//Go to Kafka:
+
+cd ~/kafka_2.13-3.7.0
+
+//
+KAFKA_CLUSTER_ID="$(bin/kafka-storage.sh random-uuid)"
+bin/kafka-storage.sh format -t $KAFKA_CLUSTER_ID -c config/kraft/server.properties
+
+//You should see something like:
+
+Formatting /tmp/kraft-combined-logs with metadata.version 3.7-IV4.
+
+//Start Kafka again:
+bin/kafka-server-start.sh config/kraft/server.properties
+
+//You will see many log messages.
+
+Do not worry about the logs.
+
+Keep this terminal running.
+
+11. Terminal 2 — Create Kafka Topic
+
+Open Terminal 2.
+
+//Set Java 8:
+
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export PATH=$JAVA_HOME/bin:$PATH
+
+//Go to Kafka:
+
+cd ~/kafka_2.13-3.7.0
+
+//Create topic:
+
+bin/kafka-topics.sh --create --topic orders --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+
+//Expected:
+
+Created topic orders.
+
+//Verify:
+
+bin/kafka-topics.sh --list --bootstrap-server localhost:9092
+
+//Expected:
+
+orders
+
+//Now describe it:
+
+bin/kafka-topics.sh --describe --topic orders --bootstrap-server localhost:9092
+
+//You should see information similar to:
+
+Topic: orders
+PartitionCount: 1
+ReplicationFactor: 1
+
+'''What Is a Kafka Topic?
+
+Think of a topic like a named pipe/channel.
+
+//Our topic is: orders
+
+Producer:
+
+Python
+   ↓
+orders
+
+Consumer:
+
+orders
+   ↓
+Spark '''
+
+12. TERMINAL 3 — Prepare Spark
+
+Open Terminal 3.
+
+//Set Java 8:
+
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export PATH=$JAVA_HOME/bin:$PATH
+
+//Activate Python environment:
+
+source ~/sparkenv/bin/activate
+
+//Go to project:
+
+cd ~/spark-kafka-demo
+
+//Create Producer
+
+The producer generates our fake dataset continuously.
+//What is the producer?
+
+The producer is a Python program that continuously creates fake orders and sends them to Kafka.
+
+//Run: nano producer.py
+
+import json
+import random
+import time
+from datetime import datetime
+from kafka import KafkaProducer
+
+producer = KafkaProducer(
+    bootstrap_servers="localhost:9092",
+    value_serializer=lambda v: json.dumps(v).encode("utf-8")
+)
+
+categories = {
+    "Electronics": (500, 5000),
+    "Clothing": (200, 2000),
+    "Grocery": (50, 800),
+    "Books": (100, 1000)
+}
+
+cities = [
+    "Bengaluru",
+    "Mumbai",
+    "Delhi",
+    "Chennai",
+    "Hyderabad"
+]
+
+order_id = 1
+
+while True:
+
+    category = random.choice(list(categories.keys()))
+
+    low, high = categories[category]
+
+    event = {
+        "order_id": order_id,
+        "category": category,
+        "city": random.choice(cities),
+        "amount": round(random.uniform(low, high), 2),
+        "event_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    }
+
+    producer.send("orders", event)
+
+    print("Sent:", event)
+
+    order_id += 1
+
+    time.sleep(0.5)
+
+//Create Spark Consumer
+cd ~/spark-kafka-demo
+
+//nano consumer.py
+
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import (
+    from_json,
+    col,
+    window,
+    sum as _sum,
+    count,
+    to_timestamp
+)
+
+from pyspark.sql.types import (
+    StructType,
+    StructField,
+    IntegerType,
+    StringType,
+    DoubleType
+)
+
+
+# Create Spark session
+spark = (
+    SparkSession.builder
+    .appName("OrdersStreaming")
+    .getOrCreate()
+)
+
+spark.sparkContext.setLogLevel("WARN")
+
+
+# Define JSON schema
+schema = StructType([
+    StructField("order_id", IntegerType()),
+    StructField("category", StringType()),
+    StructField("city", StringType()),
+    StructField("amount", DoubleType()),
+    StructField("event_time", StringType())
+])
+
+
+# Read data continuously from Kafka
+raw = (
+    spark.readStream
+    .format("kafka")
+    .option("kafka.bootstrap.servers", "localhost:9092")
+    .option("subscribe", "orders")
+    .option("startingOffsets", "latest")
+    .load()
+)
+
+
+# Convert Kafka value from binary to JSON string
+orders = (
+    raw
+    .select(
+        from_json(
+            col("value").cast("string"),
+            schema
+        ).alias("data")
+    )
+    .select("data.*")
+    .withColumn(
+        "event_time",
+        to_timestamp("event_time")
+    )
+)
+
+
+# One-minute category-wise aggregation
+result = (
+    orders
+    .withWatermark("event_time", "2 minutes")
+    .groupBy(
+        window("event_time", "1 minute"),
+        "category"
+    )
+    .agg(
+        _sum("amount").alias("revenue"),
+        count("*").alias("orders")
+    )
+)
+
+
+# Display continuously on console
+query = (
+    result
+    .writeStream
+    .outputMode("update")
+    .format("console")
+    .option("truncate", "false")
+    .trigger(processingTime="10 seconds")
+    .start()
+)
+
+
+query.awaitTermination()
+
+//////
+//start spark
+
+spark-submit \
+--packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
+consumer.py
+
+//Now Start Producer
+Go to Terminal 4.
+
+source ~/sparkenv/bin/activate
+
+python producer.py
+
+//Complete Data Flow
+
+You now have:
+
+Terminal 4
+Python Producer
+       |
+       ↓
+Kafka
+orders topic
+       |
+       ↓
+Terminal 3
+Spark Structured Streaming
+       |
+       ↓
+Parse JSON
+       |
+       ↓
+Convert event_time
+       |
+       ↓
+1-minute window
+       |
+       ↓
+Group by category
+       |
+       ↓
+SUM(amount)
+COUNT(*)
+       |
+       ↓
+Console
+
+
+34. Expected Producer Output
+
+Terminal 4:
+
+Sent: {'order_id': 1, 'category': 'Electronics',
+       'city': 'Bengaluru',
+       'amount': 2499.75,
+       'event_time': '2026-10-04 13:15:05'}
+
+Sent: {'order_id': 2, 'category': 'Grocery',
+       'city': 'Delhi',
+       'amount': 450.25,
+       'event_time': '2026-10-04 13:15:06'}
+
+Sent: {'order_id': 3, 'category': 'Electronics',
+       'city': 'Mumbai',
+       'amount': 3500.00,
+       'event_time': '2026-10-04 13:15:07'}
+
+Your actual values will be different.
+
+35. Expected Spark Output
+
+Terminal 3 will show something similar to:
+
+Batch: 5
+
+|window                                    |category   |revenue  |orders|
+
+|{2026-10-04 13:15:00, 2026-10-04 13:16:00}|Electronics|5999.75  |2     |
+|{2026-10-04 13:15:00, 2026-10-04 13:16:00}|Grocery    |450.25   |1     |
+
+
+Then later:
+
+Batch: 6
+|window                                    |category   |revenue  |orders|
+
+|{2026-10-04 13:16:00, 2026-10-04 13:17:00}|Electronics|12450.80 |5     |
+|{2026-10-04 13:16:00, 2026-10-04 13:17:00}|Clothing   |5230.40  |4     |
+|{2026-10-04 13:16:00, 2026-10-04 13:17:00}|Grocery    |2180.25  |6     |
+|{2026-10-04 13:16:00, 2026-10-04 13:17:00}|Books      |1425.50  |3     |
+
+The exact numbers will not be the same because the producer generates random orders.
+
+
+
+38. Check Kafka Data Manually
+
+You can verify Kafka independently.
+
+Open another terminal:
+
+cd ~/kafka_2.13-3.7.0
+
+Run:
+
+bin/kafka-console-consumer.sh \
+--topic orders \
+--bootstrap-server localhost:9092 \
+--from-beginning
+
+You should see:
+
+{"order_id":1,"category":"Electronics","city":"Bengaluru","amount":2499.75,"event_time":"2026-10-04 13:15:05"}
+
+This proves Kafka is receiving messages.
+
+Press:
+
+Ctrl+C
+
+to stop this test consumer.

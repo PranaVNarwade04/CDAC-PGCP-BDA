@@ -1,0 +1,12 @@
+package eLearningCourseManagement;
+
+public class Course
+{
+	int courseId;
+	String courseName;
+	String baseFee;
+	
+	static int totalCourses=0;
+	
+	
+}

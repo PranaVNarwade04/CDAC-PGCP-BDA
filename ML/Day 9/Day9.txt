@@ -1,0 +1,252 @@
+
+
+                  ML Model
+                      |
+              ------------------
+             |                  |
+           Math Model          Prob Model
+                                |
+                               NB
+                               LDA
+                               QDA
+
+
+Prob - can be between 0 to 1
+     - prob = 0  (Bad)
+     - prob = 1  (Good)
+
+Ex1:- Tossing a coin
+       P(Head) = 1/2
+       P(Tail) = 1/2
+
+Ex2:- Throw a dice
+       P(1)   =  1/6
+
+Ex3:- I a pick a card from a card deck
+      Prob( Spade) =   13/52
+      
+             
+
+
+
+Types of data:-
+===============
+>> Structured data       -  csv, excel file
+>> Semi-structured data  -  text
+>> Un-structured data    -  image, audio, video
+
+
+
+NB:-
+=====
+>> Text classifer 
+
+CORPUS built by the library
+positive_comment_dict = ["good", "great", "awesome", "went well", "amazing" ]
+negative_dict         = ["bad", "worst", "poor", "evil", "ugly", "aweful","difficult"] 
+neutral_dict          = ["moderate", "somewhat", "ok"]
+
+input = "this good module was very difficult later worst then poor ok"
+
+prob(postive words) = p(0.15)   =   1/document
+prob(neutral words) = p(0.10)   =   1/document
+prob(negtive words) = p(0.75)   =   3/document
+
+            |
+        Sigmoid Activation function
+            |
+         class = "Negative"    
+
+
+
+
+FAQs:-
+=======
+1) pre-processing steps for structured 
+2) pre-processing steps for text data  - convert to lower case 
+                                         tokenization
+                                         remove the stop words
+                                         stemming & lemation
+                                         word2vec
+3) pre-processing steps for image data
+
+Types of NB:-
+=============
+Gaussian    – feature follow normal distribution
+Multinomial – text based classification
+Bernoulli   – Binomial
+
+
+
+Steps followed in Naive Bayes classifier:-
+===========================================
+
+1) load the data 
+
+2) pre-processing   = convert the data into lowercase
+                    = tokenization
+                    = remove stop words 
+                    = word2vec ( similar to word embedding in LLMs)
+
+3) feature engg
+
+4) build the model
+
+5) train the model
+
+6) test the model
+
+7) eval the model
+
+
+Try this :-
+============
+from textblob.classifiers import NaiveBayesClassifier
+
+train_data = [
+    ("I love this sandwich.", "pos"),
+    ("This is an amazing place!", "pos"),
+    ("I do not like this restaurant", "neg"),
+    ("My boss is horrible.", "neg")
+]
+
+cl = NaiveBayesClassifier(train_data)
+
+# 1. Display the full training corpus
+print("Training Corpus:")
+for text, label in cl.train_set:
+    print(f"[{label}] {text}")
+
+# 2. Display unique vocabulary words extracted from the corpus
+print("\nVocabulary Set:", cl._word_set)
+
+# 3. Display class labels
+print("\nLabels:", cl.labels())
+
+# 4. Trigger training/classification and view extracted feature sets
+cl.classify("Great food!")
+print("\nExtracted Features (first item):", cl.train_features[0])
+
+
+
+Try this:-
+===========
+from textblob.classifiers import NaiveBayesClassifier
+
+
+train = [('I love this sandwich.', 'pos'), 
+         ('this is an amazing place!', 'pos'),
+         ('I feel very good about these beers.', 'pos'),
+         ('this is my best work.', 'pos'),
+         ("what an awesome view", 'pos'),
+         ('I do not like this restaurant','neg'),
+         ('I am tired of this stuff.', 'neg'),
+         ("I can't deal with this", 'neg'),
+         ('he is my sworn enemy!', 'neg'),
+         ('my boss is horrible.', 'neg')]
+
+cl = NaiveBayesClassifier(train)
+print(cl.classify("This is an amazing library!"))
+print(cl.classify("I can't do this!"))
+
+from textblob.classifiers import NaiveBayesClassifier
+train = [('Air India did a poor job of queue management both times.','staff service'),
+         ("The 'cleaning' by flight attendants involved regularly spraying air freshener in the lavatories.", 'staff'),
+         ('The food tasted decent.','food'),
+         ('Flew Air India direct from New York to Delhi round trip.', 'route'),
+         ('Colombo to Moscow via Delhi.','route'),
+         ('Flew Birmingham to Delhi with Air India.','route'), 
+         ('Without toilet, food or anything!', 'food'),
+         ('Cabin crew announcements included a sincere apology for the delay.','cabin flown')]
+
+cl = NaiveBayesClassifier(train)
+tests = ['Food is good.']
+for c in tests:
+  print(cl.classify(c))
+
+
+
+===============================================================================
+Lab1:-
+=======
+Analyze the data & KNN Classifiers for the data set 
+dataset file = KNNAlgorithmDataset.csv
+
+
+Lab2:-
+======
+Build a LDA for = dataset = LDA.csv
+Build a QDA for = dataset = iris.csv
+
+
+Lab3:-
+======
+K-Means & visualize it
+dataset = bankmarketing.csv
+
+
+Lab4:-
+======
+HClustering & Denodogram
+dataset = bankmarketing.csv
+
+
+Lab5:-
+======
+PCA with Model building
+Apply PCA = newhousing.csv & build a model 
+
+
+Lab6:-
+======
+Plot a graph without tSNE
+Plot a graph with tSNE 
+compare the differences 
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import load_iris
+from sklearn.manifold import TSNE
+from sklearn.preprocessing import StandardScaler
+
+# 1. Load a sample tabular dataset (4 numerical columns, 1 target column)
+iris = load_iris()
+X = iris.data  # Tabular features: sepal length, sepal width, petal length, petal width
+y = iris.target  # Target labels (flower species)
+
+# 2. Scale the features (Mandatory for distance-based algorithms)
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 3. Initialize and fit t-SNE
+# perplexity: balances local vs global aspects of your data (usually 5 to 50)
+tsne = TSNE(n_components=2, perplexity=30, random_state=42, n_iter=1000)
+X_tsne = tsne.fit_transform(X_scaled)
+
+# 4. Plot the 2D projection
+plt.figure(figsize=(8, 6))
+sns.scatterplot(
+    x=X_tsne[:, 0],
+    y=X_tsne[:, 1],
+    hue=iris.target_names[y],
+    palette="viridis",
+    s=70,
+)
+
+plt.title("t-SNE Projection of Iris Tabular Data", fontsize=14)
+plt.xlabel("t-SNE Dimension 1")
+plt.ylabel("t-SNE Dimension 2")
+plt.legend(title="Species")
+plt.show()
+
+
+
+
+Lab7:-
+======
+Kmeans-> classification 
+dataset = bankmarketing.csv & classify them
+
+
+
+

@@ -1,0 +1,16 @@
+package gymOOPs;
+
+public class GymMain {
+    public static void main(String[] args) {
+        StandardMembership s1 = new StandardMembership(101,"Pranav",5,1000);
+        StandardMembership s2 = new StandardMembership(102,"Vivek",7,1200);
+        
+        PremiumMembership p1 = new PremiumMembership(103,"Arnav",1,1300,1000);
+        PremiumMembership p2 = new PremiumMembership(104,"Anish",10,1500,500);
+        
+        s1.displayCommanDetails();
+        s2.displayCommanDetails();
+        p1.displayCommanDetails();
+        p2.displayCommanDetails();
+    }
+}

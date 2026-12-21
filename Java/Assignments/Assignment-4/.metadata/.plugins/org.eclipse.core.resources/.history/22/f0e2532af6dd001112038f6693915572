@@ -1,0 +1,10 @@
+package laptopArrayFileHandling;
+import java.util.*;
+
+public class LaptopMain
+{
+	public static void main(String[] args)
+	{
+		ArrayList <Laptop> arr=createArray();
+	}
+}

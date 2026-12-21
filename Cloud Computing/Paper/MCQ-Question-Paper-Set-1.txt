@@ -1,0 +1,146 @@
+QUESTIONS
+
+1. According to the NIST cloud computing definition, which essential characteristic enables computing capabilities to be dynamically pooled and assigned to multiple consumers using a multi-tenant model without consumers needing to know the physical location of the hardware?
+   A) Rapid Elasticity
+   B) Resource Pooling
+   C) Broad Network Access
+   D) Measured Service
+
+2. How does the economic model of cloud computing primarily differ from traditional on-premises IT infrastructure?
+   A) It replaces heavy upfront Capital Expenditure (CapEx) with flexible Operational Expenditure (OpEx).
+   B) It requires purchasing server hardware upfront but eliminates electricity bills.
+   C) It eliminates software development costs entirely.
+   D) It shifts ongoing operational expenditure into permanent capital assets.
+
+3. In public cloud terminology (such as AWS and Azure), what is an "Availability Zone" (AZ)?
+   A) A single rack of servers located inside any third-party data center.
+   B) An entire continent containing multiple cloud regions.
+   C) One or more discrete physical data centers with independent power, networking, and cooling within a Region.
+   D) An edge cache server dedicated solely to static image delivery.
+
+4. In which Cloud Service Delivery Model is the customer responsible for managing the Operating System, runtime environments, middleware, and applications, while the provider manages physical hardware, virtualization, and networking?
+   A) Software as a Service (SaaS)
+   B) Platform as a Service (PaaS)
+   C) Infrastructure as a Service (IaaS)
+   D) Function as a Service (FaaS)
+
+5. Which of the following is a key distinguishing characteristic of Software as a Service (SaaS) compared to traditional packaged software?
+   A) It requires complex manual installation of binary files on every local workstation.
+   B) Updates, security patches, and maintenance are handled centrally by the vendor with zero client-side patching.
+   C) Customers must buy perpetual upfront lifetime software licenses.
+   D) The software operates completely offline without network connectivity.
+
+6. What is the fundamental architectural difference between a Type-1 (Bare-Metal) hypervisor and a Type-2 (Hosted) hypervisor?
+   A) Type-1 hypervisors only support Windows guest operating systems.
+   B) Type-1 hypervisors run directly on the physical server hardware without an underlying host OS.
+   C) Type-2 hypervisors run directly on bare metal and achieve higher I/O performance.
+   D) Type-2 hypervisors do not require any CPU hardware virtualization extensions.
+
+7. An enterprise organization hosts its baseline transactional databases on private on-premises infrastructure, but automatically bursts web traffic into AWS during peak marketing sales. Which cloud deployment model does this represent?
+   A) Public Cloud
+   B) Community Cloud
+   C) Hybrid Cloud
+   D) Private Cloud
+
+8. Which web service communication technology uses HTTP/2 exclusively and formats its payload as binary Protocol Buffers (Protobuf) for high-performance microservice communication?
+   A) SOAP
+   B) REST
+   C) XML-RPC
+   D) gRPC
+
+9. What is the primary operational mechanism of "Horizontal Scaling" (Scale-Out) in a cloud architecture?
+   A) Replacing a 4-core virtual server with a single 64-core virtual server.
+   B) Adding more identical compute instances in parallel behind a load balancer.
+   C) Increasing the RAM and storage allocation of an existing running database instance.
+   D) Upgrading the physical CPU clock frequency on the host hypervisor.
+
+10. A mission-critical cloud application provides an uptime SLA of 99.99% ("Four Nines"). What is the maximum allowable unscheduled downtime per year under this agreement?
+   A) Approximately 8.77 hours
+   B) Approximately 52.60 minutes
+   C) Approximately 5.26 minutes
+   D) Approximately 3.65 days
+
+11. In a secure cloud Multi-Tier architecture, in which subnet should backend relational databases (such as Amazon RDS or MySQL) be deployed?
+   A) In the Public Subnet alongside the Internet Gateway.
+   B) In the Demilitarized Zone (DMZ) with direct public IPv4 allocation.
+   C) In an isolated Private Subnet with no direct inbound internet routes.
+   D) In an Edge Location Point of Presence.
+
+12. Under the Cloud Shared Responsibility Model, which of the following is the exclusive responsibility of the Cloud Service Provider (e.g., AWS or Azure)?
+   A) Physical security, power, and facilities management of data centers.
+   B) Configuring IAM user access permissions and password policies.
+   C) Encrypting sensitive customer database tables.
+   D) Installing operating system security patches on Amazon EC2 instances.
+
+13. Which AWS EC2 purchasing option provides discounts of up to 90% on spare, unused AWS compute capacity, but can be reclaimed by AWS with a 2-minute interruption notice?
+   A) Reserved Instances
+   B) On-Demand Instances
+   C) Spot Instances
+   D) Dedicated Hosts
+
+14. What is the fundamental architectural difference between Amazon EBS (Elastic Block Store) and Amazon S3 (Simple Storage Service)?
+   A) EBS stores objects via HTTP REST APIs, while S3 attaches raw formatted block disks to virtual machines.
+   B) EBS is block storage mounted directly to an OS as a virtual hard drive, while S3 is object storage accessed via HTTP APIs.
+   C) EBS is purely serverless, while S3 requires managing virtual machine disks.
+   D) EBS offers 11 9s of durability across multiple regions, while S3 is confined to a single availability zone.
+
+15. Which AWS management and governance service records every API call, console login, and resource modification across your account for compliance and security auditing?
+   A) Amazon CloudWatch
+   B) AWS CloudTrail
+   C) AWS Systems Manager
+   D) Amazon Route 53
+
+16. In Microsoft Azure's resource hierarchy, what is a "Resource Group"?
+   A) A physical building housing Azure data center racks.
+   B) A logical container that holds related Azure resources sharing the same lifecycle.
+   C) A billing subscription unit used to separate corporate credit cards.
+   D) An Active Directory security group for assigning employee emails.
+
+17. In Git's internal architecture, which area represents the intermediate staging buffer where prepared snapshots are gathered before being permanently committed?
+   A) Working Directory
+   B) Remote Repository
+   C) Staging Area (Index)
+   D) Stash Storage
+
+18. Which Git command is used to inspect unstaged file modifications between the Working Directory and the Staging Area?
+   A) git diff
+   B) git diff --staged
+   C) git log -p
+   D) git status -s
+
+19. What occurs when Git performs a "Fast-Forward" merge?
+   A) A new merge commit is generated with two parent commit hashes.
+   B) The target branch pointer simply moves forward to the tip commit of the incoming feature branch without creating a new merge commit.
+   C) Git automatically resolves all overlapping file conflict markers.
+   D) Git creates a temporary detached HEAD state.
+
+20. Which underlying Linux kernel primitive does the Docker Engine utilize to restrict the maximum amount of CPU, memory, and I/O bandwidth a container process can consume?
+   A) Linux Namespaces
+   B) Control Groups (cgroups)
+   C) Chroot jail
+   D) Systemd service unit
+
+--------------------------------------------------------------------------------
+
+ANSWER KEYS
+
+1 --> B
+2 --> A
+3 --> C
+4 --> C
+5 --> B
+6 --> B
+7 --> C
+8 --> D
+9 --> B
+10 --> B
+11 --> C
+12 --> A
+13 --> C
+14 --> B
+15 --> B
+16 --> B
+17 --> C
+18 --> A
+19 --> B
+20 --> B

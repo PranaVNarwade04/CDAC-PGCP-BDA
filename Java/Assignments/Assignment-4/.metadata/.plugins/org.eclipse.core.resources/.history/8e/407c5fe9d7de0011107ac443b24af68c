@@ -1,0 +1,38 @@
+package eLearningCourseManagement;
+
+public class DataScienceCourse implements CertificateEligible
+{
+	double cloudComputeFee;
+
+	public DataScienceCourse(double cloudComputeFee)
+	{
+		this.cloudComputeFee = cloudComputeFee;
+	}
+	
+//----------------------------------------------------------------------------------------------------	
+
+	@Override
+	public String issueCertificate()
+	{
+		
+		return null;
+	}
+	
+//----------------------------------------------------------------------------------------------------	
+}
+
+/*
+4. Create Derived Class: DataScienceCourse (4 Marks)
+
+Inherits Course and Implements CertificateEligible.
+
+Additional Variable: cloudComputeFee (double).
+
+Constructor: Parameterized constructor using super().
+
+Overridden Methods:
+
+calculateTotalFee(): Returns baseFee + cloudComputeFee plus an additional 18% tax on that sum.
+
+issueCertificate(): Returns the string: "Advanced Certificate awarded for Data Science."
+*/

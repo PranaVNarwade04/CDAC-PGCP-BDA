@@ -1,0 +1,6 @@
+package eLearningCourseManagement;
+
+public class labPlatformFee extends Course implements 
+{
+	
+}

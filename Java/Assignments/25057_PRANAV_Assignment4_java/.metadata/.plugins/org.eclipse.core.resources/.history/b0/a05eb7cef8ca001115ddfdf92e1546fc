@@ -1,0 +1,17 @@
+package cdac;
+
+import java.util.Scanner;
+
+public class ShoppingBill
+{
+	int ID;
+	String name;
+	int purchase_amount;
+	
+	public static void line()
+	{
+		System.out.println("---------------------------------------------------------------------------------------");
+	}
+	
+	
+}

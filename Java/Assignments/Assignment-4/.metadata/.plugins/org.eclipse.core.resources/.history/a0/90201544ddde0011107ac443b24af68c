@@ -1,0 +1,11 @@
+package employeeAllocationJDBC;
+import java.util.*;
+import java.sql.*;q
+
+public class EmployeeMain
+{
+	public static void main(String[] args)
+	{
+		
+	}
+}

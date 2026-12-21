@@ -1,0 +1,57 @@
+# Practical Lab Mock Exam — Advanced Analytics Using Statistics
+**Time Allowed:** 2 Hours | **Maximum Marks:** 40 | **Dataset:** `quickbite_orders.csv`
+
+---
+
+### Question 1: Data Inspection, Cleaning & Univariate Statistics (12 Marks)
+Load `quickbite_orders.csv` into a Pandas DataFrame and perform the following:
+
+**Basic Information (2 Marks):**
+- (a) Display the number of rows and columns.
+- (b) Display the data types of all columns.
+- (c) Display the list of column names.
+- (d) Display the statistical summary of numerical columns.
+
+**Tasks (10 Marks — 1 Mark each):**
+1. Display the frequency count of each category in `Customer_Segment`.
+2. Print all unique values present in `Cuisine_Type`.
+3. Clean `Customer_Segment` in place by standardizing `'Reg'` to `'Regular'`, `'Prem'` to `'Premium'`, and `'Corp'` to `'Corporate'`.
+4. Calculate the median `Order_Value` for all `'North Indian'` orders.
+5. Calculate the mean `Customer_Rating` for orders where `Order_Value` is greater than `600`.
+6. Compute the Interquartile Range (IQR) of `Order_Value`.
+7. Compute the 35th and 90th percentiles of `Customer_Rating`.
+8. Calculate the sample variance, sample standard deviation, and coefficient of variation (CV%) of `Order_Value`.
+9. Compute the skewness and kurtosis of `Customer_Rating` and comment on the distribution's shape and tail heaviness.
+10. Plot a bar/count chart of `Cuisine_Type` with appropriate axis labels and a title.
+
+---
+
+### Question 2: Continuous Distributions & Skewness Transformation (6 Marks)
+- **a)** Generate `800` random observations from an **Exponential distribution** with rate parameter $\lambda = 0.25$ (mean $= 4.0$, using a fixed random seed). Plot its histogram with a KDE curve, compute the **mean, median, and mode**, and comment on its skewness. *(2 Marks)*
+- **b)** Generate `800` random observations from a **Normal distribution** with **Mean $= 60$** and **Standard Deviation $= 6$**, then apply a mathematical transformation to create a **strongly left-skewed** dataset. *(2 Marks)*
+- **c)** Compute the **mean, median, and mode** of the left-skewed dataset, plot its histogram with vertical reference lines for all three measures, and verify the ordering between Mean, Median, and Mode. *(2 Marks)*
+
+---
+
+### Question 3: Imputation, Bivariate Analysis & Multi-Condition Filtering (8 Marks)
+Using `quickbite_orders.csv` (with `Customer_Segment` cleaned from Question 1):
+- **a)** Identify missing values across all columns and impute them using the respective column's **median** (rounded to 2 decimal places). *(1.5 Marks)*
+- **b)** Compute the **covariance** between `Delivery_Time_Min` and `Order_Value`, and state what its sign indicates. *(1.5 Marks)*
+- **c)** Compute Pearson's correlation coefficient ($r$) between `Items_Count` and `Customer_Rating`, and interpret both its direction and strength. *(1.5 Marks)*
+- **d)** Plot a scatter plot of `Items_Count` versus `Customer_Rating` (with a regression trendline if desired) to visualize the relationship. *(1.5 Marks)*
+- **e)** Extract a new DataFrame containing `'Corporate'` segment orders of `'North Indian'` or `'Continental'` cuisine paid via `'Card'` with a `Customer_Rating` of at least `4.7`. *(2 Marks)*
+
+---
+
+### Question 4: Outlier Detection & Removal (5 Marks)
+Detect outliers in `Order_Value` using the **IQR method**. Display the outlier rows, **remove** them to create a cleaned DataFrame, compare the **mean and standard deviation** of `Order_Value` before and after removal, and write a brief conclusion explaining the impact of the outliers.
+
+---
+
+### Question 5: Conditional Probability & Bayes' Theorem (4 Marks)
+An order is selected at random from the `'North Indian'` cuisine category. Using **Bayes' Theorem**, compute the probability that the selected `'North Indian'` order was placed from **`Zone A`**, given that the payment mode was **`UPI`**. Display all intermediate probabilities ($P(\text{Zone A})$, $P(\text{UPI} \mid \text{Zone A})$, $P(\text{UPI})$) and the final posterior probability.
+
+---
+
+### Question 6: Hypothesis Testing — One-Sample Left-Tailed Z-Test (5 Marks)
+QuickBite's operations team claims that average delivery times in `'Zone C'` are at least `34` minutes. Using the imputed dataset from Question 3, perform a **one-sample left-tailed Z-test** at a **$\alpha = 0.05$ (5%) significance level** to test whether the true mean delivery time for `'Zone C'` orders is **significantly less than `34` minutes**. Assume the population standard deviation of delivery time is known to be **$\sigma = 6.5$ minutes**. Explicitly state $H_0$, $H_1$, $Z_{\text{stat}}$, $Z_{\text{crit}}$ (and/or $p$-value), and your final decision.

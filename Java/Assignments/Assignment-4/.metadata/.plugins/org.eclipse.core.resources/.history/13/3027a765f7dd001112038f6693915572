@@ -1,0 +1,38 @@
+package laptopArrayFileHandling;
+import java.io.*;
+import java.util.*;
+
+
+public class LaptopMain
+{
+	public static void main(String[] args)
+	{
+		InventoryManager im= new InventoryManager();
+		boolean run=true;
+		
+		
+		while(run)
+		{
+			try
+			{
+				ArrayList <Laptop> arr=im.createArray();
+				System.out.println("=======================================================Laptop Inventory Management==============================");
+				
+				Laptop.line();
+				System.out.println();
+			}
+			catch(IOException i)
+			{
+				System.out.println(".................................................Input Output Error.................................................");
+			}
+			catch(EOFException e)
+			{
+				System.out.println("---------------------------------------------------File Ended Here---------------------------------------------------------------------");
+			}
+			catch(Exception ex)
+			{
+				System.out.println("--------------------------------------------------Something Went WRONG---------------------------------------------------------------------");
+			}
+		}
+	}
+}

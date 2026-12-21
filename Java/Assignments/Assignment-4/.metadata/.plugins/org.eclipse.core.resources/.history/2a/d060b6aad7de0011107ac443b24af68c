@@ -1,0 +1,8 @@
+package eLearningCourseManagement;
+
+public class DataScienceCourse implements CertificateEligible
+{
+	double cloudComputeFee;
+	
+	
+}

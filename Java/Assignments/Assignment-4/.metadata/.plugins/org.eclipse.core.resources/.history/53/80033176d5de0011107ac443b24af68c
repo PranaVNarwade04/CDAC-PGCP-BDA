@@ -1,0 +1,11 @@
+package eLearningCourseManagement;
+
+public interface CertificateEligible
+{
+	abstract issueCertificate()
+}
+
+/*
+2. Create an Interface: CertificateEligible (3 Marks)
+
+Declare a method: issueCertificate() returning a String. */

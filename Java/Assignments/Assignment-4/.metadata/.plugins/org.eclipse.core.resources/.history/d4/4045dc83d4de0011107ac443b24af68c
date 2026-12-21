@@ -1,0 +1,21 @@
+package eLearningCourseManagement;
+
+public class Course
+{
+	int courseId;
+	String courseName;
+	String baseFee;
+	
+	static int totalCourses=0;
+
+	public Course(int courseId, String courseName, String baseFee)
+	{
+		this.courseId = courseId;
+		this.courseName = courseName;
+		this.baseFee = baseFee;
+	}
+	
+	
+	
+	
+}

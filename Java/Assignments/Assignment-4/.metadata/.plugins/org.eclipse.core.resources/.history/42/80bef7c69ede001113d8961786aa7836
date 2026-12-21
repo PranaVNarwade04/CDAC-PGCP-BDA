@@ -1,0 +1,86 @@
+package gymOOPs;
+
+public class GymMain {
+    public static void main(String[] args)
+    {
+        StandardMembership s1 = new StandardMembership(101,"Pranav",5,1000);
+        StandardMembership s2 = new StandardMembership(102,"Vivek",7,1200);
+        
+        PremiumMembership p1 = new PremiumMembership(103,"Arnav",1,1300,1000);
+        PremiumMembership p2 = new PremiumMembership(104,"Anish",10,1500,500);
+        
+        s1.displayCommanDetails();
+        s2.displayCommanDetails();
+        p1.displayCommanDetails();
+        p2.displayCommanDetails();
+        
+        
+        System.out.println("Member Number       : " +p1.totalMemberships); 
+    }
+}
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+/* Question 1: E-Commerce Delivery System (20 Marks)
+Topic: Hierarchical Inheritance & Method Overriding (No Scanner needed)
+
+1. Base Class: Order
+
+Attributes: orderId (int), customerName (String), cartValue (double).
+
+Constructor: Parameterized constructor to initialize all details.
+
+Methods:
+
+displayOrderDetails(): Prints the ID, Name, and Cart Value.
+
+calculateFinalBill(): Standard orders pay the cartValue plus a flat ₹40 standard delivery fee. Print and return this total.
+
+2. Derived Class: ExpressOrder
+
+Inherits: Order
+
+Additional Attribute: surgeDeliveryCharge (double).
+
+Method: Override calculateFinalBill()
+
+Logic: Express orders do not pay the standard ₹40 fee. Their bill is the cartValue plus their specific surgeDeliveryCharge. Calculate, print, and return this total.
+
+3. Derived Class: InternationalOrder
+
+Inherits: Order
+
+Additional Attribute: customsDutyPercentage (double).
+
+Method: Override calculateFinalBill()
+
+Logic: International orders pay the cartValue, plus a heavy flat ₹500 international shipping fee, plus the customs duty (calculated as cartValue * (customsDutyPercentage / 100)). Calculate, print, and return this total.
+
+4. Main Class:
+
+Hardcode object creation. Instantiate one standard Order, one ExpressOrder, and one InternationalOrder. Call their display and bill calculation methods.
+
+Question 2: Vehicle Registration Database (20 Marks)
+Topic: JDBC PreparedStatement CRUD Operations (Menu-Driven with Scanner)
+
+1. Database Setup:
+Assume a MySQL table named vehicle exists in your dbda database with the following schema:
+(reg_no INT PRIMARY KEY, owner_name VARCHAR(50), vehicle_type VARCHAR(20), price DOUBLE)
+
+2. Java Application (VehicleManager.java):
+
+Establish a JDBC connection using the standard C-DAC Docker credentials.
+
+Create a while(true) menu with a Scanner:
+
+1. Register Vehicle (INSERT): Prompt the user for all 4 details. Insert them into the database using a PreparedStatement.
+
+2. Update Vehicle Price (UPDATE): Prompt for a reg_no and a new price. Update the price in the database for that specific vehicle.
+
+3. Cancel Registration (DELETE): Prompt for a reg_no and delete that specific record from the database.
+
+4. View All Vehicles (SELECT): Retrieve and display all vehicles from the database using a ResultSet.
+
+5. Exit: Break the loop.
+
+Drop your code for both questions here whenever you are ready, or submit one at a time if you prefer. I will review it, highlight any syntax errors, and assign your final score out of 40! */

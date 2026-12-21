@@ -1,0 +1,8 @@
+package eLearningCourseManagement;
+
+public class DataScienceCourse
+{
+	double cloudComputeFee;
+	
+	
+}

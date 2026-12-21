@@ -1,0 +1,30 @@
+package employeeAllocationJDBC;
+import java.util.*;
+import java.sql.*;
+
+public class EmployeeMain
+{
+	Scanner s = new Scanner(System.in);
+	
+	public static void line()
+	{
+		System.out.println("--------------------------------------------------------------------------------------------------------------------");
+	}
+	
+	public static void main(String[] args) throws SQLException, ClassNotFoundException
+	{
+		Class.forName("com.mysql.cj.jdbc.Driver");
+	   	Connection con =	DriverManager.getConnection("jdbc:mysql://localhost:3306/jdbc","root","cdacacts");
+	   	
+	   	boolean run=true;
+	   	
+	   	while(run)
+	   	{
+	   		System.out.println("Enter your Choice to perform Operation: ");
+	   		
+	   		switch(choice)
+	   		{
+	   		}
+	   	}
+	}
+}

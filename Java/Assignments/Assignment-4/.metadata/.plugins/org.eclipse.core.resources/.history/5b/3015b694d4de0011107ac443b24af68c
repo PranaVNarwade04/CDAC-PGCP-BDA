@@ -1,0 +1,28 @@
+package eLearningCourseManagement;
+
+public class Course
+{
+	int courseId;
+	String courseName;
+	String baseFee;
+	
+	static int totalCourses=0;
+
+	public Course(int courseId, String courseName, String baseFee)
+	{
+		this.courseId = courseId;
+		this.courseName = courseName;
+		this.baseFee = baseFee;
+	}
+	
+	public void displayCourseDetails()
+	{
+		System.out.println("======================================================Course Details======================================================");
+		System.out.println("Course Id                 : "+courseId);
+		System.out.println("Course Name               : "+courseName);
+		System.out.println("Base Fee                  : "+baseFee);
+		
+	}
+	
+	
+}
