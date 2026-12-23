@@ -1,0 +1,255 @@
+Theory:-
+=========
+1) find what is liklehood and log liklehood
+
+2) what is recall and reacall@K and recall@N
+
+3) what is Mean Reciprocal Rank(MRR)
+   MAP@K
+   Normalized Discounted cumulative Gain(NDCG) 
+
+
+Try this in the lab:-
+======================
+# K-means 
+
+from pandas import DataFrame
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from collections import Counter
+
+Data = {'x': [25,34,22,27,33,33,31,22,35,34,67,54,57,43,50,57,59,52,65,47,49,48,35,33,44,45,38,43,51,46],
+        'y': [79,51,53,78,59,74,73,57,69,75,51,32,40,47,53,36,35,58,59,50,25,20,14,12,20,5,29,27,8,7]
+       }
+  
+df = DataFrame(Data,columns=["x","y"])
+  
+kmeans = KMeans(n_clusters=6)
+kmeans.fit(df)
+
+centroids = kmeans.cluster_centers_
+print(centroids)
+print(kmeans.labels_)
+print(Counter(kmeans.labels_))
+
+print(kmeans.inertia_)
+
+#plt.scatter(df['x'], df['y'], c= kmeans.labels_.astype(float), s=50, alpha=0.5)
+#plt.scatter(centroids[:, 0], centroids[:, 1], c='red', s=50)
+#plt.show()
+
+
+
+
+
+========================================================================
+
+soham likes to eat biryani with his friends
+
+aditya likes to eat food
+
+shikha keeps moving from place
+
+========================================================================
+Try this in the lab:-
+=====================
+from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+
+# ─────────────────────────────────────────────
+#  Movie Database & User Ratings
+# ─────────────────────────────────────────────
+movies = [
+    "Inception",
+    "The Matrix",
+    "Interstellar",
+    "The Dark Knight",
+    "Avengers: Endgame",
+    "Parasite",
+    "The Shawshank Redemption",
+    "Pulp Fiction",
+    "The Godfather",
+    "Forrest Gump",
+]
+
+# Rows = Users, Columns = Movies (ratings 1–5, 0 = not seen)
+ratings = np.array([
+    [5, 5, 4, 4, 2, 1, 3, 2, 2, 3],  # User 0: loves sci-fi/action
+    [4, 5, 5, 3, 2, 1, 2, 3, 2, 2],  # User 1: loves sci-fi
+    [2, 2, 3, 5, 5, 1, 4, 3, 4, 3],  # User 2: loves action/classics
+    [1, 1, 2, 2, 1, 5, 4, 5, 5, 4],  # User 3: loves drama/arthouse
+    [3, 2, 4, 3, 2, 4, 5, 4, 5, 5],  # User 4: loves drama/classics
+    [5, 4, 5, 2, 1, 3, 2, 4, 3, 2],  # User 5: loves sci-fi/thriller
+])
+
+# ─────────────────────────────────────────────
+#  Core Recommendation Logic
+# ─────────────────────────────────────────────
+def get_movie_similarity():
+    """Compute cosine similarity between movies (transpose so movies are rows)."""
+    movie_matrix = ratings.T  # shape: (movies, users)
+    return cosine_similarity(movie_matrix)
+
+def recommend_next_movie(chosen_movie: str, top_n: int = 3) :
+    """
+    Given a movie title, return the top_n most similar movies
+    based on how users rated them together.
+    """
+    movie_sim = get_movie_similarity()
+
+    # Case-insensitive match
+    movie_lower = [m.lower() for m in movies]
+    query = chosen_movie.strip().lower()
+
+    if query not in movie_lower:
+        return []
+
+    idx = movie_lower.index(query)
+    sim_scores = movie_sim[idx]
+
+    # Sort by similarity, exclude the chosen movie itself
+    ranked = sorted(
+        [(movies[i], round(sim_scores[i], 3)) for i in range(len(movies)) if i != idx],
+        key=lambda x: x[1],
+        reverse=True,
+    )
+    return ranked[:top_n]
+
+# ─────────────────────────────────────────────
+#  Display Helpers
+# ─────────────────────────────────────────────
+def print_banner():
+    print("\n" + "═" * 50)
+    print("   🎬  MOVIE RECOMMENDER  🎬")
+    print("═" * 50)
+
+def print_movie_list():
+    print("\nAvailable movies:")
+    for i, movie in enumerate(movies, 1):
+        print(f"  {i:>2}. {movie}")
+    print()
+
+def print_recommendations(chosen: str, recs):
+    print(f"\n✅  You chose: \"{chosen}\"")
+    print("─" * 50)
+    print("🍿  Recommended movies you might enjoy:\n")
+    for rank, (title, score) in enumerate(recs, 1):
+        bar = "█" * int(score * 20)
+        print(f"  {rank}. {title:<35} (similarity: {score:.3f})")
+        print(f"     {bar}")
+    print()
+
+# ─────────────────────────────────────────────
+#  Main Interactive Loop
+# ─────────────────────────────────────────────
+def main():
+    print_banner()
+
+    while True:
+        print_movie_list()
+        user_input = input("Enter a movie title (or 'quit' to exit): ").strip()
+
+        if user_input.lower() in ("quit", "exit", "q"):
+            print("\n👋  Thanks for using Movie Recommender. Enjoy your movie!\n")
+            break
+
+        recommendations = recommend_next_movie(user_input)
+
+        if not recommendations:
+            print(f"\n❌  \"{user_input}\" not found in the database.")
+            print("    Please check the spelling and try again.\n")
+            continue
+
+        print_recommendations(user_input, recommendations)
+
+        again = input("Would you like another recommendation? (yes/no): ").strip().lower()
+        if again not in ("yes", "y"):
+            print("\n👋  Thanks for using Movie Recommender. Enjoy your movie!\n")
+            break
+
+if __name__ == "__main__":
+    main()
+
+
+
+try this in lab:-
+==================
+from sklearn.metrics.pairwise import cosine_similarity
+import pandas as pd
+
+# 1. Simple User-Movie Rating Matrix (1-5 stars)
+# Rows: Users | Columns: [Movie A, Movie B, Movie C]
+ratings = [[5, 4, 1], 
+           [4, 5, 0], 
+           [1, 1, 5]]
+
+# 2. Calculate how similar the users are
+user_sim = cosine_similarity(ratings)
+
+# 3. If User 0 is similar to User 1, we recommend User 1's favorites!
+print(user_sim)
+
+
+
+try this in lab:-
+===================
+from sklearn.ensemble import IsolationForest
+import pandas as pd
+
+# 1. Normal heart rates (60-100) vs an Anomaly (200!)
+data = [[70], [72], [80], [75], [200], [68]]
+df = pd.DataFrame(data, columns=['HeartRate'])
+
+# 2. Setup the "Forest" (contamination is the % of weirdness we expect)
+model = IsolationForest(contamination=0.15)
+
+# 3. Fit and Predict
+# 1 = Normal, -1 = Anomaly!
+df['anomaly'] = model.fit_predict(df[['HeartRate']])
+
+print(df)
+
+
+
+
+
+
+Lab1) 
+use the dataset onlineretail.csv
+perform RFM clustering
+
+
+Lab2)
+use housingdata.csv peform PCA & then apply Linear Regression on the data
+
+
+
+Lab3:-
+======
+transactions = [
+    ["Milk", "Bread"],
+    ["Milk", "Bread", "Butter"],
+    ["Bread", "Butter"],
+    ["Milk", "Bread", "Butter"],
+    ["Milk", "Bread"],
+    ["Jam", "Milk"],
+    ["Bread", "Jam"],
+    ["Milk", "Jam", "Bread"],
+    ["Milk", "Butter"],
+    ["Butter", "Bread"],
+]
+
+>> apply apriori & arm
+
+Lab4:-
+======
+bakery.csv = apply apriori & arm
+
+
+
+
+
+
+
+
+

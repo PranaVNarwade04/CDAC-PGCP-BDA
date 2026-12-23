@@ -1,0 +1,9 @@
+
+
+Lab1) 
+use the dataset onlineretail.csv
+perform RFM clustering
+
+
+Lab2)
+use housingdata.csv peform PCA & then apply Linear Regression on the data
