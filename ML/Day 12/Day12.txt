@@ -1,0 +1,186 @@
+
+
+                       TimeSeries-Forecasting
+                                 |
+                       -------------------------
+                      |                         |
+                 Data-based Models            Model-Based
+                      |                          |
+           Simple Exponential method(S)          AR
+           Double Exponential method(T)          MA
+           Triple Exponential method(S&T)        ARMA
+           (holts winter model)                  ARIMA
+                                                 SARIMA
+
+
+
+
+
+    
+Moving Average (MA) Model: 
+===========================
+>>This model calculates the average of past observations with 
+  the aim of predicting future values. 
+>>It is useful for capturing short-term fluctuations and 
+  random variations in the data.
+
+Assumptions: 
+ The observations are a linear combination of past error terms,
+ and there is no autocorrelation between the error terms.
+
+Parameters: 
+ The order of the model (q) determines the number of lagged 
+ error terms to include.
+
+Strengths: 
+ MA models are effective in capturing short-term 
+ dependencies and smoothing out random fluctuations in the data.
+
+
+Autoregressive (AR) Model: 
+==========================
+>> This model predicts future values based on a linear combination 
+   of past observations.
+
+Assumptions: 
+ It assumes that the future values depend on the previous values, 
+ capturing long-term trends and dependencies.
+
+Parameters: 
+ The order of the model (p) determines the number of lagged 
+ observations to include.
+
+Strengths: 
+ AR models are useful for capturing long-term dependencies 
+ and trends in the data.
+
+Autoregressive Moving Average (ARMA) Model: 
+============================================
+>> The ARMA model combines the AR and MA models to capture both 
+   short-term and long-term patterns in the data. 
+ 
+>> It is effective for analyzing stationary time series data.
+
+Assumptions: 
+ The observations are a linear combination of past observations 
+ and past error terms, and there is no autocorrelation between 
+ the error terms.
+
+Parameters: 
+ The orders of the AR and MA components (p and q) determine 
+ the number of lagged observations and error terms to include.
+
+Strengths: 
+  ARMA models combine the strengths of AR and MA models,
+  capturing both short-term and long-term dependencies in the data.
+
+Autoregressive Integrated Moving Average (ARIMA) Model: 
+========================================================
+>> This model extends the ARMA model by incorporating differencing 
+   to handle non-stationary data. 
+>> It is suitable for data with trends or seasonality.
+
+Assumptions: 
+ The data is stationary after differencing, meaning the differences 
+  between consecutive observations are stationary.
+
+Parameters: 
+ The orders of the AR, I, and MA components (p, d, and q) 
+ determine the number of lagged observations, differencing, and
+ lagged error terms to include.
+
+Strengths: 
+ ARIMA models can handle non-stationary data by incorporating 
+ differencing, making them suitable for time series with trends 
+ or seasonality.
+
+Seasonal ARIMA (SARIMA) Model: 
+===============================
+>> This model is an extension of the ARIMA model and 
+   includes seasonal components. 
+
+>> It is useful for analyzing and forecasting data with recurring
+   seasonal patterns.
+
+Assumptions: 
+ The data exhibits seasonal patterns as well as trends and 
+ dependencies.
+
+Parameters: 
+ The orders of the seasonal AR, I, and MA components 
+ (P, D, and Q) determine the number of lagged seasonal observations, 
+ seasonal differencing, and lagged seasonal error terms to include.
+
+Strengths: 
+ SARIMA models are effective for analyzing and forecasting time 
+ series data with seasonal patterns.
+
+===========================================================================
+
+
+Lab
+MCQ
+
+
+
+Deep learning
+
+In machine learning we call - co-efficients
+In Deep LEarning  we call   - weights 
+
+
+Try this in the lab:-
+======================
+class Perceptron:
+    def __init__(self, n_inputs, lr=0.1, epochs=10):
+        self.weights = [0.0] * n_inputs
+        self.bias = 0.0
+        self.lr = lr
+        self.epochs = epochs
+
+    def predict(self, x):
+        # Weighted sum + bias
+        z = sum(w * xi for w, xi in zip(self.weights, x)) + self.bias
+        # Step activation function
+        return 1 if z >= 0 else 0
+
+    def fit(self, X, y):
+        for _ in range(self.epochs):
+            for xi, target in zip(X, y):
+                error = target - self.predict(xi)
+                # Update weights and bias if prediction was wrong
+                if error != 0:
+                    self.weights = [
+                        w + self.lr * error * x_val
+                        for w, x_val in zip(self.weights, xi)
+                    ]
+                    self.bias += self.lr * error
+
+
+# Example: Learning the logical AND gate
+X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+y = [0, 0, 0, 1]
+
+model = Perceptron(n_inputs=2, lr=0.1, epochs=10)
+model.fit(X, y)
+
+print("Learned weights:", model.weights)
+print("Learned bias:", model.bias)
+for sample in X:
+    print(f"{sample} -> {model.predict(sample)}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

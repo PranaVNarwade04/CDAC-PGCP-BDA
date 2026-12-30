@@ -1,0 +1,17 @@
+name,gender,age,walk,food,vision
+kunal,male,-30,30kms,50%,10
+ravi,male,30,30kms,50%,10
+john,male,,,46%,10
+hari,male,21,40kms,60%,10
+manu,male,25,35kms,55%,11
+ranga,male,20,45kms,65%,10
+ravi,male,150,30kms,60%,10
+arun,male,35,28kms,45%,8
+pavan,male,26,38kms,55%,10
+ganu,male,35,,45%,10
+ramu,male,25,500kms,55%,10
+guru,male,20,46kms,65%,11
+yoga,male,24,28kms,55%,10
+bhanu,male,32,28kms,48%,9
+surya,male,28,29kms,53%,10
+naman,male,,30kms,60%,10

@@ -1,0 +1,266 @@
+ML & DL
+=======
+  ML & DL = we create new models
+
+   input-----> Model -------> Predict
+
+   input-----> Model -------> Classify
+
+
+
+ML & DL Models use cases:-
+============================
+to solve Complex maths = MLP
+computer vision problems = CNN
+NLP   = RNN
+object detection = YOLO
+
+GenAI:-
+========
+   Input-----> Model -------> Generate
+                   		Text
+				Image
+				Audio
+				Video
+				Code
+
+10+20 - give 5 questions like this
+
+
+15+23
+122+542
+3123+32
+10+5
+23+54
+
+
+GenAI Models:-
+===============
+1) AutoEncoder & decoder
+2) VAE
+3) GAN
+4) Difussion model
+5) Transformer
+
+
+
+Text   = transformers model
+IMage  = GAN, VAE, Diffusion model 
+Video  = GAN, VAE, Diffusion model 
+Audio  = GAN for audio
+         VAE for musial nodes
+Code   = Transformers, diffussion model
+
+
+What is unique in transformers ?
+==================================
+
+1) it reads/processes the words from sentence in parallel
+
+2) self attention mechanism
+
+
+
+Tokens:-
+==========
+
+75 words = 100 tokens
+
+100 words =  125-135 tokens 
+
+• text-embedding-3-small: 1,536 dimensions
+• text-embedding-3-large: 3,072 dimensions
+
+
+
+
+Generative AI:-
+===============
+>> We use pre-trained models 
+>> we don't create models
+  
+
+   Input-----> Model -------> Generate
+                   		Text
+				Image
+				Audio
+				Video
+				Code
+
+   Input-----> Multi-Modal -------> Generate
+   text+image
+   audio+video
+
+
+
+
+Text Generator
+Image Generator
+Audio Generator
+Video Generator
+Code Generator
+
+
+
+Transformers:-
+==============
+1) Encoder-only transformer
+2) Decoder-only transformers
+3) Encoder-Decode Transformer
+
+Encoder-only models focus on understanding input text.
+Decoder-only models focus on generating text.
+Encoder-decoder models combine both approaches.
+
+
+
+Tokens:-
+========
+   input token
+   output token
+
+
+what is the colour of the sky ?
+input tokens = 10
+
+the colour is blue
+output tokens = 6
+
+
+
+https://aiatlas.codefirsttech.ai/#/llm-finetuning/1
+
+
+
+
+
+
+import requests   # repo libs we need to install it
+                  # we can perform post,get,put,delete,patch  
+
+
+url = "https://www.google.com"
+
+response = requests.get(url)
+
+if repsonse.status_code == 200:
+   print("success")
+   print(requests.text)
+else:
+   print("Failure")
+
+
+
+Ex1:-
+======
+import os, requests
+
+API_KEY="sk-or-v1-"
+
+
+headers = {"Authorization": f"Bearer {API_KEY}"}
+body = {"model": "openrouter/free", "messages": [{"role": "user", "content": "Explain APIs briefly."}]}
+
+r = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers, json=body)
+
+print(r.json()["choices"][0]["message"]["content"])
+
+
+
+
+================================================================================
+
+Authentication systems:-
+========================
+1) Username & password based auth system
+
+2) Key based auth systems
+
+
+
+Human interaction------> UI  ----> prompt----------> LLM
+                                                      |
+                                                      |
+                     <--------------     generates response
+
+
+Python program ------> APIKEY  ----> prompt----------> LLM
+                                                      |
+                                                      |
+                   <-----JSON format<--------------generates response
+
+
+
+                LLM
+                 |
+        -----------------------
+       |                       |
+     cloud-hosted             local-hosted
+
+     gpt			llama
+     claude			qwen
+     deepseek
+     co-pilot
+      
+
+Property LLM    - GPT, Claude, Co-pilot, Gemini
+open source LLM - Deepseek (MOE) Mixture of Experts
+
+Lab1:-
+======
+ 1) we need to install ollama tool
+ 2) we need to install llama 3.2latest / qwen latest
+
+Lab2:-
+======
+ explain REST API in 2 sentences via python program
+ send this prompt to the local llama model & Get the response
+
+Lab3:-
+======
+ ask the user to enter a PDF filename & Summarize the pdf with llama
+ ask the user to enter a PDF filename & Summarize the pdf with open router
+
+Lab4:-
+======
+ try to label a small image using llama/open router/other ways
+
+if possible try to summarize a Audio/Video clip
+if possible try to TTS & STT using LLM
+
+What are keywords ?
+====================
+what is pre-training an LLM ?
+what is post-training an LLM ?
+what is temperature in LLM ?
+what is prompt ?
+what is context window ?
+what is tokenization ?
+explain the arch of transformer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RNN  - next word predictor
+     - time series forecasting
+LSTM
+GRU
+YOLO
